@@ -343,7 +343,7 @@
 
   <section id="about">
     <div class="wrap">
-      <h2>From frontend engineering to AI automation</h2>
+      <h2>From fullstack engineering to AI automation</h2>
       <p class="section-intro">A quick look at how I got here, and what I actually work with day to day.</p>
 
       <div class="about-grid">
@@ -354,7 +354,7 @@
             <p>Building n8n workflows that connect CRMs, forms, and messaging tools, integrating AI (OpenAI, Claude) into those workflows, and doing AI data annotation & evaluation work to help train better models.</p>
           </div>
           <div class="timeline-item">
-            <h4>Frontend Developer</h4>
+            <h4>Fullstack Developer</h4>
             <div class="meta">Bank Negara Indonesia · 2022</div>
             <p>Built a debt collector app, a debt approval system, and a collateral auction platform to streamline financial workflows and improve the experience for internal teams.</p>
           </div>

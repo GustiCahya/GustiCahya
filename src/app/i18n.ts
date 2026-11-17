@@ -53,13 +53,13 @@ export const translations = {
       btn_view: "View Project"
     },
     about: {
-      title: "From frontend engineering to AI automation",
+      title: "From fullstack engineering to AI automation",
       lead: "A quick look at how I got here, and what I actually work with day to day.",
       bg: "Background",
       job1_title: "Automation & AI Specialist",
       job1_meta: "Self-employed • 2026 - Present",
       job1_desc: "Building n8n workflows that connect CRMs, forms, and messaging tools, integrating AI (OpenAI, Claude) into those workflows, and doing AI data annotation & evaluation work to help train better models.",
-      job2_title: "Frontend Developer",
+      job2_title: "Fullstack Developer",
       job2_desc: "Built a debt collector app, a debt approval system, and a collateral auction platform to streamline financial workflows and improve the experience for internal teams.",
       skills: "Skills & Technologies",
       skill1: "Automation & AI",
@@ -140,13 +140,13 @@ export const translations = {
       btn_view: "Lihat Proyek"
     },
     about: {
-      title: "Dari frontend engineering ke AI automation",
+      title: "Dari fullstack engineering ke AI automation",
       lead: "Pandangan singkat tentang bagaimana saya sampai di sini, dan apa yang sebenarnya saya kerjakan sehari-hari.",
       bg: "Latar Belakang",
       job1_title: "Automation & AI Specialist",
       job1_meta: "Wiraswasta • 2026 - Sekarang",
       job1_desc: "Membangun alur kerja n8n yang menghubungkan CRM, formulir, dan alat perpesanan, mengintegrasikan AI (OpenAI, Claude) ke dalam alur kerja tersebut, dan melakukan pekerjaan AI data annotation & evaluation untuk membantu melatih model yang lebih baik.",
-      job2_title: "Frontend Developer",
+      job2_title: "Fullstack Developer",
       job2_desc: "Membangun aplikasi debt collector, sistem persetujuan utang, dan platform lelang agunan untuk merampingkan alur kerja keuangan dan meningkatkan pengalaman bagi tim internal.",
       skills: "Keahlian & Teknologi",
       skill1: "Automation & AI",
@@ -227,13 +227,13 @@ export const translations = {
       btn_view: "查看项目"
     },
     about: {
-      title: "从前端工程到人工智能自动化",
-      lead: "快速了解我是如何走到这-步的，以及我日常实际使用的工具。",
+      title: "从全栈工程到人工智能自动化",
+      lead: "快速了解我是如何走到这一步的，以及我日常实际使用的工具。",
       bg: "背景",
       job1_title: "自动化与人工智能专家",
       job1_meta: "自雇 • 2026 - 至今",
       job1_desc: "构建连接 CRM、表单和消息工具的 n8n 工作流程，将人工智能（OpenAI、Claude）集成到这些工作流程中，并进行人工智能数据标注与评估工作，以帮助训练更好的模型。",
-      job2_title: "前端开发人员",
+      job2_title: "全栈开发人员",
       job2_desc: "构建了催收应用程序、债务审批系统和抵押品拍卖平台，以简化财务工作流程并改善内部团队的体验。",
       skills: "技能与技术",
       skill1: "自动化与人工智能",
