@@ -18,7 +18,7 @@ I am a dedicated **Full-stack Developer** specializing in the **JavaScript (ES6+
 
 ### 📫 Connect with Me
 
-- 💼 [LinkedIn](https://www.linkedin.com/in/gusti-bagus-cahya-utama/)
+- 💼 [LinkedIn](https://www.linkedin.com/in/gusti-cahya-543052310/)
 - 📧 [Email Me](mailto:gusticahya.work@gmail.com)
 - 📺 [YouTube Channel](https://www.youtube.com/@cahya7997)
 - 🌐 [Portfolio](https://tradexa-ledger.vercel.app/) (Demo Link)

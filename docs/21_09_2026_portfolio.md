@@ -395,7 +395,7 @@
         <p>Tell me what you're repeating manually every week — there's a good chance it can run on its own.</p>
         <div class="contact-links">
           <a class="btn btn-primary" href="mailto:gusticahya.work@gmail.com">Email me</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gusti-bagus-cahya-utama/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gusti-cahya-543052310/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/gusticahya" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@cahya7997" target="_blank" rel="noopener">YouTube</a>
         </div>

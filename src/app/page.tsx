@@ -398,7 +398,7 @@ export default function Home() {
               <a href="mailto:gusticahya.work@gmail.com" className="btn btn-primary">
                 {t.contact.btn_email}
               </a>
-              <a href="https://www.linkedin.com/in/bagus-tama-543052310" target="_blank" rel="noreferrer" className="btn btn-secondary">
+              <a href="https://www.linkedin.com/in/gusti-cahya-543052310/" target="_blank" rel="noreferrer" className="btn btn-secondary">
                 LinkedIn
               </a>
               <a href="https://github.com/gusticahya" target="_blank" rel="noreferrer" className="btn btn-secondary">
