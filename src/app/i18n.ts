@@ -49,7 +49,7 @@ export const translations = {
       other_1_desc: "A high-end backtesting platform for traders, with AI-driven analytics to evaluate trading performance.",
       other_2_desc: "A browser extension that adds a paper-trading panel to Pump.fun, so traders can practice with virtual SOL and live prices - no wallet, no risk.",
       other_3_desc: "Website for a private airport transfer and tour business in Lombok - routes with fixed pricing, online booking, and content in English, Indonesian, and Chinese.",
-      other_4_desc: "Website for LightDevs, an automation, AI & web studio - presents its workflow automation, AI integration, MVP, and company website services, with a clear path to start a project.",
+      other_4_desc: "A digital product studio turning creator reach and domain expertise into automated digital assets, powered by robust workflow automation and web engineering.",
       btn_view: "View Project"
     },
     about: {
@@ -136,7 +136,7 @@ export const translations = {
       other_1_desc: "Platform backtesting kelas atas untuk trader, dengan analitik berbasis AI untuk mengevaluasi performa trading.",
       other_2_desc: "Ekstensi browser yang menambahkan panel paper trading di Pump.fun, sehingga trader bisa berlatih dengan SOL virtual dan harga real-time - tanpa wallet, tanpa risiko.",
       other_3_desc: "Website untuk bisnis transfer bandara dan tur privat di Lombok - rute dengan harga tetap, pemesanan online, serta konten dalam bahasa Inggris, Indonesia, dan Mandarin.",
-      other_4_desc: "Website untuk LightDevs, studio automation, AI & web - menampilkan layanan workflow automation, integrasi AI, MVP, dan website company profile, dengan alur yang jelas untuk memulai proyek.",
+      other_4_desc: "Digital product studio yang mengubah audiens kreator dan keahlian spesifik menjadi aset digital otomatis, didukung workflow automation dan web engineering.",
       btn_view: "Lihat Proyek"
     },
     about: {
@@ -223,7 +223,7 @@ export const translations = {
       other_1_desc: "为交易员提供的高端回测平台，配备人工智能驱动的分析功能，以评估交易表现。",
       other_2_desc: "一款浏览器扩展，在 Pump.fun 上添加模拟交易面板，让交易者使用虚拟 SOL 和实时价格进行练习 - 无需钱包，零风险。",
       other_3_desc: "为龙目岛私人机场接送与旅游业务打造的网站 - 提供固定价格的路线、在线预订，并支持英文、印尼文和中文。",
-      other_4_desc: "为自动化、人工智能与网站工作室 LightDevs 打造的网站 - 展示工作流自动化、人工智能集成、MVP 开发和企业官网服务，并提供清晰的项目启动入口。",
+      other_4_desc: "一家数字产品工作室，将创作者影响力和深厚专业知识转化为自动化数字资产，由强大的工作流自动化与网络工程提供支持。",
       btn_view: "查看项目"
     },
     about: {
