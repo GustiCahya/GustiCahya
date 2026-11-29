@@ -316,8 +316,16 @@ export default function Home() {
                   banner: '/projects/lightdevs-banner.png',
                   tags: ['Next.js', 'Tailwind CSS']
                 },
-              ].map((project, idx) => (
-                <motion.div key={idx} variants={fadeInUp} className="card" style={{ padding: '1.5rem' }}>
+              ].map((project, idx, arr) => (
+                <motion.div 
+                  key={idx} 
+                  variants={fadeInUp} 
+                  className="card" 
+                  style={{ 
+                    padding: '1.5rem',
+                    ...(idx === arr.length - 1 && arr.length % 2 === 1 ? { gridColumn: '1 / -1', maxWidth: '600px', margin: '0 auto', width: '100%' } : {})
+                  }}
+                >
                   <a href={project.live} target="_blank" rel="noreferrer" aria-hidden="true" tabIndex={-1}
                      style={{ display: 'block', margin: '-1.5rem -1.5rem 1.25rem', borderBottom: '1px solid var(--border)', borderRadius: '1rem 1rem 0 0', overflow: 'hidden' }}>
                     <Image src={project.banner} alt="" width={1200} height={630} sizes="(min-width: 768px) 50vw, 100vw"
@@ -326,7 +334,7 @@ export default function Home() {
                   <h4 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.5rem' }}>{project.title}</h4>
                   <p className="text-muted mb-4" style={{ fontSize: '0.9rem', flexGrow: 1, color: 'var(--text-muted)', lineHeight: 1.5 }}>{project.desc}</p>
                   <div className="flex gap-2 mb-4" style={{ flexWrap: 'wrap' }}>
-                    {project.tags.map(tag => <span key={tag} style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>{tag} - </span>)}
+                    {project.tags.map(tag => <span key={tag} style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>{tag}</span>)}
                   </div>
                   <div className="mt-auto">
                     <a href={project.live} target="_blank" rel="noreferrer" className="flex items-center gap-2 inline-block" 
