@@ -186,7 +186,7 @@
           <a class="btn btn-primary" href="#work">See the work</a>
           <a class="btn btn-ghost" href="#contact">Start a project</a>
         </div>
-        <div class="trustline"><span class="dot"></span>Also available for AI data annotation & model evaluation work.</div>
+        <div class="trustline"><span class="dot"></span>Melayani pembuatan web company profile, sistem admin dan mobile app.</div>
       </div>
 
       <div class="flow" role="img" aria-label="Diagram showing a workflow moving from Trigger to Logic to AI to Action">

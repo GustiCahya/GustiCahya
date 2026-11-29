@@ -282,6 +282,20 @@ export default function Home() {
             <div className="grid grid-cols-2">
               {[
                 {
+                  title: 'BotPesan',
+                  desc: t.projects.other_botpesan_desc,
+                  live: 'https://botpesan.com',
+                  banner: '/projects/botpesan-banner.png',
+                  tags: ['Next.js', 'WhatsApp API', 'AI Agent', 'Automation']
+                },
+                {
+                  title: 'Lombok Transfer',
+                  desc: t.projects.other_3_desc,
+                  live: 'https://lomboktransfer.com',
+                  banner: '/projects/lomboktransfer-banner.png',
+                  tags: ['Next.js', 'Supabase']
+                },
+                {
                   title: 'Latihan Trading',
                   desc: t.projects.other_1_desc,
                   live: 'https://latihantrading.com',
@@ -294,13 +308,6 @@ export default function Home() {
                   live: 'https://paper-pump.web.app',
                   banner: '/projects/paperpump-banner.png',
                   tags: ['Chrome Extension', 'Next.js', 'Firebase', 'DexScreener API']
-                },
-                {
-                  title: 'Lombok Transfer',
-                  desc: t.projects.other_3_desc,
-                  live: 'https://lomboktransfer.com',
-                  banner: '/projects/lomboktransfer-banner.png',
-                  tags: ['Next.js', 'Supabase']
                 },
                 {
                   title: 'LightDevs',

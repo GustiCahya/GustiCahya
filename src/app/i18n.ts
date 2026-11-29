@@ -13,7 +13,7 @@ export const translations = {
       lead: "n8n automation and AI integration for teams who'd rather build than repeat the same five steps by hand, every single day.",
       btn_work: "See the work",
       btn_contact: "Start a project",
-      trust: "Also available for AI data annotation & model evaluation work."
+      trust: "Also available for company profile websites, admin systems, and mobile apps."
     },
     services: {
       title: "What I do",
@@ -46,6 +46,7 @@ export const translations = {
       prj_5_desc: "An AI agent reviews incoming records and only forwards the ones that actually need a human to look at them.",
       btn_workflow: "View workflow",
       other_title: "Other engineering work",
+      other_botpesan_desc: "Automated chatbot service with character and memory for WhatsApp, Instagram DM, Telegram, Discord, and websites, featuring 24/7 auto-booking and lead capture.",
       other_1_desc: "A high-end backtesting platform for traders, with AI-driven analytics to evaluate trading performance.",
       other_2_desc: "A browser extension that adds a paper-trading panel to Pump.fun, so traders can practice with virtual SOL and live prices - no wallet, no risk.",
       other_3_desc: "Website for a private airport transfer and tour business in Lombok - routes with fixed pricing, online booking, and content in English, Indonesian, and Chinese.",
@@ -100,7 +101,7 @@ export const translations = {
       lead: "n8n automation dan integrasi AI untuk tim yang lebih suka membangun daripada mengulang lima langkah yang sama secara manual setiap hari.",
       btn_work: "Lihat hasil kerja",
       btn_contact: "Mulai proyek",
-      trust: "Juga melayani pekerjaan AI data annotation & model evaluation."
+      trust: "Melayani pembuatan web company profile, sistem admin dan mobile app."
     },
     services: {
       title: "Apa yang saya lakukan",
@@ -133,6 +134,7 @@ export const translations = {
       prj_5_desc: "AI agent meninjau catatan yang masuk dan hanya meneruskan catatan yang benar-benar perlu dilihat oleh manusia.",
       btn_workflow: "Lihat workflow",
       other_title: "Pekerjaan teknik lainnya",
+      other_botpesan_desc: "Layanan bot pesan otomatis berkarakter & punya memori untuk WhatsApp, Instagram DM, Telegram, Discord, dan web dengan pencatatan booking otomatis 24 jam.",
       other_1_desc: "Platform backtesting kelas atas untuk trader, dengan analitik berbasis AI untuk mengevaluasi performa trading.",
       other_2_desc: "Ekstensi browser yang menambahkan panel paper trading di Pump.fun, sehingga trader bisa berlatih dengan SOL virtual dan harga real-time - tanpa wallet, tanpa risiko.",
       other_3_desc: "Website untuk bisnis transfer bandara dan tur privat di Lombok - rute dengan harga tetap, pemesanan online, serta konten dalam bahasa Inggris, Indonesia, dan Mandarin.",
@@ -187,7 +189,7 @@ export const translations = {
       lead: "为那些宁愿构建新事物，也不愿每天手动重复相同步骤的团队提供 n8n 自动化与人工智能集成服务。",
       btn_work: "查看作品",
       btn_contact: "开始项目",
-      trust: "也提供人工智能数据标注与模型评估服务。"
+      trust: "也提供企业官网开发、后台管理系统及移动应用定制服务。"
     },
     services: {
       title: "我的服务",
@@ -220,6 +222,7 @@ export const translations = {
       prj_5_desc: "人工智能代理审查传入的记录，并且只转发那些真正需要人类查看的记录。",
       btn_workflow: "查看工作流",
       other_title: "其他工程工作",
+      other_botpesan_desc: "为 WhatsApp、Instagram DM、Telegram、Discord 和网站提供具备个性和记忆功能的自动消息机器人，实现24小时自动预订记录与客户捕获。",
       other_1_desc: "为交易员提供的高端回测平台，配备人工智能驱动的分析功能，以评估交易表现。",
       other_2_desc: "一款浏览器扩展，在 Pump.fun 上添加模拟交易面板，让交易者使用虚拟 SOL 和实时价格进行练习 - 无需钱包，零风险。",
       other_3_desc: "为龙目岛私人机场接送与旅游业务打造的网站 - 提供固定价格的路线、在线预订，并支持英文、印尼文和中文。",
