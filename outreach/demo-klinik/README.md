@@ -1,25 +1,26 @@
-# Demo Klinik - Website Template
+# Demo Klinik - Template Website Klinik
 
-Template website klinik untuk demo ke prospek. Dibangun dengan Next.js.
+Template website profil klinik menggunakan Next.js App Router dan Tailwind CSS, disiapkan sebagai demo outreach untuk klinik dan praktek dokter.
 
-## Langkah Setup
+## Menjalankan Secara Lokal
 
 ```bash
-cd demo-klinik
-npx create-next-app@latest . --typescript --tailwind --app --no-src-dir
+cd outreach/demo-klinik
+npm run dev
 ```
 
-Setelah setup, isi konten dummy klinik dan deploy ke Vercel/Netlify sebagai link demo.
+Buka `http://localhost:3000`.
 
-## Konten Dummy yang Dibutuhkan
+## Build Produksi
 
-- Nama klinik: "Klinik Sehat Bersama" (placeholder)
-- Foto hero klinik (dari Unsplash)
-- Profil 2-3 dokter dummy
-- Daftar layanan: Poli Umum, Poli Gigi, Lab
-- Jam operasional
-- Tombol WA ke nomor demo
+```bash
+cd outreach/demo-klinik
+npm run build
+npm run start
+```
 
-## Target Selesai
+## Kustomisasi untuk Klien
 
-3-5 hari kerja dari mulai setup.
+Ubah data klinik, daftar layanan, jadwal praktik, profil dokter, alamat, dan nomor WhatsApp pada:
+- `app/data/clinicData.ts`
+- Ganti gambar placeholder `public/klinik-facade.svg` (atau ganti `src` di `app/components/ClinicSite.tsx`) dengan foto gedung atau ruang tunggu klinik asli klien.
