@@ -316,6 +316,13 @@ export default function Home() {
                   banner: '/projects/lightdevs-banner.png',
                   tags: ['Next.js', 'Tailwind CSS']
                 },
+                {
+                  title: 'Klinik Sehat Bersama (Demo)',
+                  desc: t.projects.other_klinik_desc,
+                  live: '/demo-klinik',
+                  banner: '/projects/klinik-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'WhatsApp Flow']
+                },
               ].map((project, idx, arr) => (
                 <motion.div 
                   key={idx} 
@@ -326,7 +333,7 @@ export default function Home() {
                     ...(idx === arr.length - 1 && arr.length % 2 === 1 ? { gridColumn: '1 / -1', maxWidth: '600px', margin: '0 auto', width: '100%' } : {})
                   }}
                 >
-                  <a href={project.live} target="_blank" rel="noreferrer" aria-hidden="true" tabIndex={-1}
+                  <a href={project.live} target={project.live.startsWith('/') ? undefined : '_blank'} rel={project.live.startsWith('/') ? undefined : 'noreferrer'} aria-hidden="true" tabIndex={-1}
                      style={{ display: 'block', margin: '-1.5rem -1.5rem 1.25rem', borderBottom: '1px solid var(--border)', borderRadius: '1rem 1rem 0 0', overflow: 'hidden' }}>
                     <Image src={project.banner} alt="" width={1200} height={630} sizes="(min-width: 768px) 50vw, 100vw"
                            style={{ display: 'block', width: '100%', height: 'auto' }} />
@@ -337,7 +344,7 @@ export default function Home() {
                     {project.tags.map(tag => <span key={tag} style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>{tag}</span>)}
                   </div>
                   <div className="mt-auto">
-                    <a href={project.live} target="_blank" rel="noreferrer" className="flex items-center gap-2 inline-block" 
+                    <a href={project.live} target={project.live.startsWith('/') ? undefined : '_blank'} rel={project.live.startsWith('/') ? undefined : 'noreferrer'} className="flex items-center gap-2 inline-block" 
                        style={{ fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 500 }}>
                       <ExternalLink size={16} /> {t.projects.btn_view}
                     </a>

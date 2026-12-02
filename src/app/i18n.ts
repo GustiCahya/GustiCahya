@@ -51,6 +51,7 @@ export const translations = {
       other_2_desc: "A browser extension that adds a paper-trading panel to Pump.fun, so traders can practice with virtual SOL and live prices - no wallet, no risk.",
       other_3_desc: "Website for a private airport transfer and tour business in Lombok - routes with fixed pricing, online booking, and content in English, Indonesian, and Chinese.",
       other_4_desc: "A digital product studio turning creator reach and domain expertise into automated digital assets, powered by robust workflow automation and web engineering.",
+      other_klinik_desc: "Demo clinic company profile website with interactive polyclinic services, doctor schedule filters, and direct WhatsApp registration flow.",
       btn_view: "View Project"
     },
     about: {
@@ -139,6 +140,7 @@ export const translations = {
       other_2_desc: "Ekstensi browser yang menambahkan panel paper trading di Pump.fun, sehingga trader bisa berlatih dengan SOL virtual dan harga real-time - tanpa wallet, tanpa risiko.",
       other_3_desc: "Website untuk bisnis transfer bandara dan tur privat di Lombok - rute dengan harga tetap, pemesanan online, serta konten dalam bahasa Inggris, Indonesia, dan Mandarin.",
       other_4_desc: "Digital product studio yang mengubah audiens kreator dan keahlian spesifik menjadi aset digital otomatis, didukung workflow automation dan web engineering.",
+      other_klinik_desc: "Demo website company profile klinik dengan pilihan layanan poli interaktif, filter jadwal dokter, dan alur pendaftaran langsung ke WhatsApp.",
       btn_view: "Lihat Proyek"
     },
     about: {
@@ -227,6 +229,7 @@ export const translations = {
       other_2_desc: "一款浏览器扩展，在 Pump.fun 上添加模拟交易面板，让交易者使用虚拟 SOL 和实时价格进行练习 - 无需钱包，零风险。",
       other_3_desc: "为龙目岛私人机场接送与旅游业务打造的网站 - 提供固定价格的路线、在线预订，并支持英文、印尼文和中文。",
       other_4_desc: "一家数字产品工作室，将创作者影响力和深厚专业知识转化为自动化数字资产，由强大的工作流自动化与网络工程提供支持。",
+      other_klinik_desc: "诊所官网演示模板，包含互动科室服务展示、医生排班筛选以及直连 WhatsApp 的预约登记流程。",
       btn_view: "查看项目"
     },
     about: {
