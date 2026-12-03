@@ -187,10 +187,10 @@ Klinik Utama Optima,Surabaya,klinikutamaoptima@gmail.com,628133888025,https://wa
 Klinik Utama Dialisa,Surabaya,klinikutama.dialisa@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
 Klinik Pratama Widya Mandiri,Surabaya,kp.widyamandiri@gmail.com,628170808963,https://wa.me/628170808963,ok,https://widyamandiri.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
 Klinik Pratama Endang Widayat,Sidoarjo,klinikbersalinsidoarjo@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
-Klinik Dua Empat,Tangerang Selatan,klinikduaempat24@gmail.com,6282110009117,https://wa.me/6282110009117,ok,https://klinikduaempat.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Dua Empat,Tangerang Selatan,klinikduaempat24@gmail.com,,,broken,https://klinikduaempat.com,Website https://klinikduaempat.com merespons HTTP 521,1
 Klinik Drg. Pingkan,Tangerang Selatan,klinikpingkan@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
 ME Clinic Aesthetic Surgery,Tangerang Selatan,meclinicaestheticsurgery@gmail.com,6287893993425,https://wa.me/6287893993425,ok,https://meclinicsurgery.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Wishan Medika,Tangerang Selatan,wishanmedika@gmail.com,628119689090,https://wa.me/628119689090,ok,https://wishanhealth.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Wishan Medika,Tangerang Selatan,wishanmedika@gmail.com,,,broken,https://wishanhealth.com,Website https://wishanhealth.com merespons HTTP 500,1
 Sasa Derm Secrets Clinic,Tangerang Selatan,sasadermclinic@gmail.com,6281399755620,https://wa.me/6281399755620,ok,https://sasadermsecrets.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
 Klinik Vaksinasi Raisha Yogyakarta,Yogyakarta,kvraisha@gmail.com,,,ok,https://klinikraisha.com,belum ada tombol pendaftaran WhatsApp langsung,1
 Laboratorium Klinik Gatot Subroto,Medan,gatsumedan16@gmail.com,,,ok,https://labgatotsubroto.co.id,belum ada tombol pendaftaran WhatsApp langsung,1
@@ -327,7 +327,7 @@ GETHealthy Clinic,Jakarta Barat,gethealthyclinic1011@gmail.com,6285693330041,htt
 Klinik Pratama Patria Medika,Jakarta Timur,klinikpatriamedika@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
 Airis Dental Clinic,Jakarta Selatan,airisdentalclinic@gmail.com,628118048088,https://wa.me/628118048088,ok,https://airisdentalclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
 Dent Smile Accordion,Jakarta Utara,dentsmileaccordion@gmail.com,,,ok,https://klinikdentsmile.com,belum ada tombol pendaftaran WhatsApp langsung,1
-Smile+ Dental Studio,Jakarta,smileplus.senayan@gmail.com,,,broken,https://smileplusdental.co.id,Website https://smileplusdental.co.id tidak dapat diakses (Timeout),1
+Smile+ Dental Studio,Jakarta,smileplus.senayan@gmail.com,6281270701098,https://wa.me/6281270701098,ok,https://smileplusdental.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
 Doctor+Dentist,Jakarta Barat,klinikdoctordentist@gmail.com,6281291668166,https://wa.me/6281291668166,ok,https://implantgigi.com,belum ada tombol pendaftaran WhatsApp langsung,1
 Dentin Dental Innovation,Surabaya,dentindentist@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
 Prada's Dental Bali,Bali,pradasdentalbali@gmail.com,6281128012345,https://wa.me/6281128012345,ok,https://pradasdentalbali.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
@@ -378,3 +378,24 @@ Novi's Clinic,Bekasi,info@novis.co.id,6281284470448,https://wa.me/6281284470448,
 DNY Skincare,Surabaya,dnyskincare.official@gmail.com,6285173051944,https://wa.me/6285173051944,ok,https://dnyskincare.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
 Klinik Pratama Warmadewa,Denpasar,klinikpratama.warmadewa@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
 Klinik Pratama Prima Medica Nusantara,Medan,polimed@ptpmn.co.id,6285262901345,https://wa.me/6285262901345,ok,https://ptpmn.co.id,belum ada tombol pendaftaran WhatsApp langsung,1
+Euro Dent Clinic,Jakarta Selatan,epiwalk@eurodentclinic.com,6287892807810,https://wa.me/6287892807810,ok,https://eurodentclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Dentist & Dentists Clinic,Jakarta Selatan,dentist.dentists@gmail.com,,,broken,https://dentist.co.id,Website https://dentist.co.id tidak dapat diakses (Timeout),1
+JNJ Dental Care,Jakarta Utara,jnjdentalcentre@gmail.com,6281320008131,https://wa.me/6281320008131,ok,https://jnjdentalcare.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Amala Clinic,Jakarta Selatan,info@amalaclinic.com,6281110016321,https://wa.me/6281110016321,ok,https://amalaclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Airmedical Clinic Balikpapan,Balikpapan,info@amc-balikpapan.com,,,ok,https://amc-balikpapan.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Indomec Medical Klinik,Balikpapan,grha.indomec@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Tirta Medical Centre,Indonesia,relations@tirta.co.id,6281295952662,https://wa.me/6281295952662,ok,https://tirta.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Utama Batam Eye Care,Batam,info@batameyecare.id,6282287378252,https://wa.me/6282287378252,ok,https://batameyecare.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Jakarta Rehab Clinic,Jakarta,jakartarehabclinic@gmail.com,6281229302024,https://wa.me/6281229302024,ok,https://jakartarehabclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Get Dentist,Jakarta Barat,info@getdentist-id.com,628119251226,https://wa.me/628119251226,ok,https://getdentist-id.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Salsabila Dental Care,Bekasi,contact@salsabiladentalcare.id,6281211116451,https://wa.me/6281211116451,ok,https://salsabiladentalcare.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Galaxy Orthodontic Center,Bekasi,galaxyorthocenter@gmail.com,6281212112183,https://wa.me/6281212112183,ok,https://galaxyorthocenter.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Smiling Dental,Tangerang Selatan,smilingbsd@gmail.com,6281908120880,https://wa.me/6281908120880,ok,https://smilingdental.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik YKS,Tangerang,admin@klinikyks.com,6282114807910,https://wa.me/6282114807910,ok,https://klinikyks.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Edelweiss Bandung,Bandung,marketing.klinik@edelweiss.id,6285117063633,https://wa.me/6285117063633,ok,https://klinikedelweiss.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+I'm Dental Specialist,Semarang,imcaring@imdentalspecialist.com,6285100919191,https://wa.me/6285100919191,ok,https://imdentalspecialist.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+EZMO Dental Aesthetic Clinic,Surabaya,info@ezmodental.com,6281228888717,https://wa.me/6281228888717,ok,https://ezmodental.com,belum ada tombol pendaftaran WhatsApp langsung,1
+Shiny Smile Dental Clinic,Surabaya,contact@shinysmiledentalclinic.com,6282232273737,https://wa.me/6282232273737,ok,https://shinysmiledentalclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Mesach Dentistry,Surabaya,mesach.dentistry@gmail.com,62811332312,https://wa.me/62811332312,ok,https://mesachdentistry.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Ederma Clinic,Jakarta Selatan,official@ederma.co.id,6282118285260,https://wa.me/6282118285260,ok,https://ederma.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Holistique Clinic,Jakarta Selatan,info@holistiqueclinic.co.id,,,ok,https://holistiqueclinic.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
