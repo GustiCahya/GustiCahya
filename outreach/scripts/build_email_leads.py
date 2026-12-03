@@ -552,6 +552,43 @@ CANDIDATES = [
 ]
 
 
+FREE_EMAIL_DOMAINS = {
+    "gmail.com",
+    "yahoo.com",
+    "yahoo.co.id",
+    "ymail.com",
+    "hotmail.com",
+    "outlook.com",
+    "icloud.com",
+}
+
+
+def is_unique_lead(
+    name: str,
+    email: str,
+    seen_emails: set[str],
+    seen_names: set[str],
+    seen_domains: set[str],
+) -> tuple[bool, str]:
+    """Pastikan kandidat belum tercatat berdasarkan email, nama klinik, dan domain custom."""
+    norm_email = email.strip().lower()
+    norm_name = re.sub(r"\s+", " ", name.strip().lower())
+    domain = norm_email.split("@", 1)[1] if "@" in norm_email else ""
+
+    if norm_email in seen_emails:
+        return False, "duplicate email"
+    if norm_name in seen_names:
+        return False, "duplicate name"
+    if domain and domain not in FREE_EMAIL_DOMAINS and domain in seen_domains:
+        return False, f"duplicate domain {domain}"
+
+    seen_emails.add(norm_email)
+    seen_names.add(norm_name)
+    if domain and domain not in FREE_EMAIL_DOMAINS:
+        seen_domains.add(domain)
+    return True, ""
+
+
 def check_mx(email: str) -> bool:
     domain = email.split("@", 1)[1].strip()
     try:
@@ -622,10 +659,19 @@ def main() -> None:
     rows = []
     audit = []
     now_iso = datetime.now(timezone.utc).isoformat()
+    seen_emails: set[str] = set()
+    seen_names: set[str] = set()
+    seen_domains: set[str] = set()
 
     for c in CANDIDATES:
         email = c["email"].strip().lower()
         if not re.match(r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$", email):
+            continue
+        unique_ok, dup_reason = is_unique_lead(
+            c["name"], email, seen_emails, seen_names, seen_domains
+        )
+        if not unique_ok:
+            print(f"[SKIP DUP {dup_reason}] {c['name']} ({email})")
             continue
         mx_ok = check_mx(email)
         if not mx_ok:
