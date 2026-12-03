@@ -282,6 +282,13 @@ export default function Home() {
             <div className="grid grid-cols-2">
               {[
                 {
+                  title: 'Klinik Sehat Bersama (Demo)',
+                  desc: t.projects.other_klinik_desc,
+                  live: '/demo-klinik',
+                  banner: '/projects/klinik-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'WhatsApp Flow']
+                },
+                {
                   title: 'BotPesan',
                   desc: t.projects.other_botpesan_desc,
                   live: 'https://botpesan.com',
@@ -315,13 +322,6 @@ export default function Home() {
                   live: 'https://lightdevs.com',
                   banner: '/projects/lightdevs-banner.png',
                   tags: ['Next.js', 'Tailwind CSS']
-                },
-                {
-                  title: 'Klinik Sehat Bersama (Demo)',
-                  desc: t.projects.other_klinik_desc,
-                  live: '/demo-klinik',
-                  banner: '/projects/klinik-banner.png',
-                  tags: ['Next.js', 'TypeScript', 'WhatsApp Flow']
                 },
               ].map((project, idx, arr) => (
                 <motion.div 
