@@ -1,18 +1,38 @@
-name,city,email,website_status,website_url,signal,mx_verified
-Klinik Pratama Dr. Abdul Radjak Tegalan,Jakarta Timur,kliniktegalan45@gmail.com,ok,https://klinikabdulradjak.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Kiara,Jakarta Selatan,sahabatklinik62@gmail.com,ok,https://klinik24jam.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Jakarta Sehat,Jakarta Pusat,klinikpratama.jakartasehat@gmail.com,ok,https://klinikpratamajakartasehat.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Green Care,Bandung,klinikpratamagreencare@gmail.com,ok,https://greencare.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Daarut Tauhiid,Bandung,fo.pst.dt@gmail.com,ok,https://pesantrendt.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Imayu,Bandung Barat,imayuclearskin@gmail.com,ok,https://imayuclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama RUMATKITA Surabaya,Surabaya,adm.rumatkita@gmail.com,ok,https://rumatkita.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Usada Buana,Surabaya,usadabuanaklinik@gmail.com,none,,Belum memiliki website resmi atau domain sendiri,1
-Klinik Pratama Medika Pradhana,Surabaya,kritiksaran.medikapradhana@gmail.com,ok,https://klinikmedikapradhana.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Satria Gadingan,Yogyakarta,kliniksatriagdn2@gmail.com,ok,https://klinikpratamasatriagadingan.web.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Pratama Charu,Yogyakarta,charu.klinik@gmail.com,none,,Belum memiliki website resmi atau domain sendiri,1
-Nirmala Dental,Depok,klinikgiginirmaladepok@gmail.com,ok,https://nirmaladental.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Tirta Amerta,Sumenep,tirtaamerta4@gmail.com,ok,https://kliniktirtaamerta.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-GAIA Dental Clinic,Padang,gaiadentalclinic.id@gmail.com,ok,https://gaiadentalclinic.id,belum ada tombol pendaftaran WhatsApp langsung,1
-Kirari Dental Care,Bandung,kiraridentalcare@gmail.com,ok,https://kiraridentalcare.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Q-Smile Dental Care,Tanjungpinang,cvqsmiledental@gmail.com,ok,https://qsmiledental.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
-Klinik Sehat Plus BSD,Tangerang Selatan,sehatplus.medicalclinic@gmail.com,ok,https://sehatplusbsd.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+name,city,email,phone,wa_url,website_status,website_url,signal,mx_verified
+Klinik Pratama Dr. Abdul Radjak Tegalan,Jakarta Timur,kliniktegalan45@gmail.com,6289657465678,https://wa.me/6289657465678,ok,https://klinikabdulradjak.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Kiara,Jakarta Selatan,sahabatklinik62@gmail.com,,,ok,https://klinik24jam.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Jakarta Sehat,Jakarta Pusat,klinikpratama.jakartasehat@gmail.com,,,ok,https://klinikpratamajakartasehat.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Green Care,Bandung,klinikpratamagreencare@gmail.com,6282286000147,https://wa.me/6282286000147,ok,https://greencare.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Daarut Tauhiid,Bandung,fo.pst.dt@gmail.com,6282126605055,https://wa.me/6282126605055,ok,https://pesantrendt.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Imayu,Bandung Barat,imayuclearskin@gmail.com,6281394774928,https://wa.me/6281394774928,ok,https://imayuclinic.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama RUMATKITA Surabaya,Surabaya,adm.rumatkita@gmail.com,6285310007399,https://wa.me/6285310007399,ok,https://rumatkita.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Usada Buana,Surabaya,usadabuanaklinik@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Klinik Pratama Medika Pradhana,Surabaya,kritiksaran.medikapradhana@gmail.com,6282116200076,https://wa.me/6282116200076,ok,https://klinikmedikapradhana.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Satria Gadingan,Yogyakarta,kliniksatriagdn2@gmail.com,6285100401890,https://wa.me/6285100401890,ok,https://klinikpratamasatriagadingan.web.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Charu,Yogyakarta,charu.klinik@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Nirmala Dental,Depok,klinikgiginirmaladepok@gmail.com,628111766161,https://wa.me/628111766161,ok,https://nirmaladental.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Tirta Amerta,Sumenep,tirtaamerta4@gmail.com,6281249340040,https://wa.me/6281249340040,ok,https://kliniktirtaamerta.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+GAIA Dental Clinic,Padang,gaiadentalclinic.id@gmail.com,6281277882522,https://wa.me/6281277882522,ok,https://gaiadentalclinic.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Kirari Dental Care,Bandung,kiraridentalcare@gmail.com,6287785020868,https://wa.me/6287785020868,ok,https://kiraridentalcare.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Q-Smile Dental Care,Tanjungpinang,cvqsmiledental@gmail.com,6281270078749,https://wa.me/6281270078749,ok,https://qsmiledental.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Sehat Plus BSD,Tangerang Selatan,sehatplus.medicalclinic@gmail.com,6287833683388,https://wa.me/6287833683388,ok,https://sehatplusbsd.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Warga Utama,Semarang,klinik.wargautama@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Klinik Pratama Rawat Inap Kartika Husada,Malang,kartikahusada73@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Klinik Pratama Mami Pelita,Medan,kpmamipelita@gmail.com,6282114400455,https://wa.me/6282114400455,ok,https://klinikmamipelita.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Simpang Pemda,Medan,kliniksimpangpemda@gmail.com,6285359803740,https://wa.me/6285359803740,ok,https://kliniksimpangpemda.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Medan Medical Center,Medan,medanmedicalcenter@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Klinik Pratama dr. Annisyafitri,Bogor,adm.drannisyafitri@gmail.com,6285143510427,https://wa.me/6285143510427,ok,https://klinikdrannisyafitri.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Griya Husada,Bekasi,griyahusada631@gmail.com,6281290753303,https://wa.me/6281290753303,ok,https://griyahusada.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Cipto,Tangerang,klinikcipto100@gmail.com,,,ok,https://klinik24jam.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Sehat Medika,Bekasi,sehatmedika.25@gmail.com,628158881180,https://wa.me/628158881180,ok,https://kliniksehatmedika.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Ihsan Medika,Depok,klinikihsanmedika1@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Osadha Sanus Renes,Denpasar,sanusrenes@gmail.com,6285210010068,https://wa.me/6285210010068,ok,https://sanusrenes.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Utama Sari Dharma,Denpasar,info.saridharma@gmail.com,,,ok,https://saridharma.com,belum ada tombol pendaftaran WhatsApp langsung,1
+Klinik Utama Bali Purimedika,Denpasar,purimedikabali@gmail.com,,,ok,https://klinikutamabalipurimedika.net,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Utama WM Medika,Denpasar,klinikutamawmmedika@gmail.com,,,none,,Belum memiliki website resmi atau domain sendiri,1
+Bali Clinic Seminyak,Badung,adm.baliclinic@gmail.com,6281239999954,https://wa.me/6281239999954,ok,https://baliclinicmedical.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Suka Klinik,Badung,sukaclinicbali@gmail.com,6287861661920,https://wa.me/6287861661920,ok,https://sukaklinik.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Pratama Rawat Inap Mandiri,Makassar,klinik.pratamamandiri@gmail.com,628114150775,https://wa.me/628114150775,ok,https://pratama-mandiri.com,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+Klinik Utama Anak Pintar Indonesia,Jakarta Timur,klinikapin@gmail.com,6281315453734,https://wa.me/6281315453734,ok,https://dokterapin.net,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1
+JB Dental Clinic,Bekasi,jbdentalortho@gmail.com,,,broken,https://jb-dental.com,Website https://jb-dental.com tidak dapat diakses (CertificateVerifyError),1
+Klinik Utama Medika Antapani,Bandung,pbkmmedikaantapani@gmail.com,,,ok,https://medikaantapani.co.id,tampilan web bisa disederhanakan untuk alur pendaftaran pasien,1

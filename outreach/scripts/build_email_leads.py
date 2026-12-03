@@ -34,12 +34,33 @@ CANDIDATES = [
     {"name": "Klinik Pratama Medika Pradhana", "city": "Surabaya", "email": "kritiksaran.medikapradhana@gmail.com", "website_url": "https://klinikmedikapradhana.co.id"},
     {"name": "Klinik Pratama Satria Gadingan", "city": "Yogyakarta", "email": "kliniksatriagdn2@gmail.com", "website_url": "https://klinikpratamasatriagadingan.web.id"},
     {"name": "Klinik Pratama Charu", "city": "Yogyakarta", "email": "charu.klinik@gmail.com", "website_url": ""},
-    {"name": "Nirmala Dental", "city": "Depok", "email": "klinikgiginirmaladepok@gmail.com", "website_url": "https://nirmaladental.com"},
-    {"name": "Klinik Tirta Amerta", "city": "Sumenep", "email": "tirtaamerta4@gmail.com", "website_url": "https://kliniktirtaamerta.com"},
-    {"name": "GAIA Dental Clinic", "city": "Padang", "email": "gaiadentalclinic.id@gmail.com", "website_url": "https://gaiadentalclinic.id"},
-    {"name": "Kirari Dental Care", "city": "Bandung", "email": "kiraridentalcare@gmail.com", "website_url": "https://kiraridentalcare.com"},
-    {"name": "Q-Smile Dental Care", "city": "Tanjungpinang", "email": "cvqsmiledental@gmail.com", "website_url": "https://qsmiledental.com"},
+    {"name": "Nirmala Dental", "city": "Depok", "email": "klinikgiginirmaladepok@gmail.com", "website_url": "https://nirmaladental.com", "known_phone": "+628111766161"},
+    {"name": "Klinik Tirta Amerta", "city": "Sumenep", "email": "tirtaamerta4@gmail.com", "website_url": "https://kliniktirtaamerta.com", "known_phone": "+6281249340040"},
+    {"name": "GAIA Dental Clinic", "city": "Padang", "email": "gaiadentalclinic.id@gmail.com", "website_url": "https://gaiadentalclinic.id", "known_phone": "+6281277882522"},
+    {"name": "Kirari Dental Care", "city": "Bandung", "email": "kiraridentalcare@gmail.com", "website_url": "https://kiraridentalcare.com", "known_phone": "+6287785020868"},
+    {"name": "Q-Smile Dental Care", "city": "Tanjungpinang", "email": "cvqsmiledental@gmail.com", "website_url": "https://qsmiledental.com", "known_phone": "+6281270078749"},
     {"name": "Klinik Sehat Plus BSD", "city": "Tangerang Selatan", "email": "sehatplus.medicalclinic@gmail.com", "website_url": "https://sehatplusbsd.com"},
+    # Batch 2 (Semarang, Malang, Medan, Jabodetabek, Bali, Makassar, Bandung)
+    {"name": "Klinik Pratama Warga Utama", "city": "Semarang", "email": "klinik.wargautama@gmail.com", "website_url": ""},
+    {"name": "Klinik Pratama Rawat Inap Kartika Husada", "city": "Malang", "email": "kartikahusada73@gmail.com", "website_url": ""},
+    {"name": "Klinik Pratama Mami Pelita", "city": "Medan", "email": "kpmamipelita@gmail.com", "website_url": "https://klinikmamipelita.com"},
+    {"name": "Klinik Simpang Pemda", "city": "Medan", "email": "kliniksimpangpemda@gmail.com", "website_url": "https://kliniksimpangpemda.com"},
+    {"name": "Medan Medical Center", "city": "Medan", "email": "medanmedicalcenter@gmail.com", "website_url": ""},
+    {"name": "Klinik Pratama dr. Annisyafitri", "city": "Bogor", "email": "adm.drannisyafitri@gmail.com", "website_url": "https://klinikdrannisyafitri.com"},
+    {"name": "Klinik Griya Husada", "city": "Bekasi", "email": "griyahusada631@gmail.com", "website_url": "https://griyahusada.com"},
+    {"name": "Klinik Pratama Cipto", "city": "Tangerang", "email": "klinikcipto100@gmail.com", "website_url": "https://klinik24jam.com"},
+    {"name": "Klinik Pratama Sehat Medika", "city": "Bekasi", "email": "sehatmedika.25@gmail.com", "website_url": "https://kliniksehatmedika.com"},
+    {"name": "Klinik Pratama Ihsan Medika", "city": "Depok", "email": "klinikihsanmedika1@gmail.com", "website_url": ""},
+    {"name": "Osadha Sanus Renes", "city": "Denpasar", "email": "sanusrenes@gmail.com", "website_url": "https://sanusrenes.com"},
+    {"name": "Klinik Utama Sari Dharma", "city": "Denpasar", "email": "info.saridharma@gmail.com", "website_url": "https://saridharma.com"},
+    {"name": "Klinik Utama Bali Purimedika", "city": "Denpasar", "email": "purimedikabali@gmail.com", "website_url": "https://klinikutamabalipurimedika.net"},
+    {"name": "Klinik Utama WM Medika", "city": "Denpasar", "email": "klinikutamawmmedika@gmail.com", "website_url": ""},
+    {"name": "Bali Clinic Seminyak", "city": "Badung", "email": "adm.baliclinic@gmail.com", "website_url": "https://baliclinicmedical.com"},
+    {"name": "Suka Klinik", "city": "Badung", "email": "sukaclinicbali@gmail.com", "website_url": "https://sukaklinik.com"},
+    {"name": "Klinik Pratama Rawat Inap Mandiri", "city": "Makassar", "email": "klinik.pratamamandiri@gmail.com", "website_url": "https://pratama-mandiri.com"},
+    {"name": "Klinik Utama Anak Pintar Indonesia", "city": "Jakarta Timur", "email": "klinikapin@gmail.com", "website_url": "https://dokterapin.net"},
+    {"name": "JB Dental Clinic", "city": "Bekasi", "email": "jbdentalortho@gmail.com", "website_url": "https://jb-dental.com"},
+    {"name": "Klinik Utama Medika Antapani", "city": "Bandung", "email": "pbkmmedikaantapani@gmail.com", "website_url": "https://medikaantapani.co.id"},
 ]
 
 
@@ -52,18 +73,50 @@ def check_mx(email: str) -> bool:
         return False
 
 
-def inspect_site(url: str) -> tuple[str, str]:
-    """Cek status website riil & sinyal kebutuhan web via Scrapling Fetcher."""
+def to_wa_url(raw: str) -> tuple[str, str]:
+    """Konversi nomor HP Indonesia menjadi (digits_62, https://wa.me/62...)."""
+    if not raw:
+        return "", ""
+    d = re.sub(r"[^0-9]", "", raw)
+    if d.startswith("08"):
+        d = "62" + d[1:]
+    elif d.startswith("8") and len(d) >= 9:
+        d = "62" + d
+    if d.startswith("628") and 10 <= len(d) <= 15:
+        return d, f"https://wa.me/{d}"
+    return "", ""
+
+
+def inspect_site(url: str, known_phone: str = "") -> tuple[str, str, str, str]:
+    """Cek status website riil, sinyal kebutuhan web, dan ekstrak nomor WhatsApp via Scrapling Fetcher."""
+    wa_digits, wa_url = to_wa_url(known_phone)
     if not url:
-        return "none", "Belum memiliki website resmi atau domain sendiri"
+        return "none", "Belum memiliki website resmi atau domain sendiri", wa_digits, wa_url
     try:
         r = Fetcher.get(url, impersonate="chrome", timeout=10, follow_redirects=True)
         status = getattr(r, "status", 0)
         if status >= 400 or status == 0:
-            return "broken", f"Website {url} merespons HTTP {status}"
+            return "broken", f"Website {url} merespons HTTP {status}", wa_digits, wa_url
         html = (r.text or "") if hasattr(r, "text") else ""
         if not html and getattr(r, "body", None):
             html = r.body.decode("utf-8", errors="ignore")
+
+        if not wa_url:
+            m = re.search(
+                r"(?:wa\.me/|api\.whatsapp\.com/send\?phone=|whatsapp\.com/send\?phone=|tel:)(\+?62[0-9]{8,13}|08[0-9]{8,13})",
+                html,
+                re.I,
+            )
+            if m:
+                wa_digits, wa_url = to_wa_url(m.group(1))
+            if not wa_url:
+                visible_text = " ".join(r.css("body *:not(script):not(style)::text").getall())
+                id_mobile_re = r"(?<![0-9.])(?:\+62|62|0)[\s\-]*8(?:1[1-9]|2[1-3]|3[1-8]|5[1-9]|7[78]|8[1-9]|9[5-9])[0-9\s\-]{6,12}(?![0-9])"
+                for cand in re.findall(id_mobile_re, visible_text):
+                    wa_digits, wa_url = to_wa_url(cand)
+                    if wa_url:
+                        break
+
         low = html.lower()
         signals = []
         if "wa.me" not in low and "whatsapp" not in low:
@@ -72,9 +125,9 @@ def inspect_site(url: str) -> tuple[str, str]:
             signals.append("belum optimal untuk layar HP (tanpa meta viewport)")
         if not signals:
             signals.append("tampilan web bisa disederhanakan untuk alur pendaftaran pasien")
-        return "ok", "; ".join(signals)
+        return "ok", "; ".join(signals), wa_digits, wa_url
     except Exception as exc:
-        return "broken", f"Website {url} tidak dapat diakses ({type(exc).__name__})"
+        return "broken", f"Website {url} tidak dapat diakses ({type(exc).__name__})", wa_digits, wa_url
 
 
 def main() -> None:
@@ -91,11 +144,13 @@ def main() -> None:
             print(f"[SKIP MX] {c['name']} ({email})")
             continue
 
-        web_status, signal = inspect_site(c["website_url"])
+        web_status, signal, phone_62, wa_url = inspect_site(c["website_url"], c.get("known_phone", ""))
         row = {
             "name": c["name"],
             "city": c["city"],
             "email": email,
+            "phone": phone_62,
+            "wa_url": wa_url,
             "website_status": web_status,
             "website_url": c["website_url"],
             "signal": signal,
@@ -103,13 +158,13 @@ def main() -> None:
         }
         rows.append(row)
         audit.append({"verified_at": now_iso, "row": row})
-        print(f"[OK] {c['name']} | {email} | web={web_status} | {signal}")
+        print(f"[OK] {c['name']} | {email} | wa={wa_url or '-'} | web={web_status}")
 
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
             f,
-            fieldnames=["name", "city", "email", "website_status", "website_url", "signal", "mx_verified"],
+            fieldnames=["name", "city", "email", "phone", "wa_url", "website_status", "website_url", "signal", "mx_verified"],
         )
         writer.writeheader()
         writer.writerows(rows)
@@ -118,7 +173,8 @@ def main() -> None:
         for item in audit:
             f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
-    print(f"\nTotal {len(rows)} lead klinik ber-email terverifikasi disimpan ke {OUT_CSV}")
+    wa_count = sum(1 for r in rows if r["wa_url"])
+    print(f"\nTotal {len(rows)} lead klinik ({wa_count} punya link WA) disimpan ke {OUT_CSV}")
 
 
 if __name__ == "__main__":

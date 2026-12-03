@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import email
+import html
 import imaplib
 import logging
 import smtplib
@@ -23,6 +24,7 @@ from email.header import decode_header
 from email.message import EmailMessage
 from email.utils import formataddr, parseaddr
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import dns.resolver
 import httpx
@@ -48,6 +50,8 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             name TEXT NOT NULL,
             city TEXT,
             email TEXT UNIQUE NOT NULL,
+            phone TEXT,
+            wa_url TEXT,
             website_status TEXT,
             website_url TEXT,
             signal TEXT,
@@ -58,6 +62,11 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         )
         """
     )
+    for col_def in ("phone TEXT", "wa_url TEXT"):
+        try:
+            conn.execute(f"ALTER TABLE prospects ADD COLUMN {col_def}")
+        except sqlite3.OperationalError:
+            pass
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS send_log (
@@ -83,15 +92,19 @@ def sync_csv_to_db(conn: sqlite3.Connection, csv_path: Path) -> int:
             em = (row.get("email") or "").strip().lower()
             if not em or "@" not in em:
                 continue
+            phone = (row.get("phone") or "").strip()
+            wa_url = (row.get("wa_url") or "").strip()
             cur = conn.execute(
                 """
-                INSERT OR IGNORE INTO prospects (name, city, email, website_status, website_url, signal)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT OR IGNORE INTO prospects (name, city, email, phone, wa_url, website_status, website_url, signal)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     (row.get("name") or "").strip(),
                     (row.get("city") or "").strip(),
                     em,
+                    phone,
+                    wa_url,
                     (row.get("website_status") or "none").strip(),
                     (row.get("website_url") or "").strip(),
                     (row.get("signal") or "").strip(),
@@ -99,22 +112,37 @@ def sync_csv_to_db(conn: sqlite3.Connection, csv_path: Path) -> int:
             )
             if cur.rowcount > 0:
                 added += 1
+            elif phone or wa_url:
+                conn.execute(
+                    """
+                    UPDATE prospects
+                    SET phone = COALESCE(NULLIF(phone, ''), ?),
+                        wa_url = COALESCE(NULLIF(wa_url, ''), ?)
+                    WHERE email = ?
+                    """,
+                    (phone, wa_url, em),
+                )
     conn.commit()
     if added:
         logger.info(f"Sinkronisasi CSV: {added} prospek baru ditambahkan.")
     return added
 
 
-def notify_telegram(text: str) -> None:
+def notify_telegram(
+    text: str,
+    parse_mode: str | None = None,
+    reply_markup: dict | None = None,
+) -> None:
     if not (Config.TELEGRAM_BOT_TOKEN and Config.TELEGRAM_ADMIN_CHAT_ID):
         return
     try:
         url = f"https://api.telegram.org/bot{Config.TELEGRAM_BOT_TOKEN}/sendMessage"
-        httpx.post(
-            url,
-            json={"chat_id": Config.TELEGRAM_ADMIN_CHAT_ID, "text": text},
-            timeout=10,
-        )
+        payload: dict = {"chat_id": Config.TELEGRAM_ADMIN_CHAT_ID, "text": text}
+        if parse_mode:
+            payload["parse_mode"] = parse_mode
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        httpx.post(url, json=payload, timeout=10)
     except Exception as exc:
         logger.warning(f"Gagal kirim notif Telegram: {exc}")
 
@@ -178,6 +206,61 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
     body = body.replace("\u2014", "-").replace("\u2013", "-")
     subject = subject.replace("\u2014", "-").replace("\u2013", "-")
     return subject, body
+
+
+def compose_wa_outreach(prospect: sqlite3.Row) -> str:
+    """Pesan outreach WhatsApp singkat mengikuti prinsip Humanizer (tanpa em dash)."""
+    name = prospect["name"]
+    city = prospect["city"] or "area Anda"
+    web_status = prospect["website_status"]
+
+    if web_status == "none":
+        obs = f"Saya sempat cari info {name} di {city} dan lihat belum ada website resminya untuk info jadwal dokter dan pendaftaran."
+    elif web_status == "broken":
+        obs = f"Saya sempat coba buka website {name}, sepertinya sedang bermasalah saat diakses."
+    else:
+        obs = f"Saya sempat lihat profil {name} di {city} dan menyiapkan contoh alur website klinik yang lebih ringkas untuk pasien."
+
+    msg = (
+        f"Halo tim {name}, salam kenal saya Gusti Cahya, developer web. {obs}\n\n"
+        f"Ini contoh tampilan website klinik dengan info poli, jadwal dokter, dan form daftar langsung ke WhatsApp: {Config.DEMO_URL}\n\n"
+        f"Jika berkenan, boleh saya kirimkan rincian penyesuaiannya untuk {name}?"
+    )
+    return msg.replace("\u2014", "-").replace("\u2013", "-")
+
+
+def build_outreach_report(
+    prospect: sqlite3.Row,
+    subject: str,
+    sent_today: int,
+    total_sent: int,
+) -> tuple[str, dict | None]:
+    """Format laporan Telegram dengan one-tap copy (<code>) dan link Open to WhatsApp."""
+    name = prospect["name"]
+    city = prospect["city"] or "-"
+    email_addr = prospect["email"]
+    wa_url = (prospect["wa_url"] or "").strip() if "wa_url" in prospect.keys() else ""
+    wa_msg = compose_wa_outreach(prospect)
+
+    if wa_url:
+        wa_prefill = f"{wa_url}?text={quote_plus(wa_msg)}"
+        wa_line = f"WhatsApp: {html.escape(wa_url)}"
+        markup = {"inline_keyboard": [[{"text": "Open to WhatsApp", "url": wa_prefill}]]}
+    else:
+        wa_line = "WhatsApp: <code>Belum tersedia di sumber</code>"
+        markup = None
+
+    text = (
+        f"Outreach Terkirim ({sent_today}/{Config.MAX_DAILY_SENDS} hari ini)\n"
+        f"Klinik: <code>{html.escape(name)}</code>\n"
+        f"Kota: <code>{html.escape(city)}</code>\n"
+        f"Email: <code>{html.escape(email_addr)}</code>\n"
+        f"Subjek: <code>{html.escape(subject)}</code>\n"
+        f"Total terkirim: <code>{total_sent}</code>\n"
+        f"{wa_line}\n\n"
+        f"Pesan Outreach WA:\n<code>{html.escape(wa_msg)}</code>"
+    )
+    return text, markup
 
 
 def send_email_smtp(to_addr: str, subject: str, body: str, dry_run: bool = False) -> None:
@@ -291,14 +374,10 @@ def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bo
             logger.info(
                 f"Terkirim ke {row['name']} ({to_addr}) [{sent_today + 1}/{Config.MAX_DAILY_SENDS}]"
             )
-            notify_telegram(
-                f"Outreach Terkirim ({sent_today + 1}/{Config.MAX_DAILY_SENDS} hari ini)\n"
-                f"Klinik: {row['name']}\n"
-                f"Kota: {row['city'] or '-'}\n"
-                f"Email: {to_addr}\n"
-                f"Subjek: {subject}\n"
-                f"Total terkirim: {total_sent}"
+            report_text, report_markup = build_outreach_report(
+                row, subject, sent_today + 1, total_sent
             )
+            notify_telegram(report_text, parse_mode="HTML", reply_markup=report_markup)
         return True
     except Exception as exc:
         err_msg = str(exc)[:300]
