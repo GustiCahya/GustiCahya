@@ -7,10 +7,10 @@ export const translations = {
       contact: "Contact"
     },
     hero: {
-      sub: "n8n Automation & AI Integration Specialist",
+      sub: "MVP Developer & AI Integration Specialist",
       h1_1: "I turn manual busywork into ",
       h1_2: "workflows that run themselves.",
-      lead: "n8n automation and AI integration for teams who'd rather build than repeat the same five steps by hand, every single day.",
+      lead: "MVP development and AI integration for teams who'd rather launch real products fast than repeat the same five steps by hand, every single day.",
       btn_work: "See the work",
       btn_contact: "Start a project",
       trust: "Also available for company profile websites, admin systems, and mobile apps."
@@ -96,10 +96,10 @@ export const translations = {
       contact: "Kontak"
     },
     hero: {
-      sub: "n8n Automation & AI Integration Specialist",
+      sub: "MVP Developer & AI Integration Specialist",
       h1_1: "Saya mengubah pekerjaan manual menjadi ",
       h1_2: "workflow yang berjalan secara otomatis.",
-      lead: "n8n automation dan integrasi AI untuk tim yang lebih suka membangun daripada mengulang lima langkah yang sama secara manual setiap hari.",
+      lead: "MVP Developer dan integrasi AI untuk tim yang lebih suka membangun produk nyata daripada mengulang lima langkah yang sama secara manual setiap hari.",
       btn_work: "Lihat hasil kerja",
       btn_contact: "Mulai proyek",
       trust: "Melayani pembuatan web company profile, sistem admin dan mobile app."
@@ -185,10 +185,10 @@ export const translations = {
       contact: "联系"
     },
     hero: {
-      sub: "n8n 自动化与人工智能集成专家",
+      sub: "MVP 开发与人工智能集成专家",
       h1_1: "我将繁琐的手动工作转化为 ",
       h1_2: "自动运行的工作流程。",
-      lead: "为那些宁愿构建新事物，也不愿每天手动重复相同步骤的团队提供 n8n 自动化与人工智能集成服务。",
+      lead: "为希望快速构建真实产品、摆脱每天手动重复相同步骤的团队提供 MVP 开发与人工智能集成服务。",
       btn_work: "查看作品",
       btn_contact: "开始项目",
       trust: "也提供企业官网开发、后台管理系统及移动应用定制服务。"
