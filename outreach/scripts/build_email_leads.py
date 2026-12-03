@@ -61,6 +61,24 @@ CANDIDATES = [
     {"name": "Klinik Utama Anak Pintar Indonesia", "city": "Jakarta Timur", "email": "klinikapin@gmail.com", "website_url": "https://dokterapin.net"},
     {"name": "JB Dental Clinic", "city": "Bekasi", "email": "jbdentalortho@gmail.com", "website_url": "https://jb-dental.com"},
     {"name": "Klinik Utama Medika Antapani", "city": "Bandung", "email": "pbkmmedikaantapani@gmail.com", "website_url": "https://medikaantapani.co.id"},
+    # Batch 3 (Jambi, Palembang, Balikpapan, Samarinda, Banjarmasin, Pontianak, Solo, Cirebon, Tasikmalaya)
+    {"name": "Klinik Pratama Happy", "city": "Jambi", "email": "klinik.pratama.happy@gmail.com", "website_url": ""},
+    {"name": "Klinik Utama Clevia", "city": "Palembang", "email": "klinikutamaclevia@gmail.com", "website_url": "https://klinikclevia.com"},
+    {"name": "Klinik Korpri Balikpapan", "city": "Balikpapan", "email": "klinik.korpribpn@gmail.com", "website_url": ""},
+    {"name": "MySkinlab Balikpapan", "city": "Balikpapan", "email": "myskinlab.id@gmail.com", "website_url": "https://myskinlab.id"},
+    {"name": "Ethereal Medical Clinic", "city": "Balikpapan", "email": "etherealmedicalclinc@gmail.com", "website_url": ""},
+    {"name": "Klinik Kumala", "city": "Samarinda", "email": "klinikkumala@gmail.com", "website_url": "https://klinikkumala.com"},
+    {"name": "VERYWELL Dental Clinic", "city": "Samarinda", "email": "verywelldentalcare@gmail.com", "website_url": "https://verywelldentalclinic.my.id"},
+    {"name": "Klinik Amanda Banjarmasin", "city": "Banjarmasin", "email": "klinikamandabjm@gmail.com", "website_url": ""},
+    {"name": "Laboratorium Klinik Asy-Syaafi", "city": "Banjarmasin", "email": "asysyaafi.medical@gmail.com", "website_url": "https://asy-syaafi.id"},
+    {"name": "Laboratorium Klinik dr. Tony", "city": "Banjarmasin", "email": "laboratoriumdrtony@gmail.com", "website_url": "https://labdrtony.com"},
+    {"name": "Klinik Utama Aisyiyah Pontianak", "city": "Pontianak", "email": "klinik.aisyiyah.ptk@gmail.com", "website_url": ""},
+    {"name": "Klinik Kitamura Pancasila", "city": "Pontianak", "email": "kitamuranew@gmail.com", "website_url": "https://klinikkitamura.co.id"},
+    {"name": "Klinik Utama Senyum Sehat", "city": "Surakarta", "email": "senyumsehat.clinic@gmail.com", "website_url": "https://kliniksenyumsehat.com"},
+    {"name": "Derma9 Klinik Kecantikan", "city": "Surakarta", "email": "ptdermanine@gmail.com", "website_url": "https://klinikderma9solo.com"},
+    {"name": "Ester Dental Clinic", "city": "Surakarta", "email": "esterdentalclinic@gmail.com", "website_url": "https://esterdental.com"},
+    {"name": "Klinik Utama Fuji", "city": "Cirebon", "email": "klinikutamafuji@gmail.com", "website_url": "https://klinikfuji.com"},
+    {"name": "Yuksehat Klinik", "city": "Tasikmalaya", "email": "yuksehat.klinik@gmail.com", "website_url": "https://yuksehatklinik.id"},
 ]
 
 
