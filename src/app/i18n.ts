@@ -52,6 +52,7 @@ export const translations = {
       other_3_desc: "Website for a private airport transfer and tour business in Lombok - routes with fixed pricing, online booking, and content in English, Indonesian, and Chinese.",
       other_4_desc: "A digital product studio turning creator reach and domain expertise into automated digital assets, powered by robust workflow automation and web engineering.",
       other_klinik_desc: "Demo clinic company profile website with interactive polyclinic services, doctor schedule filters, and direct WhatsApp registration flow.",
+      other_hotel_villa_desc: "Demo luxury hotel and villa website featuring a continuous 33-photo WebGL 2 zoom dive and direct WhatsApp booking without OTA commissions.",
       btn_view: "View Project"
     },
     about: {
@@ -141,6 +142,7 @@ export const translations = {
       other_3_desc: "Website untuk bisnis transfer bandara dan tur privat di Lombok - rute dengan harga tetap, pemesanan online, serta konten dalam bahasa Inggris, Indonesia, dan Mandarin.",
       other_4_desc: "Digital product studio yang mengubah audiens kreator dan keahlian spesifik menjadi aset digital otomatis, didukung workflow automation dan web engineering.",
       other_klinik_desc: "Demo website company profile klinik dengan pilihan layanan poli interaktif, filter jadwal dokter, dan alur pendaftaran langsung ke WhatsApp.",
+      other_hotel_villa_desc: "Demo website hotel & villa mewah dengan tur zoom WebGL 2 berkesinambungan (33 foto) serta alur direct booking WhatsApp untuk mengurangi komisi OTA.",
       btn_view: "Lihat Proyek"
     },
     about: {
@@ -230,6 +232,7 @@ export const translations = {
       other_3_desc: "为龙目岛私人机场接送与旅游业务打造的网站 - 提供固定价格的路线、在线预订，并支持英文、印尼文和中文。",
       other_4_desc: "一家数字产品工作室，将创作者影响力和深厚专业知识转化为自动化数字资产，由强大的工作流自动化与网络工程提供支持。",
       other_klinik_desc: "诊所官网演示模板，包含互动科室服务展示、医生排班筛选以及直连 WhatsApp 的预约登记流程。",
+      other_hotel_villa_desc: "高端酒店与别墅演示网站，提供 33 张照片的 WebGL 2 连续变焦浏览体验，以及直连 WhatsApp 的免 OTA 佣金直接预订流程。",
       btn_view: "查看项目"
     },
     about: {

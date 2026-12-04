@@ -1,0 +1,362 @@
+{
+  "eslint.config.mjs": {
+    "mtime": 1792456020.0806866,
+    "seen": 1796389203.5029895,
+    "ast_hash": "6c4307ffa009658f5c97f5629094c0c2",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1792456020.0806866,
+    "seen": 1796389203.5029895,
+    "ast_hash": "025f4fcb6024b3524d19492cf7ce54a2",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/app/components/ClinicSite.tsx": {
+    "mtime": 1796172842.345142,
+    "seen": 1796389203.5029895,
+    "ast_hash": "e7770feac82355e67722c4d5b3870556",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/app/data/clinicData.ts": {
+    "mtime": 1796172581.1610374,
+    "seen": 1796389203.5029895,
+    "ast_hash": "026e0398afea209aec8c1b216f5a6834",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/app/globals.css": {
+    "mtime": 1796172583.480886,
+    "seen": 1796389203.5029895,
+    "ast_hash": "72841e9a62e9aa42ab2cb391751910ba",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/app/layout.tsx": {
+    "mtime": 1796172585.4415011,
+    "seen": 1796389203.5029895,
+    "ast_hash": "bcca18e738418c5b02fb6ad521e8c772",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/app/page.tsx": {
+    "mtime": 1796172643.9261465,
+    "seen": 1796389203.5029895,
+    "ast_hash": "9c55682b93a714bb294415f1834370d4",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/eslint.config.mjs": {
+    "mtime": 1796169968.8682792,
+    "seen": 1796389203.5029895,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/next.config.ts": {
+    "mtime": 1796263151.0285485,
+    "seen": 1796389203.5029895,
+    "ast_hash": "b7274eac1e4c15ede42a55d39529b2ce",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/package.json": {
+    "mtime": 1796172332.124833,
+    "seen": 1796389203.5029895,
+    "ast_hash": "170711c3a82d5f67cbb9d25d89d77022",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/tsconfig.json": {
+    "mtime": 1796172332.1238344,
+    "seen": 1796389203.5029895,
+    "ast_hash": "02fc19ad21338c2ab820a70136310db4",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/build_email_leads.py": {
+    "mtime": 1796345144.1213481,
+    "seen": 1796389203.5029895,
+    "ast_hash": "e4d9bcd00fb08a4c965820e20ae67d09",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/scrape_klinik_guardrail.py": {
+    "mtime": 1796174729.8109198,
+    "seen": 1796389203.5029895,
+    "ast_hash": "8cff30687446052f788d7b1a35641da3",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/scraper.py": {
+    "mtime": 1796030556.2388935,
+    "seen": 1796389203.5029895,
+    "ast_hash": "de2e19c231df625337966790b4ea8350",
+    "semantic_hash": ""
+  },
+  "outreach/vps_engine/config.py": {
+    "mtime": 1796220066.882493,
+    "seen": 1796389203.5029895,
+    "ast_hash": "3c6afb0ee074c30f2d0fb540c9ba34e7",
+    "semantic_hash": ""
+  },
+  "outreach/vps_engine/deploy_vps.py": {
+    "mtime": 1796264869.662278,
+    "seen": 1796389203.5029895,
+    "ast_hash": "e3a28490ccd86ad6f21481d75c6e3c77",
+    "semantic_hash": ""
+  },
+  "outreach/vps_engine/outreach_worker.py": {
+    "mtime": 1796294238.4893527,
+    "seen": 1796389203.5029895,
+    "ast_hash": "8ce0b945364652516a1b89d8c412f81c",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1792456020.0806866,
+    "seen": 1796389203.5029895,
+    "ast_hash": "0033b6a41886a9ded4c8df302557b87f",
+    "semantic_hash": ""
+  },
+  "src/app/demo-klinik/clinicData.ts": {
+    "mtime": 1796174078.1973138,
+    "seen": 1796389203.5029895,
+    "ast_hash": "87678662fca0db8d8720a2f70c82a159",
+    "semantic_hash": ""
+  },
+  "src/app/demo-klinik/demo-klinik.module.css": {
+    "mtime": 1796174081.6776986,
+    "seen": 1796389203.5029895,
+    "ast_hash": "b731b4cbb5f66274f734fedcee682535",
+    "semantic_hash": ""
+  },
+  "src/app/demo-klinik/layout.tsx": {
+    "mtime": 1796174080.1065805,
+    "seen": 1796389203.5029895,
+    "ast_hash": "6d65ebb36dacfe0595e26cadbfea6bd6",
+    "semantic_hash": ""
+  },
+  "src/app/demo-klinik/page.tsx": {
+    "mtime": 1796174084.1269457,
+    "seen": 1796389203.5029895,
+    "ast_hash": "fa055cfb5482678dcf1621d214757da6",
+    "semantic_hash": ""
+  },
+  "src/app/i18n.ts": {
+    "mtime": 1796389511.4135258,
+    "seen": 1796390003.1802092,
+    "ast_hash": "dd4986821f7a998e5b79b66f4d587fcc",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1796263153.550585,
+    "seen": 1796389203.5029895,
+    "ast_hash": "6365701fba1700d480aafc33cbddca01",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1796389511.6090703,
+    "seen": 1796390003.1802092,
+    "ast_hash": "461a3aba8a5538e519b0b5b2e54356fd",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1796263174.7570817,
+    "seen": 1796389203.5029895,
+    "ast_hash": "28cb982ffcc3d724ff60d380059fc6a5",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795879653.373933,
+    "seen": 1796389203.5029895,
+    "ast_hash": "9a0372f3ee19a7ad2c6a7e18c1322373",
+    "semantic_hash": ""
+  },
+  "docs/21_09_2026_portfolio.md": {
+    "mtime": 1796216755.6892781,
+    "seen": 1796389203.5029895,
+    "ast_hash": "7232c7947e65af1c8cf541c9c766ec98",
+    "semantic_hash": ""
+  },
+  "docs/strategi_ekspansi_cold_outreach.md": {
+    "mtime": 1796294110.5447333,
+    "seen": 1796389203.5029895,
+    "ast_hash": "8f334866dccac3c9821b7b7bb34f521b",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/README.md": {
+    "mtime": 1796172645.934632,
+    "seen": 1796389203.5029895,
+    "ast_hash": "1ae71b4962781cb06dd61a62da9c2ec2",
+    "semantic_hash": ""
+  },
+  "outreach/docs/model_bisnis_jasa_web_mobile_app_bot_berbasis_boilerplate.md": {
+    "mtime": 1795939399.255037,
+    "seen": 1796389203.5029895,
+    "ast_hash": "52f50ca96a795e7c3c3d11b5ae9042fd",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/PANDUAN-SCRAPING.md": {
+    "mtime": 1796030608.6347694,
+    "seen": 1796389203.5029895,
+    "ast_hash": "4a5ae5d17e4420c7aaa0230571fa5f4f",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/requirements.txt": {
+    "mtime": 1796030559.9875274,
+    "seen": 1796389203.5029895,
+    "ast_hash": "211c06919374057484ac6936024311c6",
+    "semantic_hash": ""
+  },
+  "outreach/templates/wa-klinik.md": {
+    "mtime": 1796030587.9375832,
+    "seen": 1796389203.5029895,
+    "ast_hash": "35a547843a418b49dfaafe8f5e664315",
+    "semantic_hash": ""
+  },
+  "outreach/vps_engine/requirements.txt": {
+    "mtime": 1796220065.1276138,
+    "seen": 1796389203.5029895,
+    "ast_hash": "233ab4e1cca40e03fc883cb7cf86906a",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/public/file.svg": {
+    "mtime": 1796169968.9691606,
+    "seen": 1796389203.5029895,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/public/globe.svg": {
+    "mtime": 1796169968.99509,
+    "seen": 1796389203.5029895,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/public/klinik-facade.svg": {
+    "mtime": 1796172578.4812083,
+    "seen": 1796389203.5029895,
+    "ast_hash": "d89b7715c765157f3ed8c47d130aecf2",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/public/next.svg": {
+    "mtime": 1796169969.0220354,
+    "seen": 1796389203.5029895,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/public/vercel.svg": {
+    "mtime": 1796169969.0511284,
+    "seen": 1796389203.5029895,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/public/window.svg": {
+    "mtime": 1796169969.0800495,
+    "seen": 1796389203.5029895,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
+  "public/klinik-facade.svg": {
+    "mtime": 1796172578.4812083,
+    "seen": 1796389203.5029895,
+    "ast_hash": "d89b7715c765157f3ed8c47d130aecf2",
+    "semantic_hash": ""
+  },
+  "public/projects/botpesan-banner.png": {
+    "mtime": 1795935686.5438442,
+    "seen": 1796389203.5029895,
+    "ast_hash": "e955804e9647e533beec76bfb73f3eb1",
+    "semantic_hash": ""
+  },
+  "public/projects/klinik-banner.png": {
+    "mtime": 1796174100.9844415,
+    "seen": 1796389203.5029895,
+    "ast_hash": "a00812c31af9e3ab519266d3320600e8",
+    "semantic_hash": ""
+  },
+  "public/projects/latihantrading-banner.png": {
+    "mtime": 1795935686.666514,
+    "seen": 1796389203.5029895,
+    "ast_hash": "5f19be68aa0669e733ea80c9a7f0e07a",
+    "semantic_hash": ""
+  },
+  "public/projects/lightdevs-banner.png": {
+    "mtime": 1795935687.3601854,
+    "seen": 1796389203.5029895,
+    "ast_hash": "675482b734ef6fc3934f145c1b90a027",
+    "semantic_hash": ""
+  },
+  "public/projects/lomboktransfer-banner.png": {
+    "mtime": 1792479307.360057,
+    "seen": 1796389203.5029895,
+    "ast_hash": "5dd5e76f0fd727d3b69acc8344f44104",
+    "semantic_hash": ""
+  },
+  "public/projects/paperpump-banner.png": {
+    "mtime": 1795935956.132452,
+    "seen": 1796389203.5029895,
+    "ast_hash": "f19d24f6554b2d5be5cd22b9b4f5e0cd",
+    "semantic_hash": ""
+  },
+  "public/projects/references/paperpump.png": {
+    "mtime": 1795935870.9695747,
+    "seen": 1796389203.5029895,
+    "ast_hash": "8bc3b7b63c769f056d44f763435d7de3",
+    "semantic_hash": ""
+  },
+  "src/app/icon.png": {
+    "mtime": 1792456020.0946908,
+    "seen": 1796389203.5029895,
+    "ast_hash": "8c7b553690cb68545010c64b329b20ef",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/AerisCanvas.tsx": {
+    "mtime": 1796389832.41221,
+    "seen": 1796390003.1802092,
+    "ast_hash": "144cc505f9d48896e555195a628de2fe",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/BookingModals.tsx": {
+    "mtime": 1796389832.712457,
+    "seen": 1796390003.1802092,
+    "ast_hash": "c5e28d28d08d96d00b45efe8e9722c7e",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/aerisData.ts": {
+    "mtime": 1796389484.9135754,
+    "seen": 1796390003.1802092,
+    "ast_hash": "0501d161d2901a52abef8047fe389a5b",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/demo-hotel-villa.module.css": {
+    "mtime": 1796389891.8176396,
+    "seen": 1796390003.1802092,
+    "ast_hash": "29c1e101981c5db6fbcdbb88f105702d",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/layout.tsx": {
+    "mtime": 1796389302.2374501,
+    "seen": 1796390003.1802092,
+    "ast_hash": "9e261606a8ef6c268a05dfd5bc32c0cb",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/page.tsx": {
+    "mtime": 1796389928.546673,
+    "seen": 1796390003.1802092,
+    "ast_hash": "6259b0539d15cda76b21933cb7c2e909",
+    "semantic_hash": ""
+  },
+  "public/projects/hotel-villa-banner.png": {
+    "mtime": 1796389956.5118484,
+    "seen": 1796390003.1812062,
+    "ast_hash": "7265f06ef82d508c8b74ea9c09103941",
+    "semantic_hash": ""
+  },
+  "outreach/demo-klinik/package-lock.json": {
+    "mtime": 1796172841.5113173,
+    "seen": 1796389203.5029895,
+    "ast_hash": "006e09dc783ba5b01ee9669b5c678001",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1792456228.9496505,
+    "seen": 1796389203.5029895,
+    "ast_hash": "fcf489003371c415ad3bc96fc0f948d7",
+    "semantic_hash": ""
+  },
+  "pnpm-lock.yaml": {
+    "mtime": 1792456020.0806866,
+    "seen": 1796389203.5029895,
+    "ast_hash": "4cb0ead9d1d734d17c1d2a1b44fb9603",
+    "semantic_hash": ""
+  }
+}

@@ -282,6 +282,13 @@ export default function Home() {
             <div className="grid grid-cols-2">
               {[
                 {
+                  title: 'AERIS Sky Homes - Hotel & Villa (Demo)',
+                  desc: t.projects.other_hotel_villa_desc,
+                  live: '/demo-hotel-villa',
+                  banner: '/projects/hotel-villa-banner.png',
+                  tags: ['Next.js', 'WebGL 2', 'Direct WA Booking']
+                },
+                {
                   title: 'Klinik Sehat Bersama (Demo)',
                   desc: t.projects.other_klinik_desc,
                   live: '/demo-klinik',
