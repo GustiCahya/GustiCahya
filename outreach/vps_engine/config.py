@@ -33,3 +33,12 @@ class Config:
 
     LEADS_CSV = Path(os.getenv("LEADS_CSV", str(BASE_DIR / "klinik-email-prospects.csv")))
     DB_PATH = Path(os.getenv("DB_PATH", str(BASE_DIR / "outreach.db")))
+
+    _env_banner = os.getenv("BANNER_PATH", "").strip()
+    _local_banner = BASE_DIR / "klinik-banner.png"
+    _repo_banner = BASE_DIR.parent.parent / "public" / "projects" / "klinik-banner.png"
+    BANNER_PATH = (
+        Path(_env_banner)
+        if _env_banner
+        else (_local_banner if _local_banner.exists() else _repo_banner)
+    )

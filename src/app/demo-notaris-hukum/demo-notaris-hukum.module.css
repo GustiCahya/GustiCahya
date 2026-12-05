@@ -1,0 +1,1023 @@
+.page {
+  min-height: 100vh;
+  background-color: #faf8f4;
+  color: #121b17;
+  font-family: var(--font-legal-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.page a,
+.page button,
+.page select,
+.page input[type="date"],
+.page input[type="checkbox"],
+.page label[for] {
+  cursor: pointer;
+}
+
+.page :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #6e4b28;
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(250, 248, 244, 0.96);
+  border-bottom: 1px solid #ded8ce;
+}
+
+.headerInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brandLink {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #121b17;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.brandName {
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.brandSub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6e4b28;
+  margin-top: 2px;
+}
+
+.navDesktop {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navLink {
+  color: #3e4a44;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navLink:hover {
+  color: #121b17;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btnBackPortfolio {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #b8b0a2;
+  color: #121b17;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btnBackPortfolio:hover {
+  background-color: #efeae0;
+}
+
+.btnHeaderPrimary {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background-color: #121b17;
+  color: #faf8f4;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btnHeaderPrimary:hover {
+  background-color: #213029;
+}
+
+.mobileMenuToggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #b8b0a2;
+  background-color: #ffffff;
+  color: #121b17;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mobileDrawer {
+  border-top: 1px solid #ded8ce;
+  background-color: #faf8f4;
+  padding: 16px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobileDrawerLink {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: #121b17;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #ebe5da;
+}
+
+/* Asymmetric Hero */
+.heroSection {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid #ded8ce;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.demoBannerNote {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6e4b28;
+}
+
+.heroHeading {
+  margin: 0 0 20px;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #121b17;
+}
+
+.heroLead {
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #3e4a44;
+  max-width: 58ch;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btnPrimary {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 0;
+  background-color: #121b17;
+  color: #faf8f4;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnPrimary:hover {
+  background-color: #213029;
+}
+
+.btnPrimary:disabled {
+  background-color: #6b7280;
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid #8a8274;
+  background-color: #ffffff;
+  color: #121b17;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnSecondary:hover {
+  background-color: #f1ece2;
+}
+
+.heroMetaNote {
+  margin: 0;
+  font-size: 13px;
+  color: #525e58;
+  border-left: 2px solid #6e4b28;
+  padding-left: 12px;
+}
+
+/* Live Consultation Dossier Card (Hero Right) */
+.dossierCard {
+  background-color: #ffffff;
+  border: 1px solid #d7d0c4;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 14px 36px -22px rgba(18, 27, 23, 0.25);
+}
+
+.dossierHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e7e1d6;
+  margin-bottom: 16px;
+}
+
+.dossierTag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6e4b28;
+}
+
+.dossierEstimate {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3e4a44;
+  font-variant-numeric: tabular-nums;
+}
+
+.dossierTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #121b17;
+}
+
+.dossierSummary {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #3e4a44;
+  line-height: 1.55;
+}
+
+.dossierListHeading {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #121b17;
+}
+
+.dossierList {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #3e4a44;
+}
+
+.dossierFooter {
+  padding-top: 14px;
+  border-top: 1px solid #e7e1d6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dossierReadiness {
+  font-size: 13px;
+  font-weight: 600;
+  color: #121b17;
+  font-variant-numeric: tabular-nums;
+}
+
+.dossierSwitchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chipIdle,
+.chipActive {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chipIdle {
+  border: 1px solid #c9c1b3;
+  background-color: #faf8f4;
+  color: #121b17;
+}
+
+.chipIdle:hover {
+  background-color: #efeae0;
+}
+
+.chipActive {
+  border: 1px solid #121b17;
+  background-color: #121b17;
+  color: #faf8f4;
+}
+
+/* Interactive Practice & Checklist Ledger */
+.ledgerSection {
+  padding: 72px 0;
+}
+
+.sectionTopRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.sectionEyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6e4b28;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #121b17;
+}
+
+.sectionLead {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #3e4a44;
+  max-width: 56ch;
+}
+
+.searchControlWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #121b17;
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.inputControl {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #8a8274;
+  background-color: #ffffff;
+  color: #121b17;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.ledgerGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.practiceTabsRail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.practiceTabBtn,
+.practiceTabBtnActive {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.practiceTabBtn {
+  border: 1px solid #d7d0c4;
+  background-color: #ffffff;
+  color: #121b17;
+}
+
+.practiceTabBtn:hover {
+  border-color: #6e4b28;
+}
+
+.practiceTabBtnActive {
+  border: 1px solid #121b17;
+  background-color: #121b17;
+  color: #faf8f4;
+}
+
+.practiceCode {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #6e4b28;
+}
+
+.practiceTabBtnActive .practiceCode {
+  color: #e4c59e;
+}
+
+.practiceTabTitle {
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.practiceTabSub {
+  font-size: 13px;
+  color: #525e58;
+}
+
+.practiceTabBtnActive .practiceTabSub {
+  color: #dcd6ca;
+}
+
+.checklistPanel {
+  background-color: #ffffff;
+  border: 1px solid #d7d0c4;
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.checklistPanelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e7e1d6;
+  margin-bottom: 18px;
+}
+
+.checklistTitle {
+  margin: 0;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #121b17;
+}
+
+.stateBtnSmall {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid #8a8274;
+  background-color: #faf8f4;
+  color: #121b17;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stateBtnSmall:hover {
+  background-color: #efeae0;
+}
+
+.checklistStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.docCheckRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e7e1d6;
+  background-color: #faf8f4;
+}
+
+.docCheckRowChecked {
+  border-color: #121b17;
+  background-color: #f0f4f1;
+}
+
+.docCheckbox {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #121b17;
+}
+
+.docLabelWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.docLabelText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #121b17;
+}
+
+.docNoteText {
+  font-size: 13px;
+  color: #525e58;
+}
+
+.loadingBanner,
+.emptyBanner {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px dashed #8a8274;
+  background-color: #faf8f4;
+  color: #121b17;
+  font-size: 14px;
+}
+
+.emptyActions {
+  margin-top: 12px;
+}
+
+/* Dark Credibility & Workflow Architecture Band */
+.credibilityBand {
+  background-color: #121b17;
+  color: #faf8f4;
+  padding: 72px 0;
+}
+
+.credibilityEyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e4c59e;
+}
+
+.credibilityHeading {
+  margin: 0 0 12px;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  color: #faf8f4;
+}
+
+.credibilityLead {
+  margin: 0 0 36px;
+  font-size: 15px;
+  color: #dcd6ca;
+  max-width: 60ch;
+}
+
+.credibilityGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.workflowList {
+  display: flex;
+  flex-direction: column;
+}
+
+.workflowRow {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(250, 248, 244, 0.18);
+}
+
+.workflowRow:last-child {
+  border-bottom: 1px solid rgba(250, 248, 244, 0.18);
+}
+
+.workflowStepNum {
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #e4c59e;
+  font-variant-numeric: tabular-nums;
+}
+
+.workflowRowTitle {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #faf8f4;
+}
+
+.workflowRowDesc {
+  margin: 0;
+  font-size: 14px;
+  color: #dcd6ca;
+  line-height: 1.55;
+}
+
+.credentialCard {
+  background-color: #1b2822;
+  border: 1px solid rgba(228, 197, 158, 0.35);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.credentialTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: #faf8f4;
+}
+
+.credentialDesc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #dcd6ca;
+}
+
+.credentialSlot {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #121b17;
+  border: 1px solid rgba(250, 248, 244, 0.16);
+  margin-bottom: 10px;
+}
+
+.credentialSlotLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4c59e;
+  margin-bottom: 4px;
+}
+
+.credentialSlotValue {
+  display: block;
+  font-size: 13px;
+  color: #faf8f4;
+}
+
+/* Scheduled Consultation Booking Section */
+.bookingSection {
+  padding: 76px 0;
+}
+
+.bookingGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.bookingCard {
+  background-color: #ffffff;
+  border: 1px solid #d7d0c4;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.formGridTwo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modeRow,
+.slotsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.slotBtn,
+.slotBtnSelected {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slotBtn {
+  border: 1px solid #b8b0a2;
+  background-color: #faf8f4;
+  color: #121b17;
+}
+
+.slotBtn:hover:not(:disabled) {
+  border-color: #121b17;
+}
+
+.slotBtn:disabled {
+  background-color: #f3f1ec;
+  border-color: #ded8ce;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.slotBtnSelected {
+  border: 2px solid #121b17;
+  background-color: #121b17;
+  color: #faf8f4;
+}
+
+.slotTime {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.slotMeta {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.alertError {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ticketResult {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background-color: #f0f4f1;
+  border: 1px solid #121b17;
+}
+
+.ticketHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ticketBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #121b17;
+}
+
+.ticketPre {
+  margin: 0 0 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #d7d0c4;
+  font-family: inherit;
+  font-size: 13px;
+  color: #121b17;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ticketActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btnWhatsApp {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background-color: #065f46;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnWhatsApp:hover {
+  background-color: #047857;
+}
+
+.officeAside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.officeCard,
+.ownerOfferCard {
+  background-color: #ffffff;
+  border: 1px solid #d7d0c4;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.ownerOfferCard {
+  background-color: #f3eee4;
+  border-color: #bfa98b;
+}
+
+.asideTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-legal-serif), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #121b17;
+}
+
+.asideBody {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #3e4a44;
+  line-height: 1.55;
+}
+
+.asideDetailList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: #121b17;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid #ded8ce;
+  padding: 28px 0 36px;
+  color: #525e58;
+  font-size: 13px;
+}
+
+.footerInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footerLink {
+  color: #121b17;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .navDesktop,
+  .navActions {
+    display: none;
+  }
+
+  .mobileMenuToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .heroGrid,
+  .ledgerGrid,
+  .credibilityGrid,
+  .bookingGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .formGridTwo,
+  .modeRow,
+  .slotsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroSection,
+  .ledgerSection,
+  .credibilityBand,
+  .bookingSection {
+    padding: 48px 0;
+  }
+}

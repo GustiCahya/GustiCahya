@@ -282,6 +282,20 @@ export default function Home() {
             <div className="grid grid-cols-2">
               {[
                 {
+                  title: 'Karya Ruang Studio - Interior & Kontraktor (Demo)',
+                  desc: t.projects.other_interior_desc,
+                  live: '/demo-interior-renovasi',
+                  banner: '/projects/interior-renovasi-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'Pre-RAB WA Flow']
+                },
+                {
+                  title: 'Pradana & Rekan - Notaris & Law Firm (Demo)',
+                  desc: t.projects.other_law_firm_desc,
+                  live: '/demo-notaris-hukum',
+                  banner: '/projects/law-firm-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'Scheduled WA Flow']
+                },
+                {
                   title: 'AERIS Sky Homes - Hotel & Villa (Demo)',
                   desc: t.projects.other_hotel_villa_desc,
                   live: '/demo-hotel-villa',

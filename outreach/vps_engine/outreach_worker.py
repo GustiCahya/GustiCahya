@@ -16,6 +16,7 @@ import email
 import html
 import imaplib
 import logging
+import mimetypes
 import smtplib
 import sqlite3
 import time
@@ -194,6 +195,7 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
         f"Salam kenal, saya Gusti Cahya, developer web dari Indonesia. {observation}\n\n"
         f"Saya baru saja menyiapkan contoh website khusus klinik dengan info poli, jadwal praktik dokter, dan form pendaftaran yang langsung terhubung ke WhatsApp admin klinik:\n"
         f"{Config.DEMO_URL}\n\n"
+        f"Saya juga melampirkan gambar pratinjau tampilannya di email ini sebagai gambaran cepat.\n\n"
         f"Karena memakai modul yang sudah siap, penyesuaian dengan data dan foto {name} biasanya selesai dalam 3 sampai 5 hari kerja (paket mulai Rp3 juta).\n\n"
         f"Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin saya buatkan draft tampilannya.\n\n"
         f"Terima kasih,\n"
@@ -263,17 +265,48 @@ def build_outreach_report(
     return text, markup
 
 
-def send_email_smtp(to_addr: str, subject: str, body: str, dry_run: bool = False) -> None:
-    if dry_run:
-        logger.info(f"[DRY-RUN] Akan kirim ke {to_addr} | Subject: {subject}")
-        return
-
+def build_outreach_email_message(
+    to_addr: str,
+    subject: str,
+    body: str,
+    attachment_path: Path | None = None,
+) -> EmailMessage:
     msg = EmailMessage()
     msg["From"] = formataddr((Config.SMTP_FROM_NAME, Config.SMTP_FROM_EMAIL))
     msg["To"] = to_addr
     msg["Subject"] = subject
     msg["Reply-To"] = Config.SMTP_FROM_EMAIL
     msg.set_content(body, subtype="plain", charset="utf-8")
+
+    if attachment_path:
+        if attachment_path.is_file():
+            mime_type, _ = mimetypes.guess_type(str(attachment_path))
+            maintype, subtype = (mime_type or "application/octet-stream").split("/", 1)
+            msg.add_attachment(
+                attachment_path.read_bytes(),
+                maintype=maintype,
+                subtype=subtype,
+                filename=attachment_path.name,
+            )
+        else:
+            logger.warning(f"Banner lampiran tidak ditemukan: {attachment_path}")
+
+    return msg
+
+
+def send_email_smtp(
+    to_addr: str,
+    subject: str,
+    body: str,
+    dry_run: bool = False,
+    attachment_path: Path | None = Config.BANNER_PATH,
+) -> None:
+    if dry_run:
+        has_banner = bool(attachment_path and attachment_path.is_file())
+        logger.info(f"[DRY-RUN] Akan kirim ke {to_addr} | Subject: {subject} | Banner: {has_banner}")
+        return
+
+    msg = build_outreach_email_message(to_addr, subject, body, attachment_path=attachment_path)
 
     with smtplib.SMTP(Config.SMTP_HOST, Config.SMTP_PORT, timeout=20) as server:
         server.ehlo()

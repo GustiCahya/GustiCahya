@@ -84,21 +84,21 @@
     "semantic_hash": ""
   },
   "outreach/vps_engine/config.py": {
-    "mtime": 1796220066.882493,
-    "seen": 1796389203.5029895,
-    "ast_hash": "3c6afb0ee074c30f2d0fb540c9ba34e7",
+    "mtime": 1796425266.7963705,
+    "seen": 1796425341.7079773,
+    "ast_hash": "6326df05e8a01d7ff5ee4f3f852550f2",
     "semantic_hash": ""
   },
   "outreach/vps_engine/deploy_vps.py": {
-    "mtime": 1796264869.662278,
-    "seen": 1796389203.5029895,
-    "ast_hash": "e3a28490ccd86ad6f21481d75c6e3c77",
+    "mtime": 1796425301.6980202,
+    "seen": 1796425341.7079773,
+    "ast_hash": "5092160dd47dc6a44370a34950b2af9c",
     "semantic_hash": ""
   },
   "outreach/vps_engine/outreach_worker.py": {
-    "mtime": 1796294238.4893527,
-    "seen": 1796389203.5029895,
-    "ast_hash": "8ce0b945364652516a1b89d8c412f81c",
+    "mtime": 1796425266.8224921,
+    "seen": 1796425341.7079773,
+    "ast_hash": "8fe2635913641562cdae7a557a61e75c",
     "semantic_hash": ""
   },
   "package.json": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/app/i18n.ts": {
-    "mtime": 1796389511.4135258,
-    "seen": 1796390003.1802092,
-    "ast_hash": "dd4986821f7a998e5b79b66f4d587fcc",
+    "mtime": 1796425129.5432215,
+    "seen": 1796425150.4044673,
+    "ast_hash": "f2eedf395fd0351a2ee9eec93b1c76de",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1796389511.6090703,
-    "seen": 1796390003.1802092,
-    "ast_hash": "461a3aba8a5538e519b0b5b2e54356fd",
+    "mtime": 1796425129.6913216,
+    "seen": 1796425150.4044673,
+    "ast_hash": "2766903a55dd72090e342c2359c36d5b",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "docs/strategi_ekspansi_cold_outreach.md": {
-    "mtime": 1796294110.5447333,
-    "seen": 1796389203.5029895,
-    "ast_hash": "8f334866dccac3c9821b7b7bb34f521b",
+    "mtime": 1796425313.04553,
+    "seen": 1796425341.7079773,
+    "ast_hash": "3f961612b58a4655e4e8618f4cab5bd7",
     "semantic_hash": ""
   },
   "outreach/demo-klinik/README.md": {
@@ -339,6 +339,78 @@
     "mtime": 1796389956.5118484,
     "seen": 1796390003.1812062,
     "ast_hash": "7265f06ef82d508c8b74ea9c09103941",
+    "semantic_hash": ""
+  },
+  "src/app/demo-notaris-hukum/demo-notaris-hukum.module.css": {
+    "mtime": 1796424780.4330213,
+    "seen": 1796424877.0082555,
+    "ast_hash": "68977db61ee72a217627ade52c9dba70",
+    "semantic_hash": ""
+  },
+  "src/app/demo-notaris-hukum/layout.tsx": {
+    "mtime": 1796424776.6140618,
+    "seen": 1796424877.0082555,
+    "ast_hash": "4eba3ece07a3b60ae766fd780b8e3d5a",
+    "semantic_hash": ""
+  },
+  "src/app/demo-notaris-hukum/legalData.ts": {
+    "mtime": 1796424777.0713174,
+    "seen": 1796424877.0082555,
+    "ast_hash": "03492d44099026fe14622e419512e027",
+    "semantic_hash": ""
+  },
+  "src/app/demo-notaris-hukum/page.tsx": {
+    "mtime": 1796424818.2862022,
+    "seen": 1796424877.0082555,
+    "ast_hash": "e86e847a1edfa27914dd2ccb923be4ff",
+    "semantic_hash": ""
+  },
+  "public/projects/law-firm-banner.png": {
+    "mtime": 1796424839.4449925,
+    "seen": 1796424877.0082555,
+    "ast_hash": "a20fb92736ff052e4b4d208b4afbc092",
+    "semantic_hash": ""
+  },
+  "src/app/demo-interior-renovasi/BlueprintVisual.tsx": {
+    "mtime": 1796425076.2366774,
+    "seen": 1796425150.4044673,
+    "ast_hash": "d8298b4b5e2831c11f237b2356bb2215",
+    "semantic_hash": ""
+  },
+  "src/app/demo-interior-renovasi/contractorData.ts": {
+    "mtime": 1796425076.118806,
+    "seen": 1796425150.4044673,
+    "ast_hash": "8fc6867ec5e9f2146060560dfdb2a84d",
+    "semantic_hash": ""
+  },
+  "src/app/demo-interior-renovasi/demo-interior-renovasi.module.css": {
+    "mtime": 1796425076.720246,
+    "seen": 1796425150.4044673,
+    "ast_hash": "79035f2ce6f8e2f1de39f5020f4bd971",
+    "semantic_hash": ""
+  },
+  "src/app/demo-interior-renovasi/layout.tsx": {
+    "mtime": 1796425075.941667,
+    "seen": 1796425150.4044673,
+    "ast_hash": "1941dc42fa917c26028d0fca30095441",
+    "semantic_hash": ""
+  },
+  "src/app/demo-interior-renovasi/page.tsx": {
+    "mtime": 1796425110.4248607,
+    "seen": 1796425150.4044673,
+    "ast_hash": "d3d18bac0f11f8cb7e8f783165f5d357",
+    "semantic_hash": ""
+  },
+  "public/projects/interior-renovasi-banner.png": {
+    "mtime": 1796425130.8276832,
+    "seen": 1796425150.4044673,
+    "ast_hash": "6bb9bcc134a101e787a1a79f62688a73",
+    "semantic_hash": ""
+  },
+  "outreach/vps_engine/test_outreach_worker.py": {
+    "mtime": 1796425272.2449481,
+    "seen": 1796425341.7079773,
+    "ast_hash": "bf286f9b420142db1b6d88cc835f8643",
     "semantic_hash": ""
   },
   "outreach/demo-klinik/package-lock.json": {

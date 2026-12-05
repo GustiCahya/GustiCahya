@@ -53,6 +53,8 @@ export const translations = {
       other_4_desc: "A digital product studio turning creator reach and domain expertise into automated digital assets, powered by robust workflow automation and web engineering.",
       other_klinik_desc: "Demo clinic company profile website with interactive polyclinic services, doctor schedule filters, and direct WhatsApp registration flow.",
       other_hotel_villa_desc: "Demo luxury hotel and villa website featuring a continuous 33-photo WebGL 2 zoom dive and direct WhatsApp booking without OTA commissions.",
+      other_law_firm_desc: "Demo notary and law firm website with practice verification slots, an interactive required-document checklist, and scheduled WhatsApp consultation booking.",
+      other_interior_desc: "Demo interior design and renovation contractor website featuring architectural typology schematics, material grade comparisons, and a pre-RAB WhatsApp brief builder.",
       btn_view: "View Project"
     },
     about: {
@@ -143,6 +145,8 @@ export const translations = {
       other_4_desc: "Digital product studio yang mengubah audiens kreator dan keahlian spesifik menjadi aset digital otomatis, didukung workflow automation dan web engineering.",
       other_klinik_desc: "Demo website company profile klinik dengan pilihan layanan poli interaktif, filter jadwal dokter, dan alur pendaftaran langsung ke WhatsApp.",
       other_hotel_villa_desc: "Demo website hotel & villa mewah dengan tur zoom WebGL 2 berkesinambungan (33 foto) serta alur direct booking WhatsApp untuk mengurangi komisi OTA.",
+      other_law_firm_desc: "Demo website kantor notaris & law firm dengan struktur kredibilitas praktik, daftar cek kelengkapan berkas, dan penjadwalan konsultasi via WhatsApp.",
+      other_interior_desc: "Demo website kontraktor & jasa interior desain dengan katalog tipologi konstruksi, pembanding spesifikasi material, serta formulir survei dan brief RAB via WhatsApp.",
       btn_view: "Lihat Proyek"
     },
     about: {
@@ -233,6 +237,8 @@ export const translations = {
       other_4_desc: "一家数字产品工作室，将创作者影响力和深厚专业知识转化为自动化数字资产，由强大的工作流自动化与网络工程提供支持。",
       other_klinik_desc: "诊所官网演示模板，包含互动科室服务展示、医生排班筛选以及直连 WhatsApp 的预约登记流程。",
       other_hotel_villa_desc: "高端酒店与别墅演示网站，提供 33 张照片的 WebGL 2 连续变焦浏览体验，以及直连 WhatsApp 的免 OTA 佣金直接预订流程。",
+      other_law_firm_desc: "公证处与律所演示网站模板，包含执业资质展示、互动文件准备清单以及直连 WhatsApp 的预约咨询排期流程。",
+      other_interior_desc: "装修工程与室内设计承包商演示网站，包含工程结构示意图、材料规格对比以及直连 WhatsApp 的预算报价需求表单。",
       btn_view: "查看项目"
     },
     about: {

@@ -39,3 +39,63 @@ Catatan pengingat sebelum menambah niche baru di luar **Klinik**, agar reputasi 
 
 - **Minggu ini:** Biarkan `klinik-outreach` menghabiskan antrean leads klinik yang sudah masuk di VPS, lalu pantau balasan dan laporannya di bot Telegram (`/stats`).
 - **Setelah hasil Klinik terbaca:** Tambah **1 niche dulu** (paling kuat: **Hotel & Villa**). Tetap jaga total kuota harian gabungan dari `gusticahya.work@gmail.com` maksimal 15-20 email/hari, atau siapkan 1 akun email sekunder terpisah jika ingin mengirim lebih dari 20 email/hari.
+
+---
+
+## Aturan Wajib Email Outreach & Pola Teks Multi-Niche
+
+Aturan ini berlaku untuk outreach Klinik yang sedang berjalan dan menjadi acuan wajib bagi agent atau worker saat membuka outreach di niche bisnis lain.
+
+### 1. Wajib Lampirkan Banner Visual Penawaran (`BANNER_PATH`)
+- Setiap email outreach wajib melampirkan file gambar banner portfolio yang sesuai niche (`public/projects/<niche>-banner.png`) melalui `BANNER_PATH` di `outreach/vps_engine/config.py` dan `.env` VPS (`EmailMessage.add_attachment`).
+- Tujuannya agar calon klien langsung melihat tampilan website demo dan info penawaran begitu membuka email, bahkan sebelum mengklik tautan.
+- Di isi email, sebutkan secara natural bahwa gambar pratinjau tampilan sudah dilampirkan.
+
+### 2. Pola Teks Email Outreach (Struktur Sellbird + Humanizer)
+Gunakan pola lima bagian berikut agar email terasa seperti dikirim langsung oleh developer ke pemilik bisnis, mudah dibaca di layar HP, dan minim risiko masuk filter spam:
+
+1. **Subject spesifik nama bisnis:** sebutkan manfaat utama demo dan nama prospek, misalnya `Contoh website [manfaat utama niche] untuk [Nama Bisnis]`.
+2. **Sapaan & observasi faktual:** buka dengan `Halo tim [Nama Bisnis],` lalu perkenalkan diri (`Gusti Cahya, developer web dari Indonesia`) bersama satu observasi nyata dari data prospek (belum memiliki website, website sulit diakses, masih bergantung ke pihak ketiga/OTA, atau belum menampilkan galeri proyek dan jadwal layanan).
+3. **Solusi ringkas + link demo + info lampiran banner:** jelaskan fitur paling relevan untuk niche tersebut, cantumkan `DEMO_URL`, dan tambahkan kalimat singkat bahwa gambar pratinjau tampilannya sudah dilampirkan di email.
+4. **Estimasi kerja, kisaran harga, & CTA ringan:** sebutkan waktu pengerjaan (`3 sampai 5 hari kerja` berbasis modul siap pakai) beserta angka paket awal agar prospek punya gambaran biaya, lalu akhiri dengan ajakan ringan untuk membalas email atau WhatsApp `0817-777-480`.
+5. **Garis pemisah & opt-out sopan:** di bawah `---`, beri opsi jelas untuk membalas `berhenti` bila penerima tidak ingin dikirimi pesan lanjutan.
+
+**Pedoman gaya bahasa:**
+- Pakai bahasa Indonesia percakapan profesional yang wajar dan langsung ke inti, bukan brosur promosi atau kalimat hiperbola.
+- Hindari jargon promosi kosong, daftar berlebihan, dan karakter em-dash atau en-dash. Worker wajib mempertahankan guardrail penghapus `\u2014` dan `\u2013` pada subject maupun body email.
+- Pastikan bagian teks CTA WhatsApp tetap muncul juga di lampiran laporan Telegram atau draft WA agar alur konversi konsisten.
+
+### 3. Referensi Asset Demo & Banner per Niche
+
+| Niche Bisnis | Demo URL | Banner PNG (`BANNER_PATH`) | Fokus Penawaran Utama |
+|---|---|---|---|
+| **Klinik / Kesehatan** | `https://gusticahya.com/demo-klinik` | `public/projects/klinik-banner.png` | Info poli, jadwal praktik dokter, dan pendaftaran pasien ke WhatsApp admin |
+| **Hotel & Villa** | `https://gusticahya.com/demo-hotel-villa` | `public/projects/hotel-villa-banner.png` | Galeri kamar/villa, cek ketersediaan, dan direct booking WA untuk menekan komisi OTA |
+| **Law Firm / Kantor Notaris** | `https://gusticahya.com/demo-notaris-hukum` | `public/projects/law-firm-banner.png` | Kredibilitas firma/PPAT, daftar layanan hukum/akta, dan penjadwalan konsultasi WA |
+| **Kontraktor / Jasa Interior** | `https://gusticahya.com/demo-interior-renovasi` | `public/projects/interior-renovasi-banner.png` | Portofolio hasil proyek, pilihan layanan renovasi, dan form permintaan survei/RAB ke WA |
+
+### 4. Contoh Template Siap Adaptasi (Niche Baru)
+
+```text
+Subject: Contoh website [tujuan utama niche] untuk [Nama Bisnis]
+
+Halo tim [Nama Bisnis],
+
+Salam kenal, saya Gusti Cahya, developer web dari Indonesia. [Observasi spesifik tentang kondisi digital prospek saat ini].
+
+Saya baru saja menyiapkan contoh website khusus [niche] dengan [2-3 fitur paling berdampak untuk niche tersebut] yang langsung terhubung ke WhatsApp tim [Nama Bisnis]:
+[DEMO_URL]
+
+Saya juga melampirkan gambar pratinjau tampilannya di email ini sebagai gambaran cepat.
+
+Karena memakai modul yang sudah siap, penyesuaian dengan profil, foto, dan materi [Nama Bisnis] biasanya selesai dalam 3 sampai 5 hari kerja (paket mulai Rp3 juta).
+
+Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin saya buatkan draft tampilannya.
+
+Terima kasih,
+Gusti Cahya
+https://gusticahya.com
+
+---
+Jika saat ini belum membutuhkan atau tidak ingin menerima pesan lanjutan, balas 'berhenti' agar saya tidak mengirim email lagi.
+```
