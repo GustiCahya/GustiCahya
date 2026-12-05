@@ -282,34 +282,6 @@ export default function Home() {
             <div className="grid grid-cols-2">
               {[
                 {
-                  title: 'Karya Ruang Studio - Interior & Kontraktor (Demo)',
-                  desc: t.projects.other_interior_desc,
-                  live: '/demo-interior-renovasi',
-                  banner: '/projects/interior-renovasi-banner.png',
-                  tags: ['Next.js', 'TypeScript', 'Pre-RAB WA Flow']
-                },
-                {
-                  title: 'Pradana & Rekan - Notaris & Law Firm (Demo)',
-                  desc: t.projects.other_law_firm_desc,
-                  live: '/demo-notaris-hukum',
-                  banner: '/projects/law-firm-banner.png',
-                  tags: ['Next.js', 'TypeScript', 'Scheduled WA Flow']
-                },
-                {
-                  title: 'AERIS Sky Homes - Hotel & Villa (Demo)',
-                  desc: t.projects.other_hotel_villa_desc,
-                  live: '/demo-hotel-villa',
-                  banner: '/projects/hotel-villa-banner.png',
-                  tags: ['Next.js', 'WebGL 2', 'Direct WA Booking']
-                },
-                {
-                  title: 'Klinik Sehat Bersama (Demo)',
-                  desc: t.projects.other_klinik_desc,
-                  live: '/demo-klinik',
-                  banner: '/projects/klinik-banner.png',
-                  tags: ['Next.js', 'TypeScript', 'WhatsApp Flow']
-                },
-                {
                   title: 'BotPesan',
                   desc: t.projects.other_botpesan_desc,
                   live: 'https://botpesan.com',
@@ -343,6 +315,34 @@ export default function Home() {
                   live: 'https://lightdevs.com',
                   banner: '/projects/lightdevs-banner.png',
                   tags: ['Next.js', 'Tailwind CSS']
+                },
+                {
+                  title: 'AERIS Sky Homes - Hotel & Villa (Demo)',
+                  desc: t.projects.other_hotel_villa_desc,
+                  live: '/demo-hotel-villa',
+                  banner: '/projects/hotel-villa-banner.png',
+                  tags: ['Next.js', 'WebGL 2', 'Direct WA Booking']
+                },
+                {
+                  title: 'Klinik Sehat Bersama (Demo)',
+                  desc: t.projects.other_klinik_desc,
+                  live: '/demo-klinik',
+                  banner: '/projects/klinik-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'WhatsApp Flow']
+                },
+                {
+                  title: 'Pradana & Rekan - Notaris & Law Firm (Demo)',
+                  desc: t.projects.other_law_firm_desc,
+                  live: '/demo-notaris-hukum',
+                  banner: '/projects/law-firm-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'Scheduled WA Flow']
+                },
+                {
+                  title: 'Karya Ruang Studio - Interior & Kontraktor (Demo)',
+                  desc: t.projects.other_interior_desc,
+                  live: '/demo-interior-renovasi',
+                  banner: '/projects/interior-renovasi-banner.png',
+                  tags: ['Next.js', 'TypeScript', 'Pre-RAB WA Flow']
                 },
               ].map((project, idx, arr) => (
                 <motion.div 
