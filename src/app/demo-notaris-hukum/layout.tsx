@@ -4,14 +4,12 @@ import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 const newsreader = Newsreader({
   variable: "--font-legal-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-legal-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 

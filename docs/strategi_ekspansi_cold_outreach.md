@@ -55,7 +55,7 @@ Aturan ini berlaku untuk outreach Klinik yang sedang berjalan dan menjadi acuan 
 Gunakan pola lima bagian berikut agar email terasa seperti dikirim langsung oleh developer ke pemilik bisnis, mudah dibaca di layar HP, dan minim risiko masuk filter spam:
 
 1. **Subject spesifik nama bisnis:** sebutkan manfaat utama demo dan nama prospek, misalnya `Contoh website [manfaat utama niche] untuk [Nama Bisnis]`.
-2. **Sapaan & observasi faktual:** buka dengan `Halo tim [Nama Bisnis],` lalu perkenalkan diri (`Gusti Cahya, developer web dari Indonesia`) bersama satu observasi nyata dari data prospek (belum memiliki website, website sulit diakses, masih bergantung ke pihak ketiga/OTA, atau belum menampilkan galeri proyek dan jadwal layanan).
+2. **Sapaan & observasi faktual:** buka dengan `Halo tim [Nama Bisnis],` lalu perkenalkan diri (`Gusti Cahya`) bersama satu observasi nyata dari data prospek (belum memiliki website, website sulit diakses, masih bergantung ke pihak ketiga/OTA, atau belum menampilkan galeri proyek dan jadwal layanan).
 3. **Solusi ringkas + link demo + info lampiran banner:** jelaskan fitur paling relevan untuk niche tersebut, cantumkan `DEMO_URL`, dan tambahkan kalimat singkat bahwa gambar pratinjau tampilannya sudah dilampirkan di email.
 4. **Estimasi kerja, kisaran harga, & CTA ringan:** sebutkan waktu pengerjaan (`3 sampai 5 hari kerja` berbasis modul siap pakai) beserta angka paket awal agar prospek punya gambaran biaya, lalu akhiri dengan ajakan ringan untuk membalas email atau WhatsApp `0817-777-480`.
 5. **Garis pemisah & opt-out sopan:** di bawah `---`, beri opsi jelas untuk membalas `berhenti` bila penerima tidak ingin dikirimi pesan lanjutan.
@@ -81,7 +81,7 @@ Subject: Contoh website [tujuan utama niche] untuk [Nama Bisnis]
 
 Halo tim [Nama Bisnis],
 
-Salam kenal, saya Gusti Cahya, developer web dari Indonesia. [Observasi spesifik tentang kondisi digital prospek saat ini].
+Salam kenal, saya Gusti Cahya. [Observasi spesifik tentang kondisi digital prospek saat ini].
 
 Saya baru saja menyiapkan contoh website khusus [niche] dengan [2-3 fitur paling berdampak untuk niche tersebut] yang langsung terhubung ke WhatsApp tim [Nama Bisnis]:
 [DEMO_URL]

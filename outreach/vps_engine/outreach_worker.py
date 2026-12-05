@@ -192,7 +192,7 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
     subject = f"Contoh website pendaftaran pasien untuk {name}"
     body = (
         f"Halo tim {name},\n\n"
-        f"Salam kenal, saya Gusti Cahya, developer web dari Indonesia. {observation}\n\n"
+        f"Salam kenal, saya Gusti Cahya. {observation}\n\n"
         f"Saya baru saja menyiapkan contoh website khusus klinik dengan info poli, jadwal praktik dokter, dan form pendaftaran yang langsung terhubung ke WhatsApp admin klinik:\n"
         f"{Config.DEMO_URL}\n\n"
         f"Saya juga melampirkan gambar pratinjau tampilannya di email ini sebagai gambaran cepat.\n\n"

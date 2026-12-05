@@ -4,13 +4,11 @@ import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 const lora = Lora({
   variable: "--font-clinic-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-clinic-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {

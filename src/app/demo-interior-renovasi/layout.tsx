@@ -4,14 +4,12 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 const bricolage = Bricolage_Grotesque({
   variable: "--font-studio-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-studio-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
