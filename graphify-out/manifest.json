@@ -299,40 +299,28 @@
     "ast_hash": "8c7b553690cb68545010c64b329b20ef",
     "semantic_hash": ""
   },
-  "src/app/demo-hotel-villa/AerisCanvas.tsx": {
-    "mtime": 1796389832.41221,
-    "seen": 1796390003.1802092,
-    "ast_hash": "144cc505f9d48896e555195a628de2fe",
-    "semantic_hash": ""
-  },
-  "src/app/demo-hotel-villa/BookingModals.tsx": {
-    "mtime": 1796389832.712457,
-    "seen": 1796390003.1802092,
-    "ast_hash": "c5e28d28d08d96d00b45efe8e9722c7e",
-    "semantic_hash": ""
-  },
   "src/app/demo-hotel-villa/aerisData.ts": {
-    "mtime": 1796389484.9135754,
-    "seen": 1796390003.1802092,
-    "ast_hash": "0501d161d2901a52abef8047fe389a5b",
+    "mtime": 1796512875.3737097,
+    "seen": 1796513309.8604856,
+    "ast_hash": "cf8f8fbb217a17d0dd183957d333e326",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/demo-hotel-villa.module.css": {
-    "mtime": 1796389891.8176396,
-    "seen": 1796390003.1802092,
-    "ast_hash": "29c1e101981c5db6fbcdbb88f105702d",
+    "mtime": 1796512914.9856958,
+    "seen": 1796513309.8604856,
+    "ast_hash": "ffda68f8f3180069ae0aa7c4f93fb9ab",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/layout.tsx": {
-    "mtime": 1796389302.2374501,
-    "seen": 1796390003.1802092,
-    "ast_hash": "9e261606a8ef6c268a05dfd5bc32c0cb",
+    "mtime": 1796512875.2139528,
+    "seen": 1796513309.8604856,
+    "ast_hash": "7fb830fd4dfc0f67c82e462db9af9a02",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/page.tsx": {
-    "mtime": 1796389928.546673,
-    "seen": 1796390003.1802092,
-    "ast_hash": "6259b0539d15cda76b21933cb7c2e909",
+    "mtime": 1796512916.0989478,
+    "seen": 1796513309.8604856,
+    "ast_hash": "aabc0b05295976f2ea54e653a95d7fe6",
     "semantic_hash": ""
   },
   "public/projects/hotel-villa-banner.png": {

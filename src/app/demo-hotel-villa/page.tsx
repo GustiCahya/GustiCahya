@@ -1,599 +1,584 @@
 "use client";
 
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import AerisCanvas from "./AerisCanvas";
-import BookingModals, { type ActiveModal } from "./BookingModals";
 import {
-  CHAPTERS,
+  DIRECT_VS_OTA_ROWS,
+  HERO_IMAGE_URL,
   HOTEL_VILLA_CONFIG,
-  PICTURES,
-  RING_COUNT,
-  getChapterForPicture,
-  getPictureUrl,
-  wrapIndex,
-  type AerisChapter,
+  PROPERTY_AMENITIES,
+  RESIDENCE_UNITS,
+  buildHotelWhatsAppUrl,
+  formatRupiah,
+  type VillaCategory,
 } from "./aerisData";
 import styles from "./demo-hotel-villa.module.css";
 
-const INITIAL_T = 4.1;
-const DRIFT_SPEED = 0.085;
-const MAX_SPEED = 3.2;
-const RULER_TICKS = Array.from({ length: 25 }, (_, i) => i * 10);
-
-function lerpHeight(tVal: number): number {
-  const k = wrapIndex(Math.floor(tVal));
-  const f = tVal - Math.floor(tVal);
-  const smooth = f * f * (3 - 2 * f);
-  const h0 = PICTURES[k].heightM;
-  const h1 = PICTURES[wrapIndex(k + 1)].heightM;
-  return h0 + (h1 - h0) * smooth;
-}
+const CATEGORY_OPTIONS: { id: VillaCategory; label: string }[] = [
+  { id: "all", label: "Semua Unit" },
+  { id: "villa", label: "Hilltop Villa" },
+  { id: "penthouse", label: "Sky Penthouse" },
+  { id: "pavilion", label: "Ocean Pavilion" },
+];
 
 export default function DemoHotelVillaPage() {
-  const tRef = useRef<number>(INITIAL_T);
-  const speedRef = useRef<number>(DRIFT_SPEED);
-  const lastDirRef = useRef<number>(1);
-  const draggingRef = useRef<boolean>(false);
-  const dragLastYRef = useRef<number>(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<VillaCategory>("all");
 
-  const altNumRef = useRef<HTMLSpanElement | null>(null);
-  const rulerDotRef = useRef<HTMLSpanElement | null>(null);
-  const viewportRef = useRef<HTMLElement | null>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
+  const [selectedUnitId, setSelectedUnitId] = useState(RESIDENCE_UNITS[0].id);
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState("2");
+  const [guestName, setGuestName] = useState("");
+  const [guestPhone, setGuestPhone] = useState("");
+  const [notes, setNotes] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [preparedSummary, setPreparedSummary] = useState<string | null>(null);
+  const [preparedWaUrl, setPreparedWaUrl] = useState<string | null>(null);
 
-  const [loadProgress, setLoadProgress] = useState({ loaded: 0, total: RING_COUNT });
-  const [loaderDone, setLoaderDone] = useState(false);
-  const [hudVisible, setHudVisible] = useState(false);
-  const [fatalError, setFatalError] = useState<string | null>(null);
-
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const [dominantPicIdx, setDominantPicIdx] = useState<number>(
-    wrapIndex(Math.floor(INITIAL_T))
-  );
-
-  const [displayedChapter, setDisplayedChapter] = useState<AerisChapter>(
-    () => getChapterForPicture(Math.floor(INITIAL_T))
-  );
-  const [chapterRowOut, setChapterRowOut] = useState(false);
-  const [linePhase, setLinePhase] = useState<"idle" | "out" | "prep">("idle");
-  const targetChapterRef = useRef<AerisChapter>(displayedChapter);
-  const chapterAnimatingRef = useRef(false);
-
-  const [activeModal, setActiveModal] = useState<ActiveModal>(null);
-
-  const pausedRef = useRef(paused);
-  const reducedMotionRef = useRef(reducedMotion);
-  const activeModalRef = useRef(activeModal);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
-  useEffect(() => {
-    reducedMotionRef.current = reducedMotion;
-  }, [reducedMotion]);
-
-  useEffect(() => {
-    activeModalRef.current = activeModal;
-  }, [activeModal]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) speedRef.current = 0;
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
-  const handleLoadProgress = useCallback((loaded: number, total: number) => {
-    setLoadProgress({ loaded, total });
-  }, []);
+  const visibleUnits =
+    categoryFilter === "all"
+      ? RESIDENCE_UNITS
+      : RESIDENCE_UNITS.filter((unit) => unit.category === categoryFilter);
 
-  const handleInitialReady = useCallback(() => {
-    setLoaderDone(true);
-    window.setTimeout(() => {
-      setHudVisible(true);
-    }, 180);
-  }, []);
+  const selectedUnit =
+    RESIDENCE_UNITS.find((u) => u.id === selectedUnitId) ?? RESIDENCE_UNITS[0];
 
-  const handleFatalError = useCallback((msg: string) => {
-    setFatalError(msg);
-    setLoaderDone(true);
-    setHudVisible(true);
-  }, []);
+  function computeNights(): number {
+    if (!checkIn || !checkOut) return 1;
+    const start = new Date(checkIn);
+    const end = new Date(checkOut);
+    const diffDays = Math.round((end.getTime() - start.getTime()) / 86400000);
+    return diffDays > 0 ? diffDays : 0;
+  }
 
-  // Coordinate animated chapter headline transition without interrupting continuous dive
-  useEffect(() => {
-    const nextChap = getChapterForPicture(dominantPicIdx);
-    targetChapterRef.current = nextChap;
+  function handleSelectUnit(unitId: string) {
+    setSelectedUnitId(unitId);
+    setPreparedSummary(null);
+    setPreparedWaUrl(null);
+    document.getElementById("reservasi")?.scrollIntoView({ behavior: "smooth" });
+  }
 
-    if (
-      reducedMotionRef.current ||
-      nextChap.id === displayedChapter.id ||
-      chapterAnimatingRef.current
-    ) {
+  function handleBookingSubmit(e: FormEvent) {
+    e.preventDefault();
+    setFormError(null);
+
+    if (!guestName.trim() || !guestPhone.trim()) {
+      setFormError("Mohon lengkapi nama tamu dan nomor WhatsApp aktif.");
       return;
     }
 
-    chapterAnimatingRef.current = true;
-    const startTimer = window.setTimeout(() => {
-      setChapterRowOut(true);
-      setLinePhase("out");
-    }, 0);
-
-    const swapTimer = window.setTimeout(() => {
-      const latest = targetChapterRef.current;
-      setDisplayedChapter(latest);
-      setLinePhase("prep");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setLinePhase("idle");
-          setChapterRowOut(false);
-          const latestCheck = targetChapterRef.current;
-          window.setTimeout(() => {
-            chapterAnimatingRef.current = false;
-            if (targetChapterRef.current.id !== latestCheck.id) {
-              setDominantPicIdx((prev) => wrapIndex(prev));
-            }
-          }, 820);
-        });
-      });
-    }, 820);
-
-    return () => {
-      window.clearTimeout(startTimer);
-      window.clearTimeout(swapTimer);
-    };
-  }, [dominantPicIdx, displayedChapter.id]);
-
-  const nextPicIdx = wrapIndex(dominantPicIdx + 1);
-  const visibleChapter = reducedMotion
-    ? getChapterForPicture(dominantPicIdx)
-    : displayedChapter;
-
-  // Continuous physics & altitude readout loop
-  useEffect(() => {
-    let rafId = 0;
-    let lastTime = performance.now();
-    let lastRoundedHeight = Math.round(lerpHeight(tRef.current));
-    let lastDomIdx = wrapIndex(Math.floor(tRef.current));
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
-      lastTime = now;
-
-      const isDriftDisabled =
-        pausedRef.current || reducedMotionRef.current || !loaderDone;
-      const targetDrift = isDriftDisabled
-        ? 0
-        : lastDirRef.current * DRIFT_SPEED;
-
-      let v = speedRef.current;
-      const rate = Math.abs(v) > Math.abs(targetDrift) ? 1.6 : 0.8;
-      v = targetDrift + (v - targetDrift) * Math.exp(-rate * dt);
-      v = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, v));
-      if (isDriftDisabled && Math.abs(v) < 0.0005) v = 0;
-      speedRef.current = v;
-
-      let nextT = tRef.current + v * dt;
-      nextT = ((nextT % RING_COUNT) + RING_COUNT) % RING_COUNT;
-      tRef.current = nextT;
-
-      const k = wrapIndex(Math.floor(nextT));
-      const f = nextT - Math.floor(nextT);
-      const domIdx = f >= 0.58 ? wrapIndex(k + 1) : k;
-      if (domIdx !== lastDomIdx) {
-        lastDomIdx = domIdx;
-        setDominantPicIdx(domIdx);
-      }
-
-      const h = lerpHeight(nextT);
-      const rounded = Math.round(h);
-      if (rounded !== lastRoundedHeight) {
-        lastRoundedHeight = rounded;
-        if (altNumRef.current) {
-          altNumRef.current.textContent = String(rounded);
-        }
-      }
-      if (rulerDotRef.current) {
-        const clampedPct = (Math.max(0, Math.min(240, h)) / 240) * 100;
-        rulerDotRef.current.style.top = `${100 - clampedPct}%`;
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [loaderDone]);
-
-  // Input listeners: wheel, drag, keyboard
-  useEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-
-    const pushSpeed = (delta: number) => {
-      if (delta === 0) return;
-      speedRef.current = Math.max(
-        -MAX_SPEED,
-        Math.min(MAX_SPEED, speedRef.current + delta)
-      );
-      lastDirRef.current = delta > 0 ? 1 : -1;
-      setHasInteracted(true);
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      if (activeModalRef.current) return;
-      e.preventDefault();
-      let dy = e.deltaY;
-      if (e.deltaMode === 1) dy *= 16;
-      else if (e.deltaMode === 2) dy *= window.innerHeight;
-      const clamped = Math.max(-240, Math.min(240, dy));
-      pushSpeed(clamped * 0.0022);
-    };
-
-    const handlePointerDown = (e: PointerEvent) => {
-      if (activeModalRef.current) return;
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("button, a, input, select, textarea, [role='dialog']")) {
-        return;
-      }
-      draggingRef.current = true;
-      dragLastYRef.current = e.clientY;
-      setIsDragging(true);
-      setHasInteracted(true);
-    };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!draggingRef.current || activeModalRef.current) return;
-      const dy = dragLastYRef.current - e.clientY;
-      dragLastYRef.current = e.clientY;
-      if (Math.abs(dy) >= 0.5) {
-        pushSpeed(dy * 0.008);
-      }
-    };
-
-    const stopDrag = () => {
-      if (!draggingRef.current) return;
-      draggingRef.current = false;
-      setIsDragging(false);
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeModalRef.current) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        e.code === "Space" &&
-        target?.closest("button, a, input, select, textarea")
-      ) {
-        return;
-      }
-      if (e.code === "ArrowDown" || e.code === "PageDown") {
-        e.preventDefault();
-        pushSpeed(0.9);
-      } else if (e.code === "ArrowUp" || e.code === "PageUp") {
-        e.preventDefault();
-        pushSpeed(-0.9);
-      } else if (e.code === "Space") {
-        e.preventDefault();
-        setPaused((prev) => !prev);
-        setHasInteracted(true);
-      }
-    };
-
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    el.addEventListener("pointerdown", handlePointerDown);
-    window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerup", stopDrag);
-    window.addEventListener("pointercancel", stopDrag);
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      el.removeEventListener("wheel", handleWheel);
-      el.removeEventListener("pointerdown", handlePointerDown);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerup", stopDrag);
-      window.removeEventListener("pointercancel", stopDrag);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
-  const openModal = (modal: Exclude<ActiveModal, null>, triggerEl?: HTMLElement | null) => {
-    openerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
-    setActiveModal(modal);
-  };
-
-  const closeModal = useCallback(() => {
-    setActiveModal(null);
-    const prev = openerRef.current;
-    if (prev && typeof prev.focus === "function") {
-      window.setTimeout(() => prev.focus(), 0);
+    const nights = computeNights();
+    if (checkIn && checkOut && nights <= 0) {
+      setFormError("Tanggal check-out harus setelah tanggal check-in.");
+      return;
     }
-  }, []);
 
-  const handleNextCardClick = () => {
-    speedRef.current = Math.max(
-      -MAX_SPEED,
-      Math.min(MAX_SPEED, speedRef.current + 1.5)
-    );
-    lastDirRef.current = 1;
-    setHasInteracted(true);
-  };
+    const activeNights = nights > 0 ? nights : 1;
+    const totalDirect = selectedUnit.directRate * activeNights;
+    const totalSavings =
+      (selectedUnit.otaRate - selectedUnit.directRate) * activeNights;
 
-  const handleJumpToIndex = useCallback((idx: number) => {
-    const wrapped = wrapIndex(idx);
-    tRef.current = wrapped + 0.1;
-    speedRef.current = lastDirRef.current * DRIFT_SPEED;
-    setDominantPicIdx(wrapped);
-    const chap = getChapterForPicture(wrapped);
-    targetChapterRef.current = chap;
-    setDisplayedChapter(chap);
-    setHasInteracted(true);
-  }, []);
+    const message = [
+      `Halo tim reservasi ${HOTEL_VILLA_CONFIG.brand},`,
+      `Saya ingin cek ketersediaan direct booking:`,
+      `- Unit: ${selectedUnit.name}`,
+      `- Check-in: ${checkIn || "Fleksibel"} | Check-out: ${checkOut || "Fleksibel"} (${activeNights} malam)`,
+      `- Jumlah tamu: ${guests} orang`,
+      `- Nama tamu: ${guestName.trim()}`,
+      `- WhatsApp: ${guestPhone.trim()}`,
+      notes.trim() ? `- Catatan: ${notes.trim()}` : null,
+      `Estimasi Direct Rate: ${formatRupiah(totalDirect)} (hemat ${formatRupiah(totalSavings)} dibanding OTA).`,
+    ]
+      .filter(Boolean)
+      .join("\n");
 
-  const nextPic = PICTURES[nextPicIdx];
-  const initialAlt = Math.round(lerpHeight(INITIAL_T));
-  const loaderRatio = loadProgress.total
-    ? Math.min(1, loadProgress.loaded / loadProgress.total)
-    : 0;
+    setPreparedSummary(message);
+    setPreparedWaUrl(buildHotelWhatsAppUrl(message));
+  }
+
+  const quickWaUrl = buildHotelWhatsAppUrl(
+    `Halo tim reservasi ${HOTEL_VILLA_CONFIG.brand}, saya ingin menanyakan ketersediaan kamar dan harga direct booking.`
+  );
 
   return (
-    <main
-      ref={viewportRef}
-      className={`${styles.viewport} ${hudVisible ? styles.hudVisible : ""} ${
-        isDragging ? styles.viewportDragging : ""
-      }`}
-    >
-      <AerisCanvas
-        tRef={tRef}
-        speedRef={speedRef}
-        reducedMotion={reducedMotion}
-        onLoadProgress={handleLoadProgress}
-        onInitialReady={handleInitialReady}
-        onFatalError={handleFatalError}
-      />
+    <div className={styles.page}>
+      <a href="#main-content" className={styles.skipLink}>
+        Langsung ke konten utama
+      </a>
 
-      <div className={styles.scrimTop} aria-hidden="true" />
-      <div className={styles.scrimBottom} aria-hidden="true" />
-
-      {fatalError && (
-        <div role="alert" className={styles.errorBanner}>
-          {fatalError} Use the Residences directory to browse all 33 scenes.
-        </div>
-      )}
-
-      {/* Top Navigation & Wordmark */}
       <header className={styles.header}>
-        <nav className={styles.navGroupLeft} aria-label="Direct booking links">
-          <button
-            type="button"
-            className={styles.navLink}
-            onClick={(e) => openModal("booking", e.currentTarget)}
-          >
-            Find Your Sky
-          </button>
-          <button
-            type="button"
-            className={styles.navLink}
-            onClick={(e) => openModal("contact", e.currentTarget)}
-          >
-            Get in Touch
-          </button>
-        </nav>
+        <div className={`${styles.container} ${styles.headerInner}`}>
+          <a href="#top" className={styles.brandLink}>
+            <span className={styles.brandMark} aria-hidden="true">
+              A
+            </span>
+            <span>
+              <span className={styles.brandName}>{HOTEL_VILLA_CONFIG.brand}</span>
+              <span className={styles.brandSub}>{HOTEL_VILLA_CONFIG.location}</span>
+            </span>
+          </a>
 
-        <button
-          type="button"
-          className={styles.wordmark}
-          onClick={(e) => openModal("booking", e.currentTarget)}
-          aria-label="AERIS Sky Homes: open direct WhatsApp booking"
-        >
-          <span className={styles.wordmarkMain}>{HOTEL_VILLA_CONFIG.brand}</span>
-          <span className={styles.wordmarkSub}>{HOTEL_VILLA_CONFIG.subBrand}</span>
-        </button>
+          <nav className={styles.navDesktop} aria-label="Navigasi utama">
+            <a href="#koleksi" className={styles.navLink}>
+              Koleksi Villa
+            </a>
+            <a href="#direct-benefit" className={styles.navLink}>
+              Direct vs OTA
+            </a>
+            <a href="#reservasi" className={styles.navLink}>
+              Cek Ketersediaan
+            </a>
+            <a
+              href={quickWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnPrimary}
+            >
+              Booking via WhatsApp
+            </a>
+          </nav>
 
-        <nav className={styles.navGroupRight} aria-label="Residences and portfolio">
           <button
+            ref={menuButtonRef}
             type="button"
-            className={styles.navLink}
-            onClick={(e) => openModal("residences", e.currentTarget)}
+            className={styles.menuButton}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-hotel"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
-            Global Residences
+            {mobileMenuOpen ? "Tutup" : "Menu"}
           </button>
-          <Link href="/#work" className={styles.navLink}>
-            View Projects
-          </Link>
-        </nav>
+        </div>
 
-        <button
-          type="button"
-          className={styles.mobileMenuBtn}
-          onClick={(e) => openModal("booking", e.currentTarget)}
-          aria-label="Book direct via WhatsApp"
-        >
-          Book
-        </button>
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-nav-hotel"
+            className={styles.mobileDrawer}
+            aria-label="Navigasi mobile"
+          >
+            <a
+              href="#koleksi"
+              className={styles.mobileNavLink}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Koleksi Villa
+            </a>
+            <a
+              href="#direct-benefit"
+              className={styles.mobileNavLink}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Keunggulan Direct Booking
+            </a>
+            <a
+              href="#reservasi"
+              className={styles.mobileNavLink}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Cek Ketersediaan
+            </a>
+            <a
+              href={quickWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnPrimary}
+            >
+              Booking via WhatsApp
+            </a>
+          </nav>
+        )}
       </header>
 
-      {/* Bottom Left Chapter + Headline */}
-      <section className={styles.chapterBlock} aria-label="Residence chapter">
-        <div
-          className={`${styles.chapterRow} ${
-            chapterRowOut ? styles.chapterRowOut : ""
-          }`}
-        >
-          <span className={styles.chapterHairline} aria-hidden="true" />
-          <span className={styles.chapterLabel}>{visibleChapter.label}</span>
-        </div>
+      <main id="main-content">
+        <section id="top" className={styles.heroSection}>
+          <div className={`${styles.container} ${styles.heroGrid}`}>
+            <div>
+              <span className={styles.eyebrow}>
+                Direct Booking Hotel &amp; Villa • 0% Komisi OTA
+              </span>
+              <h1 className={styles.heroTitle}>
+                Pesan Langsung Villa &amp; Suite dengan Harga Terbaik Tanpa Potongan OTA.
+              </h1>
+              <p className={styles.heroLead}>
+                Tamu mendapatkan harga lebih hemat lengkap dengan sarapan harian dan
+                konfirmasi cepat, sementara properti menerima reservasi langsung ke
+                WhatsApp tanpa potongan komisi pihak ketiga.
+              </p>
 
-        <h1 className={styles.headline}>
-          <span
-            className={`${styles.lineMask} ${
-              linePhase === "out"
-                ? styles.linePhaseOut
-                : linePhase === "prep"
-                ? styles.linePhasePrepareIn
-                : ""
-            }`}
-          >
-            <span className={styles.lineText}>{visibleChapter.lines[0]}</span>
-          </span>
-          <span
-            className={`${styles.lineMask} ${styles.lineMaskSecond} ${
-              linePhase === "out"
-                ? styles.linePhaseOut
-                : linePhase === "prep"
-                ? styles.linePhasePrepareIn
-                : ""
-            }`}
-          >
-            <span className={styles.lineText}>{visibleChapter.lines[1]}</span>
-          </span>
-        </h1>
-      </section>
-
-      {/* Bottom Right Two White Cards */}
-      <div className={styles.cardsDock}>
-        <button
-          type="button"
-          onClick={handleNextCardClick}
-          className={`${styles.whiteCard} ${styles.nextCard}`}
-          aria-label={`Next viewpoint: ${nextPic.title}. Click to dive forward.`}
-        >
-          <div className={styles.nextCardThumbWrap}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={getPictureUrl(nextPicIdx, 512)}
-              alt={nextPic.title}
-              width={96}
-              height={74}
-              fetchPriority="high"
-              className={styles.nextCardThumb}
-            />
-          </div>
-          <div key={nextPicIdx} className={styles.nextCardContent}>
-            <span className={styles.nextTag}>NEXT</span>
-            <span className={styles.nextTitle}>{nextPic.title}</span>
-            <span className={styles.nextLine}>{nextPic.cardLine}</span>
-          </div>
-          <span className={styles.cardArrowCircle} aria-hidden="true">
-            &#8594;
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={(e) => openModal("booking", e.currentTarget)}
-          className={`${styles.whiteCard} ${styles.altCard}`}
-          aria-label="Current altitude above sea level. Click to book directly on WhatsApp."
-        >
-          <span className={styles.altRow}>
-            <span ref={altNumRef} className={styles.altNumber}>
-              {initialAlt}
-            </span>
-            <span className={styles.altUnit}>m</span>
-          </span>
-          <span className={styles.altCaption}>above sea level</span>
-        </button>
-      </div>
-
-      {/* Right Edge Height Ruler + Pause Motion Control */}
-      <aside className={styles.rulerWrap} aria-label="Elevation indicator and motion control">
-        <div className={styles.rulerTrack} aria-hidden="true">
-          <div className={styles.rulerLine} />
-          {RULER_TICKS.map((meters) => {
-            const topPct = 100 - (meters / 240) * 100;
-            const isMajor = meters % 60 === 0;
-            return (
-              <div key={meters}>
-                <span
-                  className={`${styles.rulerTick} ${
-                    isMajor ? styles.rulerTickMajor : ""
-                  }`}
-                  style={{ top: `${topPct}%` }}
-                />
-                {isMajor && (
-                  <span
-                    className={styles.rulerLabel}
-                    style={{ top: `${topPct}%` }}
-                  >
-                    {meters} m
-                  </span>
-                )}
+              <div className={styles.heroActions}>
+                <a href="#reservasi" className={styles.btnPrimary}>
+                  Cek Ketersediaan &amp; Tarif
+                </a>
+                <a href="#koleksi" className={styles.btnSecondary}>
+                  Lihat Koleksi Unit
+                </a>
               </div>
-            );
-          })}
-          <span
-            ref={rulerDotRef}
-            className={styles.rulerDot}
-            style={{ top: `${100 - (initialAlt / 240) * 100}%` }}
-          />
+
+              <div className={styles.heroMetrics}>
+                <div>
+                  <span className={styles.metricValue}>15-18%</span>
+                  <span className={styles.metricLabel}>Lebih hemat dari OTA</span>
+                </div>
+                <div>
+                  <span className={styles.metricValue}>&lt; 10 Mnt</span>
+                  <span className={styles.metricLabel}>Respons WhatsApp reservasi</span>
+                </div>
+                <div>
+                  <span className={styles.metricValue}>0%</span>
+                  <span className={styles.metricLabel}>Komisi per booking</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.heroMediaCard}>
+              <img
+                src={HERO_IMAGE_URL}
+                alt="Pemandangan rooftop infinity pool dan private villa AERIS Sky Homes saat golden hour"
+                className={styles.heroImage}
+              />
+              <div className={styles.heroMediaCaption}>
+                <div>
+                  <span className={styles.captionTitle}>
+                    Best Direct Rate Guarantee
+                  </span>
+                  <span className={styles.captionSub}>
+                    Termasuk sarapan harian &amp; antar-jemput bandara
+                  </span>
+                </div>
+                <span className={styles.captionBadge}>Konfirmasi Instan</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="koleksi" className={`${styles.section} ${styles.sectionSand}`}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <div>
+                <h2 className={styles.sectionTitle}>Pilihan Suite &amp; Private Villa</h2>
+                <p className={styles.sectionLead}>
+                  Bandingkan tarif direct booking di website resmi terhadap harga rata-rata
+                  platform OTA, lalu pilih unit untuk langsung reservasi via WhatsApp.
+                </p>
+              </div>
+
+              <div className={styles.filterGroup} role="group" aria-label="Filter tipe unit">
+                {CATEGORY_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className={`${styles.filterTab} ${
+                      categoryFilter === option.id ? styles.filterTabActive : ""
+                    }`}
+                    onClick={() => setCategoryFilter(option.id)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.unitGrid}>
+              {visibleUnits.map((unit) => {
+                const savings = unit.otaRate - unit.directRate;
+                return (
+                  <article key={unit.id} className={styles.unitCard}>
+                    <div className={styles.unitImageWrap}>
+                      <img
+                        src={unit.imageUrl}
+                        alt={unit.imageAlt}
+                        className={styles.unitImage}
+                      />
+                      <span className={styles.unitCategoryTag}>{unit.categoryLabel}</span>
+                    </div>
+
+                    <div className={styles.unitBody}>
+                      <div className={styles.unitMeta}>
+                        <span>{unit.capacity}</span>
+                        <span>•</span>
+                        <span>{unit.area}</span>
+                      </div>
+                      <h3 className={styles.unitTitle}>{unit.name}</h3>
+                      <p className={styles.unitTagline}>{unit.tagline}</p>
+
+                      <ul className={styles.highlightList}>
+                        {unit.highlights.map((item) => (
+                          <li key={item} className={styles.highlightItem}>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className={styles.unitFooter}>
+                        <div>
+                          <span className={styles.rateOta}>
+                            OTA: {formatRupiah(unit.otaRate)}/malam
+                          </span>
+                          <span className={styles.rateDirect}>
+                            {formatRupiah(unit.directRate)} / malam
+                          </span>
+                          <span className={styles.rateNote}>
+                            Hemat {formatRupiah(savings)} per malam
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          className={styles.btnPrimary}
+                          onClick={() => handleSelectUnit(unit.id)}
+                        >
+                          Pilih Unit Ini
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="direct-benefit" className={styles.section}>
+          <div className={`${styles.container} ${styles.twoColGrid}`}>
+            <div>
+              <h2 className={styles.sectionTitle}>
+                Direct Booking vs Platform OTA
+              </h2>
+              <p className={styles.sectionLead} style={{ marginBottom: "1.5rem" }}>
+                Website hotel dan villa bukan sekadar profil digital, melainkan jalur
+                reservasi utama agar margin kamar tetap utuh dan komunikasi tamu lebih cepat.
+              </p>
+
+              <div className={styles.tableWrap}>
+                <table className={styles.compareTable}>
+                  <thead>
+                    <tr>
+                      <th>Aspek</th>
+                      <th>Website Direct WA</th>
+                      <th>Platform OTA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {DIRECT_VS_OTA_ROWS.map((row) => (
+                      <tr key={row.label}>
+                        <td>{row.label}</td>
+                        <td className={styles.compareDirectCell}>{row.direct}</td>
+                        <td>{row.ota}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h2 className={styles.sectionTitle}>Fasilitas &amp; Layanan Tamu</h2>
+              <p className={styles.sectionLead} style={{ marginBottom: "1.5rem" }}>
+                Setiap pemesanan langsung otomatis terhubung dengan tim concierge kami.
+              </p>
+              <div className={styles.amenityGrid}>
+                {PROPERTY_AMENITIES.map((amenity) => (
+                  <div key={amenity.id} className={styles.amenityCard}>
+                    <h3 className={styles.amenityTitle}>{amenity.title}</h3>
+                    <p className={styles.amenityDetail}>{amenity.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reservasi" className={`${styles.section} ${styles.sectionSand}`}>
+          <div className={styles.container}>
+            <div className={styles.bookingCard}>
+              <h2 className={styles.sectionTitle}>Cek Ketersediaan &amp; Direct Booking</h2>
+              <p className={styles.sectionLead} style={{ marginBottom: "1.5rem" }}>
+                Isi rencana menginap Anda di bawah ini. Sistem akan menyiapkan ringkasan
+                tarif direct booking beserta estimasi penghematan untuk langsung dikirim
+                ke WhatsApp reservasi.
+              </p>
+
+              <form onSubmit={handleBookingSubmit} noValidate>
+                <div className={styles.formGrid}>
+                  <div className={styles.fieldFull}>
+                    <label htmlFor="unit-select" className={styles.fieldLabel}>
+                      Pilihan Villa / Suite
+                    </label>
+                    <select
+                      id="unit-select"
+                      className={styles.select}
+                      value={selectedUnitId}
+                      onChange={(e) => setSelectedUnitId(e.target.value)}
+                    >
+                      {RESIDENCE_UNITS.map((unit) => (
+                        <option key={unit.id} value={unit.id}>
+                          {unit.name} ({formatRupiah(unit.directRate)}/malam)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="checkin-date" className={styles.fieldLabel}>
+                      Tanggal Check-in
+                    </label>
+                    <input
+                      id="checkin-date"
+                      type="date"
+                      className={styles.input}
+                      value={checkIn}
+                      onChange={(e) => setCheckIn(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="checkout-date" className={styles.fieldLabel}>
+                      Tanggal Check-out
+                    </label>
+                    <input
+                      id="checkout-date"
+                      type="date"
+                      className={styles.input}
+                      value={checkOut}
+                      onChange={(e) => setCheckOut(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="guest-name" className={styles.fieldLabel}>
+                      Nama Lengkap *
+                    </label>
+                    <input
+                      id="guest-name"
+                      type="text"
+                      placeholder="Contoh: Ibu Rina Hartono"
+                      className={styles.input}
+                      value={guestName}
+                      onChange={(e) => setGuestName(e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="guest-phone" className={styles.fieldLabel}>
+                      Nomor WhatsApp *
+                    </label>
+                    <input
+                      id="guest-phone"
+                      type="tel"
+                      placeholder="0812-xxxx-xxxx"
+                      className={styles.input}
+                      value={guestPhone}
+                      onChange={(e) => setGuestPhone(e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="guest-count" className={styles.fieldLabel}>
+                      Jumlah Tamu
+                    </label>
+                    <select
+                      id="guest-count"
+                      className={styles.select}
+                      value={guests}
+                      onChange={(e) => setGuests(e.target.value)}
+                    >
+                      <option value="1">1 Tamu</option>
+                      <option value="2">2 Tamu</option>
+                      <option value="4">3 - 4 Tamu</option>
+                      <option value="6">5 - 6 Tamu</option>
+                    </select>
+                  </div>
+
+                  <div className={styles.fieldFull}>
+                    <label htmlFor="booking-notes" className={styles.fieldLabel}>
+                      Permintaan Tambahan (Opsional)
+                    </label>
+                    <textarea
+                      id="booking-notes"
+                      className={styles.textarea}
+                      placeholder="Contoh: Butuh penjemputan bandara, extra bed, atau setup makan malam senja."
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                {formError && <p className={styles.errorText}>{formError}</p>}
+
+                <div style={{ marginTop: "1.25rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                  <button type="submit" className={styles.btnPrimary}>
+                    Siapkan Pesan Reservasi WA
+                  </button>
+                  <a
+                    href={quickWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.btnSecondary}
+                  >
+                    Chat Admin Langsung
+                  </a>
+                </div>
+              </form>
+
+              {preparedSummary && preparedWaUrl && (
+                <div className={styles.summaryBox} role="status">
+                  <p className={styles.summaryTitle}>
+                    Ringkasan Reservasi Siap Dikirim
+                  </p>
+                  <p className={styles.summaryText}>{preparedSummary}</p>
+                  <a
+                    href={preparedWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.btnPrimary}
+                  >
+                    Buka WhatsApp Reservasi Sekarang
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={`${styles.container} ${styles.footerInner}`}>
+          <div>
+            <p className={styles.footerBrand}>{HOTEL_VILLA_CONFIG.brand}</p>
+            <p className={styles.footerMeta}>
+              Check-in {HOTEL_VILLA_CONFIG.checkInTime} | Check-out{" "}
+              {HOTEL_VILLA_CONFIG.checkOutTime} | WhatsApp{" "}
+              {HOTEL_VILLA_CONFIG.whatsappDisplay}
+            </p>
+          </div>
+
+          <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
+            <span className={styles.footerMeta}>
+              Demo Website Hotel &amp; Villa oleh Gusti Cahya
+            </span>
+            <Link href="/" className={styles.footerLink}>
+              Kembali ke Portofolio
+            </Link>
+          </div>
         </div>
-
-        <button
-          type="button"
-          className={styles.pauseToggleBtn}
-          aria-pressed={paused}
-          aria-label={paused ? "Resume automatic dive" : "Pause automatic dive"}
-          onClick={() => setPaused((prev) => !prev)}
-        >
-          {paused ? "Play" : "Pause"}
-        </button>
-      </aside>
-
-      {/* Bottom Center Scroll Hint */}
-      <div
-        className={`${styles.scrollHint} ${
-          hasInteracted ? styles.scrollHintHidden : ""
-        }`}
-        aria-hidden="true"
-      >
-        <div className={styles.mouseOutline}>
-          <span className={styles.mouseWheelDot} />
-        </div>
-        <span className={styles.scrollText}>SCROLL TO DIVE IN</span>
-      </div>
-
-      {/* Fullscreen Loader */}
-      <div
-        className={`${styles.loader} ${loaderDone ? styles.loaderDone : ""}`}
-        role="status"
-        aria-live="polite"
-        aria-hidden={loaderDone}
-      >
-        <span className={styles.loaderBrand}>{HOTEL_VILLA_CONFIG.brand}</span>
-        <div className={styles.loaderTrack}>
-          <div
-            className={styles.loaderFill}
-            style={{ transform: `scaleX(${loaderRatio})` }}
-          />
-        </div>
-        <span className={styles.loaderStatus}>
-          {loadProgress.loaded}/{loadProgress.total}
-        </span>
-      </div>
-
-      {activeModal && (
-        <BookingModals
-          activeModal={activeModal}
-          currentChapter={
-            CHAPTERS.find((c) => c.id === visibleChapter.id) ?? CHAPTERS[0]
-          }
-          currentPicIndex={dominantPicIdx}
-          paused={paused}
-          onTogglePause={() => setPaused((prev) => !prev)}
-          onJumpToIndex={handleJumpToIndex}
-          onSwitchModal={(m) => setActiveModal(m)}
-          onClose={closeModal}
-        />
-      )}
-    </main>
+      </footer>
+    </div>
   );
 }

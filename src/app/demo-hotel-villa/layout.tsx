@@ -16,9 +16,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "AERIS Sky Homes | Direct Booking Hotel & Villa Demo by Gusti Cahya",
+  title: "AERIS Sky Homes | Demo Website Hotel & Villa Direct Booking oleh Gusti Cahya",
   description:
-    "Interactive 33-photo continuous zoom residence showcase for luxury hotels and villas with zero-commission direct WhatsApp booking.",
+    "Contoh website hotel butik dan private villa dengan katalog kamar, perbandingan harga direct vs OTA, dan form cek ketersediaan langsung ke WhatsApp reservasi.",
 };
 
 export default function DemoHotelVillaLayout({
