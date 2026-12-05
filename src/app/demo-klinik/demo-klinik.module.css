@@ -18,6 +18,43 @@
   color: var(--ink);
   font-family: var(--font-clinic-sans), system-ui, sans-serif;
   line-height: 1.6;
+  scrollbar-color: var(--brand) var(--bg-sand);
+  scrollbar-width: thin;
+}
+
+.page ::selection {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.page input,
+.page textarea,
+.page select {
+  caret-color: var(--brand);
+}
+
+.page a {
+  text-underline-offset: 0.2em;
+}
+
+.page table,
+.page .heroMeta {
+  font-variant-numeric: tabular-nums;
+}
+
+.clinicStatusBar {
+  background: var(--brand);
+  color: #e6efea;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.45rem 0;
+}
+
+.clinicStatusInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
 }
 
 .page h1,
@@ -26,6 +63,7 @@
   font-family: var(--font-clinic-serif), Georgia, serif;
   color: var(--ink);
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .page a[href],
@@ -289,13 +327,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
   }
-}
-
-.heroKicker {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
 }
 
 .heroTitle {

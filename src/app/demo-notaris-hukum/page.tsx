@@ -168,6 +168,13 @@ export default function DemoNotarisHukumPage() {
 
   return (
     <div className={styles.page}>
+      <div className={styles.chambersMasthead}>
+        <div className={`${styles.container} ${styles.chambersMastheadInner}`}>
+          <span>{NOTARY_CONFIG.firmName} • Notaris, PPAT &amp; Konsultan Hukum</span>
+          <span>{NOTARY_CONFIG.hoursWeekday} | Sekretariat WA {NOTARY_CONFIG.whatsappDisplay}</span>
+        </div>
+      </div>
+
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a href="#top" className={styles.brandLink}>
@@ -252,9 +259,6 @@ export default function DemoNotarisHukumPage() {
           <div className={styles.container}>
             <div className={styles.heroGrid}>
               <div>
-                <p className={styles.demoBannerNote}>
-                  {NOTARY_CONFIG.demoMarker}
-                </p>
                 <h1 className={styles.heroHeading}>
                   Kepastian akta dan nasihat hukum dimulai dari jadwal yang tertib.
                 </h1>
@@ -338,9 +342,6 @@ export default function DemoNotarisHukumPage() {
           <div className={styles.container}>
             <div className={styles.sectionTopRow}>
               <div>
-                <p className={styles.sectionEyebrow}>
-                  PRA-SELEKSI KELENGKAPAN DOKUMEN
-                </p>
                 <h2 className={styles.sectionHeading}>
                   Pilih Layanan &amp; Centang Berkas yang Sudah Siap
                 </h2>
@@ -479,9 +480,6 @@ export default function DemoNotarisHukumPage() {
         {/* Credibility & Workflow Contrast Band */}
         <section id="alur-kerja" className={styles.credibilityBand}>
           <div className={styles.container}>
-            <p className={styles.credibilityEyebrow}>
-              TATA KELOLA KREDIBILITAS &amp; PENERIMAAN KLIEN
-            </p>
             <h2 className={styles.credibilityHeading}>
               Alur Konsultasi Terstruktur Tanpa Chat Berulang
             </h2>
@@ -552,9 +550,6 @@ export default function DemoNotarisHukumPage() {
           <div className={styles.container}>
             <div className={styles.bookingGrid}>
               <div className={styles.bookingCard}>
-                <p className={styles.sectionEyebrow}>
-                  PENJADWALAN KONSULTASI RESMI
-                </p>
                 <h2 className={styles.sectionHeading}>
                   Ajukan Jadwal Pertemuan
                 </h2>
@@ -763,7 +758,6 @@ export default function DemoNotarisHukumPage() {
 
               <aside className={styles.officeAside}>
                 <div className={styles.officeCard}>
-                  <p className={styles.sectionEyebrow}>INFORMASI KANTOR CONTOH</p>
                   <h3 className={styles.asideTitle}>{NOTARY_CONFIG.firmName}</h3>
                   <p className={styles.asideBody}>
                     {NOTARY_CONFIG.addressPlaceholder}
@@ -784,9 +778,6 @@ export default function DemoNotarisHukumPage() {
                 </div>
 
                 <div className={styles.ownerOfferCard}>
-                  <p className={styles.sectionEyebrow}>
-                    UNTUK PENGELOLA KANTOR HUKUM &amp; NOTARIS
-                  </p>
                   <h3 className={styles.asideTitle}>
                     Ingin Sistem Jadwal &amp; Kredibilitas Seperti Ini?
                   </h3>

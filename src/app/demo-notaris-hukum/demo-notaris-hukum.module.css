@@ -4,6 +4,35 @@
   color: #121b17;
   font-family: var(--font-legal-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.6;
+  scrollbar-color: #132338 #efe9dc;
+  scrollbar-width: thin;
+}
+
+.page ::selection {
+  background: #132338;
+  color: #faf8f4;
+}
+
+.page input,
+.page textarea,
+.page select {
+  caret-color: #6e4b28;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  text-wrap: balance;
+}
+
+.page a {
+  text-underline-offset: 0.2em;
+}
+
+.page table,
+.page .workflowStepNum,
+.page .slotButton {
+  font-variant-numeric: tabular-nums;
 }
 
 .page a,
@@ -24,6 +53,24 @@
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+.chambersMasthead {
+  background-color: #f3efe4;
+  border-top: 3px double #c6bdad;
+  border-bottom: 1px solid #d7cfbe;
+  padding: 10px 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #4b453b;
+  font-variant-numeric: tabular-nums;
+}
+
+.chambersMastheadInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
 }
 
 /* Header & Navigation */

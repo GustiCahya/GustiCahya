@@ -165,6 +165,13 @@ export default function DemoKlinikPage() {
         </div>
       </div>
 
+      <div className={styles.clinicStatusBar}>
+        <div className={`${styles.container} ${styles.clinicStatusInner}`}>
+          <span>Praktek Dokter Umum, Poli Gigi &amp; Laboratorium</span>
+          <span>Senin - Jumat 08.00 - 20.00 WIB | WA {CLINIC_CONFIG.whatsappDisplay}</span>
+        </div>
+      </div>
+
       <header className={styles.header}>
         <div className={`${styles.container} ${styles.headerInner}`}>
           <a href="#main-content" className={styles.brandTitle}>
@@ -263,9 +270,6 @@ export default function DemoKlinikPage() {
         <section className={styles.heroSection}>
           <div className={`${styles.container} ${styles.heroGrid}`}>
             <div style={{ minWidth: 0 }}>
-              <p className={styles.heroKicker}>
-                Praktek Dokter Umum, Poli Gigi &amp; Pemeriksaan Lab
-              </p>
               <h1 className={styles.heroTitle}>
                 Pemeriksaan keluarga yang rapi, jadwal dokter jelas, dan pendaftaran langsung lewat WhatsApp.
               </h1>

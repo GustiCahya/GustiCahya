@@ -4,6 +4,34 @@
   color: #1b1917;
   font-family: var(--font-studio-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.6;
+  scrollbar-color: #8a3c1e #e7e1d6;
+  scrollbar-width: thin;
+}
+
+.page ::selection {
+  background: #8a3c1e;
+  color: #ffffff;
+}
+
+.page input,
+.page textarea,
+.page select {
+  caret-color: #8a3c1e;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  text-wrap: balance;
+}
+
+.page a {
+  text-underline-offset: 0.2em;
+}
+
+.page table,
+.page .stepNum {
+  font-variant-numeric: tabular-nums;
 }
 
 .page a,
@@ -166,10 +194,12 @@
   border-bottom: 1px solid #e5dfd3;
 }
 
-/* Editorial Hero */
+/* Architectural Dark Drafting-Board Hero */
 .heroSection {
-  padding: 56px 0 64px;
-  border-bottom: 1px solid #d9d3c7;
+  padding: 60px 0 68px;
+  background-color: #161614;
+  border-bottom: 1px solid #2b2925;
+  color: #f5f3ee;
 }
 
 .heroGrid {
@@ -179,31 +209,37 @@
   align-items: start;
 }
 
-.eyebrow {
-  margin: 0 0 14px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8a3c1e;
-}
-
 .heroTitle {
   margin: 0 0 18px;
   font-family: var(--font-studio-display), system-ui, sans-serif;
   font-size: clamp(32px, 4.3vw, 52px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.025em;
-  color: #1b1917;
+  color: #f5f3ee;
 }
 
 .heroLead {
   margin: 0 0 28px;
   font-size: 17px;
   line-height: 1.62;
-  color: #4a453e;
+  color: #c8c1b4;
   max-width: 56ch;
+}
+
+.heroSection .honestScopeNote {
+  color: #a49c8e;
+}
+
+.heroSection .btnSecondary {
+  background-color: transparent;
+  color: #f5f3ee;
+  border-color: rgba(245, 243, 238, 0.35);
+}
+
+.heroSection .btnSecondary:hover {
+  background-color: rgba(245, 243, 238, 0.08);
+  border-color: #f5f3ee;
 }
 
 .heroActions {

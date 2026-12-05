@@ -281,7 +281,6 @@ export default function DemoInteriorRenovasiPage() {
           <div className={styles.container}>
             <div className={styles.heroGrid}>
               <div>
-                <p className={styles.eyebrow}>{STUDIO_CONFIG.demoMarker}</p>
                 <h1 className={styles.heroTitle}>
                   Dari gambar kerja sampai serah terima tanpa tebak-tebakan biaya.
                 </h1>
@@ -365,7 +364,6 @@ export default function DemoInteriorRenovasiPage() {
           <div className={styles.container}>
             <div className={styles.sectionTopBar}>
               <div>
-                <p className={styles.eyebrow}>REFERENSI LINGKUP &amp; PORTOFOLIO</p>
                 <h2 className={styles.sectionTitle}>
                   Katalog Pekerjaan Sipil, Renovasi &amp; Interior
                 </h2>
@@ -486,7 +484,6 @@ export default function DemoInteriorRenovasiPage() {
         {/* Material Finish Grade Comparator & Work Process */}
         <section id="spesifikasi" className={styles.specBand}>
           <div className={styles.container}>
-            <p className={styles.specEyebrow}>STANDAR PENGERJAAN &amp; MATERIAL</p>
             <h2 className={styles.specTitle}>
               Transparansi Spesifikasi Sebelum Menghitung RAB
             </h2>
@@ -572,7 +569,6 @@ export default function DemoInteriorRenovasiPage() {
           <div className={styles.container}>
             <div className={styles.rabGrid}>
               <div className={styles.rabCard}>
-                <p className={styles.eyebrow}>FORMULIR SURVEI &amp; RAB</p>
                 <h2 className={styles.sectionTitle}>
                   Kirim Brief Proyek untuk Estimasi RAB via WA
                 </h2>
@@ -823,7 +819,6 @@ export default function DemoInteriorRenovasiPage() {
 
               <aside className={styles.asideColumn}>
                 <div className={styles.asideCard}>
-                  <p className={styles.eyebrow}>INFORMASI WORKSHOP CONTOH</p>
                   <h3 className={styles.asideTitle}>{STUDIO_CONFIG.brandName}</h3>
                   <p className={styles.asideText}>
                     {STUDIO_CONFIG.workshopPlaceholder}
@@ -845,9 +840,6 @@ export default function DemoInteriorRenovasiPage() {
                 </div>
 
                 <div className={styles.ownerCard}>
-                  <p className={styles.eyebrow}>
-                    UNTUK PENGELOLA KONTRAKTOR &amp; STUDIO INTERIOR
-                  </p>
                   <h3 className={styles.asideTitle}>
                     Ingin Website Portofolio + Brief RAB WA Seperti Ini?
                   </h3>

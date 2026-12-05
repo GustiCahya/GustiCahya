@@ -73,6 +73,11 @@ export default function DemoHotelVillaPage() {
     document.getElementById("reservasi")?.scrollIntoView({ behavior: "smooth" });
   }
 
+  function handleHeroBarSubmit(e: FormEvent) {
+    e.preventDefault();
+    document.getElementById("reservasi")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   function handleBookingSubmit(e: FormEvent) {
     e.preventDefault();
     setFormError(null);
@@ -183,7 +188,7 @@ export default function DemoHotelVillaPage() {
               className={styles.mobileNavLink}
               onClick={() => setMobileMenuOpen(false)}
             >
-              Keunggulan Direct Booking
+              Direct vs OTA
             </a>
             <a
               href="#reservasi"
@@ -205,63 +210,90 @@ export default function DemoHotelVillaPage() {
       </header>
 
       <main id="main-content">
-        <section id="top" className={styles.heroSection}>
-          <div className={`${styles.container} ${styles.heroGrid}`}>
-            <div>
-              <span className={styles.eyebrow}>
-                Direct Booking Hotel &amp; Villa • 0% Komisi OTA
-              </span>
+        <section id="top" className={styles.heroBleed}>
+          <img
+            src={HERO_IMAGE_URL}
+            alt="Rooftop infinity pool dan private villa AERIS Sky Homes saat senja"
+            className={styles.heroBgImage}
+          />
+          <div className={styles.heroScrim} aria-hidden="true" />
+
+          <div className={styles.heroOverlayContent}>
+            <div className={styles.container}>
               <h1 className={styles.heroTitle}>
-                Pesan Langsung Villa &amp; Suite dengan Harga Terbaik Tanpa Potongan OTA.
+                Pesan Langsung Villa &amp; Suite Tanpa Potongan Komisi OTA.
               </h1>
               <p className={styles.heroLead}>
-                Tamu mendapatkan harga lebih hemat lengkap dengan sarapan harian dan
-                konfirmasi cepat, sementara properti menerima reservasi langsung ke
-                WhatsApp tanpa potongan komisi pihak ketiga.
+                Tarif lebih hemat 15-18% lengkap dengan sarapan harian dan antar-jemput
+                bandara, langsung terhubung ke meja reservasi WhatsApp properti.
               </p>
 
-              <div className={styles.heroActions}>
-                <a href="#reservasi" className={styles.btnPrimary}>
-                  Cek Ketersediaan &amp; Tarif
-                </a>
-                <a href="#koleksi" className={styles.btnSecondary}>
-                  Lihat Koleksi Unit
-                </a>
-              </div>
+              <form onSubmit={handleHeroBarSubmit} className={styles.bookingBar}>
+                <div>
+                  <label htmlFor="hero-unit" className={styles.barLabel}>
+                    Pilihan Unit
+                  </label>
+                  <select
+                    id="hero-unit"
+                    className={styles.barSelect}
+                    value={selectedUnitId}
+                    onChange={(e) => setSelectedUnitId(e.target.value)}
+                  >
+                    {RESIDENCE_UNITS.map((unit) => (
+                      <option key={unit.id} value={unit.id}>
+                        {unit.name} ({formatRupiah(unit.directRate)}/mlm)
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className={styles.heroMetrics}>
                 <div>
-                  <span className={styles.metricValue}>15-18%</span>
-                  <span className={styles.metricLabel}>Lebih hemat dari OTA</span>
+                  <label htmlFor="hero-checkin" className={styles.barLabel}>
+                    Check-in
+                  </label>
+                  <input
+                    id="hero-checkin"
+                    type="date"
+                    className={styles.barInput}
+                    value={checkIn}
+                    onChange={(e) => setCheckIn(e.target.value)}
+                  />
                 </div>
-                <div>
-                  <span className={styles.metricValue}>&lt; 10 Mnt</span>
-                  <span className={styles.metricLabel}>Respons WhatsApp reservasi</span>
-                </div>
-                <div>
-                  <span className={styles.metricValue}>0%</span>
-                  <span className={styles.metricLabel}>Komisi per booking</span>
-                </div>
-              </div>
-            </div>
 
-            <div className={styles.heroMediaCard}>
-              <img
-                src={HERO_IMAGE_URL}
-                alt="Pemandangan rooftop infinity pool dan private villa AERIS Sky Homes saat golden hour"
-                className={styles.heroImage}
-              />
-              <div className={styles.heroMediaCaption}>
                 <div>
-                  <span className={styles.captionTitle}>
-                    Best Direct Rate Guarantee
-                  </span>
-                  <span className={styles.captionSub}>
-                    Termasuk sarapan harian &amp; antar-jemput bandara
-                  </span>
+                  <label htmlFor="hero-checkout" className={styles.barLabel}>
+                    Check-out
+                  </label>
+                  <input
+                    id="hero-checkout"
+                    type="date"
+                    className={styles.barInput}
+                    value={checkOut}
+                    onChange={(e) => setCheckOut(e.target.value)}
+                  />
                 </div>
-                <span className={styles.captionBadge}>Konfirmasi Instan</span>
-              </div>
+
+                <div>
+                  <label htmlFor="hero-guests" className={styles.barLabel}>
+                    Tamu
+                  </label>
+                  <select
+                    id="hero-guests"
+                    className={styles.barSelect}
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                  >
+                    <option value="1">1 Tamu</option>
+                    <option value="2">2 Tamu</option>
+                    <option value="4">3 - 4 Tamu</option>
+                    <option value="6">5 - 6 Tamu</option>
+                  </select>
+                </div>
+
+                <button type="submit" className={styles.btnPrimary}>
+                  Cek Tarif Direct
+                </button>
+              </form>
             </div>
           </div>
         </section>
@@ -273,7 +305,7 @@ export default function DemoHotelVillaPage() {
                 <h2 className={styles.sectionTitle}>Pilihan Suite &amp; Private Villa</h2>
                 <p className={styles.sectionLead}>
                   Bandingkan tarif direct booking di website resmi terhadap harga rata-rata
-                  platform OTA, lalu pilih unit untuk langsung reservasi via WhatsApp.
+                  platform OTA, lalu pilih unit untuk melanjutkan ke reservasi WhatsApp.
                 </p>
               </div>
 
@@ -294,10 +326,16 @@ export default function DemoHotelVillaPage() {
             </div>
 
             <div className={styles.unitGrid}>
-              {visibleUnits.map((unit) => {
+              {visibleUnits.map((unit, index) => {
                 const savings = unit.otaRate - unit.directRate;
+                const isFeatured = index === 0 && categoryFilter === "all";
                 return (
-                  <article key={unit.id} className={styles.unitCard}>
+                  <article
+                    key={unit.id}
+                    className={`${styles.unitCard} ${
+                      isFeatured ? styles.unitCardFeatured : ""
+                    }`}
+                  >
                     <div className={styles.unitImageWrap}>
                       <img
                         src={unit.imageUrl}
@@ -356,9 +394,7 @@ export default function DemoHotelVillaPage() {
         <section id="direct-benefit" className={styles.section}>
           <div className={`${styles.container} ${styles.twoColGrid}`}>
             <div>
-              <h2 className={styles.sectionTitle}>
-                Direct Booking vs Platform OTA
-              </h2>
+              <h2 className={styles.sectionTitle}>Direct Booking vs Platform OTA</h2>
               <p className={styles.sectionLead} style={{ marginBottom: "1.5rem" }}>
                 Website hotel dan villa bukan sekadar profil digital, melainkan jalur
                 reservasi utama agar margin kamar tetap utuh dan komunikasi tamu lebih cepat.
@@ -388,12 +424,12 @@ export default function DemoHotelVillaPage() {
 
             <div>
               <h2 className={styles.sectionTitle}>Fasilitas &amp; Layanan Tamu</h2>
-              <p className={styles.sectionLead} style={{ marginBottom: "1.5rem" }}>
+              <p className={styles.sectionLead} style={{ marginBottom: "1.25rem" }}>
                 Setiap pemesanan langsung otomatis terhubung dengan tim concierge kami.
               </p>
-              <div className={styles.amenityGrid}>
+              <div className={styles.amenityList}>
                 {PROPERTY_AMENITIES.map((amenity) => (
-                  <div key={amenity.id} className={styles.amenityCard}>
+                  <div key={amenity.id} className={styles.amenityRow}>
                     <h3 className={styles.amenityTitle}>{amenity.title}</h3>
                     <p className={styles.amenityDetail}>{amenity.detail}</p>
                   </div>
@@ -408,9 +444,8 @@ export default function DemoHotelVillaPage() {
             <div className={styles.bookingCard}>
               <h2 className={styles.sectionTitle}>Cek Ketersediaan &amp; Direct Booking</h2>
               <p className={styles.sectionLead} style={{ marginBottom: "1.5rem" }}>
-                Isi rencana menginap Anda di bawah ini. Sistem akan menyiapkan ringkasan
-                tarif direct booking beserta estimasi penghematan untuk langsung dikirim
-                ke WhatsApp reservasi.
+                Lengkapi detail kontak Anda. Sistem akan menghitung estimasi tarif direct
+                booking dan penghematan untuk langsung dikirim ke WhatsApp reservasi.
               </p>
 
               <form onSubmit={handleBookingSubmit} noValidate>
@@ -539,9 +574,7 @@ export default function DemoHotelVillaPage() {
 
               {preparedSummary && preparedWaUrl && (
                 <div className={styles.summaryBox} role="status">
-                  <p className={styles.summaryTitle}>
-                    Ringkasan Reservasi Siap Dikirim
-                  </p>
+                  <p className={styles.summaryTitle}>Ringkasan Reservasi Siap Dikirim</p>
                   <p className={styles.summaryText}>{preparedSummary}</p>
                   <a
                     href={preparedWaUrl}
