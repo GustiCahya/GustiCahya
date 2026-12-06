@@ -1,6 +1,6 @@
 name,region_tier,city,email,phone,wa_url,website_status,website_url,signal,mx_verified
 ANF Law Firm,1_lombok,Mataram,syamsuljahidin877@gmail.com,6281296861426,https://wa.me/6281296861426,ok,https://anflawfirm.com,Penjadwalan konsultasi & checklist dokumen awal memfilter pertanyaan berulang,1
-Mukmin & Partners Law Firm,1_lombok,Mataram,mukminbolo@gmail.com,6282340336296,https://wa.me/6282340336296,broken,https://mukminpartners.com,Tampilan profil praktik yang rapi membangun kepercayaan klien sejak kunjungan pertama,1
+Mukmin & Partners Law Firm,1_lombok,Mataram,mukminbolo@gmail.com,6282340336296,https://wa.me/6282340336296,ok,https://mukminpartners.com,Tampilan profil praktik yang rapi membangun kepercayaan klien sejak kunjungan pertama,1
 "Emil Siain, SH & Rekan",1_lombok,Mataram,noersiain@gmail.com,628123921181,https://wa.me/628123921181,broken,https://lawyerlombok.com,Alur pengajuan jadwal tatap muka / video call terhubung langsung ke WhatsApp,1
 Alhabsyi & Partners Law Firm,1_lombok,Lombok Barat (Bajur),alhabsyipartners@gmail.com,6287852014844,https://wa.me/6287852014844,ok,https://alhabsyiandpartners.com,Daftar bidang hukum & persiapan berkas awal mempercepat telaah perkara,1
 Sambo Law Firm,1_lombok,Mataram,arsambo10@gmail.com,,,ok,https://sambolawfirm.com,Website kredibilitas firma dengan alur konsultasi terjadwal via WhatsApp,1
@@ -8,6 +8,7 @@ Mahayudin & Partners (Lombok Lawyer),1_lombok,Mataram,mahayudinu@gmail.com,62817
 Top Lawyers Indonesia Mataram,1_lombok,Mataram,toplawyersindonesia@gmail.com,,,ok,https://toplawyersindonesia.com,Tampilan formal & slot konsultasi pasti cocok untuk klien bisnis di Lombok,1
 "Kantor Notaris & PPAT Afipuddin, S.H., M.Kn.",1_lombok,Lombok Barat (Gerung),afiptm.officials@gmail.com,6282234800200,https://wa.me/6282234800200,none,,Belum memiliki website resmi; checklist warkah akta & jadwal WA sangat membantu klien,1
 Kantor Advokat RAM Mataram,1_lombok,Mataram,kantoradvokat.ram@gmail.com,,,ok,https://kantorpengacara-ram.com,Alur pra-konsultasi perkara & jadwal WhatsApp membantu penyaringan klien awal,1
+"Notaris & PPAT Saiful Bahri, S.H., M.Kn.",1_lombok,Lombok Tengah,saifulbahri.sh.mkn@gmail.com,,,none,,Belum memiliki website mandiri; checklist syarat akta & jadwal WA relevan,1
 Har Law Firm,2_bali,Badung (Kuta),harandrekanconsultant@gmail.com,,,ok,https://balilegals.id,Checklist dokumen legalitas usaha & jadwal konsultasi mempercepat onboarding klien,1
 Kolindo Law Firm,2_bali,Denpasar (Sanur),kolindo.lawfirm@gmail.com,,,ok,https://kolindolawfirm.com,Alur reservasi sesi konsultasi langsung ke WhatsApp sekretariat kantor,1
 MY Legal Partnership,2_bali,Gianyar / Denpasar,mylegalpartnership@gmail.com,,,ok,https://mylegalpartnership.co.id,Struktur verifikasi & layanan perizinan bisnis rapi dalam satu halaman,1
@@ -27,6 +28,11 @@ Law Firm Dr. Robert Khuana and Partners,2_bali,Denpasar Timur,rap.lawfirmbali@gm
 TB Law Office Bali,2_bali,Denpasar,tblawofficebali@gmail.com,,,ok,https://tblawofficebali.com,Website kredibilitas konsultan hukum internasional dengan booking WA,1
 Law Firm Suyud Margono & Associates,2_bali,Denpasar,suyudlaw@gmail.com,,,ok,https://suyudlaw.com,Struktur layanan & verifikasi berkas awal menghemat waktu konsultasi,1
 Nusantara Law Firm Bali,2_bali,Denpasar,nusantaragede10@gmail.com,,,ok,https://advokatdibali.com,Penjadwalan konsultasi hukum & checklist warkah terintegrasi ke WhatsApp,1
+"Notaris I G. Agus Tanaya Somadhana, S.H., M.Kn.",2_bali,Buleleng,agustanayanotaris@gmail.com,,,none,,Website notaris & PPAT dengan daftar warkah wajib dan jadwal WA,1
+"Notaris Agus Wahyu Dharmawan Redhana, S.H., M.Kn.",2_bali,Buleleng,agusdharmawan.mkn@gmail.com,,,none,,Checklist dokumen akta & penjadwalan tatap muka via WhatsApp,1
+"Notaris Anak Agung Made Surya Aditya, S.H., M.Kn.",2_bali,Buleleng,aamd.saditya@gmail.com,,,none,,Halaman kredibilitas notaris & booking sesi konsultasi ke WhatsApp,1
+"Notaris Aris Nur Kartika Candra, S.H., M.Kn.",2_bali,Buleleng (Seririt),aris.nk.candra@gmail.com,,,none,,Alur cek kelengkapan berkas & penjadwalan pertemuan ke WhatsApp,1
+"Notaris Aunurrofiq, S.H.",2_bali,Buleleng,aunurrofiq1402@gmail.com,,,none,,Website profil notaris & PPAT dengan form jadwal konsultasi WA,1
 Misael Law and Partners,3_indonesia,Jakarta Pusat,misaelandpartners@gmail.com,,,ok,https://misaelandpartners.com,Penjadwalan konsultasi hukum korporasi & pemeriksaan berkas terstruktur,1
 Golant Law Firm,3_indonesia,Jakarta Barat,golantlawfirm@gmail.com,,,ok,https://golantlawfirm.com,Tampilan profesional memperkuat konversi klien korporat ke jadwal konsultasi,1
 Sri Rahayu & Partners Law Firm,3_indonesia,Surabaya,ayurerahayu@gmail.com,,,ok,https://srirahayulawfirm.com,Checklist dokumen & slot konsultasi WA membantu penyaringan perkara awal,1
