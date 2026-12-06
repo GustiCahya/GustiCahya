@@ -1,7 +1,7 @@
 name,region_tier,city,email,phone,wa_url,website_status,website_url,signal,mx_verified
 ANF Law Firm,1_lombok,Mataram,syamsuljahidin877@gmail.com,6281296861426,https://wa.me/6281296861426,ok,https://anflawfirm.com,Penjadwalan konsultasi & checklist dokumen awal memfilter pertanyaan berulang,1
 Mukmin & Partners Law Firm,1_lombok,Mataram,mukminbolo@gmail.com,6282340336296,https://wa.me/6282340336296,ok,https://mukminpartners.com,Tampilan profil praktik yang rapi membangun kepercayaan klien sejak kunjungan pertama,1
-"Emil Siain, SH & Rekan",1_lombok,Mataram,noersiain@gmail.com,628123921181,https://wa.me/628123921181,broken,https://lawyerlombok.com,Alur pengajuan jadwal tatap muka / video call terhubung langsung ke WhatsApp,1
+"Emil Siain, SH & Rekan",1_lombok,Mataram,noersiain@gmail.com,628123921181,https://wa.me/628123921181,ok,https://lawyerlombok.com,Alur pengajuan jadwal tatap muka / video call terhubung langsung ke WhatsApp,1
 Alhabsyi & Partners Law Firm,1_lombok,Lombok Barat (Bajur),alhabsyipartners@gmail.com,6287852014844,https://wa.me/6287852014844,ok,https://alhabsyiandpartners.com,Daftar bidang hukum & persiapan berkas awal mempercepat telaah perkara,1
 Sambo Law Firm,1_lombok,Mataram,arsambo10@gmail.com,,,ok,https://sambolawfirm.com,Website kredibilitas firma dengan alur konsultasi terjadwal via WhatsApp,1
 Mahayudin & Partners (Lombok Lawyer),1_lombok,Mataram,mahayudinu@gmail.com,628175000121,https://wa.me/628175000121,ok,https://lomboklawyer.com,Formulir ringkasan perkara di muka memudahkan tim hukum menyiapkan sesi konsultasi,1
@@ -41,7 +41,7 @@ Benny Wullur & Associates,3_indonesia,Bandung,bennywullurlawfirm@gmail.com,,,ok,
 LHS & Partners Law Firm,3_indonesia,Yogyakarta,lhs.lawfirm2@gmail.com,,,ok,https://lhs-lawfirm.com,Formulir jadwal tatap muka & video call langsung terhubung ke WhatsApp,1
 Aulia Firdaus Law Firm,3_indonesia,Medan,auliafirdauslawfirm88@gmail.com,,,ok,https://auliafirdauslawfirm.com,Alur jadwal konsultasi & ringkasan perkara via WA mempercepat layanan klien,1
 Law Firm Teguh Syuhada Lubis (TSL),3_indonesia,Medan,lawfirmteguhsyuhadalubis@gmail.com,,,ok,https://lawfirmtsl.com,Tampilan profil hukum formal membantu membangun kepercayaan klien bisnis,1
-Kantor Hukum Ganda Putra Marbun & Rekan,3_indonesia,Medan,gandaputramarbun@gmail.com,,,broken,https://kantorhukum-gandaputramarbun.com,Checklist kelengkapan dokumen mempermudah persiapan pertemuan awal,1
+Kantor Hukum Ganda Putra Marbun & Rekan,3_indonesia,Medan,gandaputramarbun@gmail.com,,,ok,https://kantorhukum-gandaputramarbun.com,Checklist kelengkapan dokumen mempermudah persiapan pertemuan awal,1
 Tommy Sinulingga Law Firm,3_indonesia,Medan,tommysinulinggalawfirm@gmail.com,,,ok,https://tommysinulingga.com,Jadwal konsultasi terstruktur mengurangi tanya jawab awal yang berulang,1
 Kantor Hukum MAHESA Semarang,3_indonesia,Semarang,lawfirmmahesa@gmail.com,,,ok,https://mahesalawfirm.com,Website profesional & penjadwalan WA membantu konversi klien baru,1
 Putut Harioga & Partners,3_indonesia,Semarang,putut.harioga@gmail.com,,,ok,https://phnpartners.com,Penjadwalan konsultasi hukum & verifikasi perkara terstruktur,1
@@ -58,7 +58,7 @@ Primalegal Law Office,3_indonesia,Palembang,Primalegal14@gmail.com,,,ok,https://
 Kantor Hukum Ngesti Amelia dan Rekan,3_indonesia,Malang,ngestiamelia.lawfirm@gmail.com,,,ok,https://ngestiamelia.com,Checklist dokumen & slot konsultasi terjadwal memperkuat kredibilitas firma,1
 Law Firm Dr. Anas Firman Adi & Partners,3_indonesia,Malang,anasfirmanadi2@gmail.com,,,ok,https://anasfirman.co.id,Alur pengajuan jadwal tatap muka & video call terhubung ke WhatsApp,1
 Al Farizki & Zhafir Law Firm,3_indonesia,Malang,alfarizkizhafirlawfirm@gmail.com,,,ok,https://alfarizkizhafirlaw.id,Pra-seleksi kebutuhan perkara membantu sekretariat menyusun jadwal konsultasi,1
-Independent Lawyers Malang,3_indonesia,Malang,independentlawyers.office@gmail.com,,,ok,https://independentlawyers.net,Tampilan profil hukum formal & jadwal WA mempermudah klien baru,1
+Independent Lawyers Malang,3_indonesia,Malang,independentlawyers.office@gmail.com,,,broken,https://independentlawyers.net,Tampilan profil hukum formal & jadwal WA mempermudah klien baru,1
 Law Firm Dr. Sujono & Partners,3_indonesia,Surakarta,jnsemar1983@gmail.com,,,ok,https://sujonoandpartners.com,Slot konsultasi terjadwal & verifikasi legalitas meningkatkan konversi klien,1
 Bergas Law Firm,3_indonesia,Surakarta,bergaslawfirm@gmail.com,,,ok,https://bergaslaw.com,Checklist dokumen & form ringkasan perkara langsung ke WhatsApp sekretariat,1
 Kantor Pengacara BHP & Partners,3_indonesia,Surakarta,kantorpengacarabhp@gmail.com,,,ok,https://kantorpengacara-bhp.com,Alur pra-konsultasi hukum terstruktur meminimalkan chat awal berulang,1
@@ -93,3 +93,20 @@ Notaris & PPAT Pradana Mubarak,3_indonesia,Depok,pradanamubarak@gmail.com,,,ok,h
 Kantor Notaris & PPAT Adhie,3_indonesia,Samarinda,notarisppatadhie@gmail.com,,,none,,Halaman profil notaris & penjadwalan konsultasi akta via WhatsApp,1
 Kantor Advokat Zulfikar Sawang & Associates,3_indonesia,Banda Aceh,kantorhukumzs@gmail.com,,,none,,Alur pra-konsultasi hukum & penjadwalan tatap muka ke WhatsApp kantor,1
 "Kantor Notaris & PPAT Nurfitriyana, S.H., M.Kn.",3_indonesia,Palu,ilyasnurfitriyana@gmail.com,,,none,,Checklist dokumen akta & form jadwal konsultasi terstruktur via WA,1
+GA & Partners Law Firm,3_indonesia,Batam,Gapartnerslawfirm@gmail.com,,,ok,https://gapartnerslawfirm.com,Alur pra-konsultasi hukum bisnis & penjadwalan pertemuan ke WhatsApp,1
+Shenti Manurung Law Firm,3_indonesia,Batam,shentimanurung.lawfirm@gmail.com,,,ok,https://shentimanurunglawfirm.com,Checklist dokumen & slot konsultasi terjadwal memperkuat kredibilitas firma,1
+Law Office Fanny Iood & Partners,3_indonesia,Batam,lawoffice.fis@gmail.com,,,ok,https://lawofficefannyiood.com,Formulir jadwal tatap muka & ringkasan perkara langsung ke WhatsApp kantor,1
+Universal and Justice Law Firm,3_indonesia,Batam,universaljusticelawfirm@gmail.com,,,ok,https://universaljusticelawfirm.com,Penjadwalan konsultasi hukum & verifikasi berkas awal via WhatsApp,1
+JF Priority Law Office,3_indonesia,Batam,jf.priority@gmail.com,,,ok,https://jfpriority.com,Website profil firma hukum dengan alur booking konsultasi ke WhatsApp,1
+HFP Law Firm Pekanbaru,3_indonesia,Pekanbaru,hfdanpartner735@gmail.com,,,ok,https://hfplawfirm.com,Alur pengajuan jadwal konsultasi & pemeriksaan berkas terstruktur via WA,1
+Kantor Hukum Sinaga Pratama,3_indonesia,Pekanbaru,klintonmaikel0@gmail.com,,,ok,https://klintonmaikelsinaga.site,Checklist syarat perkara & jadwal tatap muka terhubung ke WhatsApp,1
+SDC Law Firm Pekanbaru,3_indonesia,Pekanbaru,sdclawfirmpku@gmail.com,,,broken,https://sdclaw.net,Formulir ringkasan perkara & slot konsultasi pasti untuk klien Riau,1
+HMS & Rekan Law Firm,3_indonesia,Pekanbaru,hms.danrekans@gmail.com,,,ok,https://hmslawfirm.com,Tampilan formal & penjadwalan sesi konsultasi via WhatsApp sekretariat,1
+Sukriadi Siregar & Partners,3_indonesia,Bandar Lampung,sukriadisiregar9@gmail.com,,,ok,https://sukriadisiregar.com,Alur pra-konsultasi hukum terstruktur meminimalkan chat awal berulang,1
+Kantor Hukum MH2 & Partners,3_indonesia,Lampung Selatan,mh2.patners@gmail.com,,,ok,https://kantorhukum-mh2partners.com,Checklist dokumen & tombol booking jadwal konsultasi ke WhatsApp,1
+Kantor Hukum Dr. Suwardi & Rekan,3_indonesia,Lampung (Kotabumi),suwardi.amri@gmail.com,,,ok,https://pengacarasuwardi.com,Website kredibilitas firma hukum dengan penjadwalan WA,1
+Justitia Law Firm Padang,3_indonesia,Padang,advokatjustitialawfirm@gmail.com,,,ok,https://justitialawfirm.id,Penjadwalan konsultasi hukum & daftar layanan rapi dalam satu halaman,1
+Zen Law Office Padang,3_indonesia,Padang,zenlaw79@gmail.com,,,ok,https://kantorpengacaraperceraianpadang.com,Alur pengajuan jadwal konsultasi privat langsung ke WhatsApp kantor,1
+Lusda Sunarty and Partners,3_indonesia,Padang,kantorhukumlsp@gmail.com,,,ok,https://lusdasunarty.com,Checklist dokumen & tiket jadwal WA mempermudah klien awal,1
+ERSP Law Firm (ERS & Partners),3_indonesia,Manado,erslawmdo@gmail.com,,,ok,https://ersp-lawfirm.com,Slot konsultasi terjadwal & verifikasi legalitas meningkatkan konversi klien,1
+Firman Mustika & Partners,3_indonesia,Manado,firmanmustika@gmail.com,,,ok,https://firmanmustika.com,Formulir pra-konsultasi & penjadwalan pertemuan ke WhatsApp sekretariat,1
