@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "docs/strategi_ekspansi_cold_outreach.md": {
-    "mtime": 1796450709.2908204,
-    "seen": 1796450886.2216558,
-    "ast_hash": "da2632cb3a017878b61c3ffd442e8218",
+    "mtime": 1796551686.5196776,
+    "seen": 1796551705.493492,
+    "ast_hash": "4abd9ec0d720afadf201787f4f78a094",
     "semantic_hash": ""
   },
   "outreach/demo-klinik/README.md": {
@@ -399,6 +399,12 @@
     "mtime": 1796425272.2449481,
     "seen": 1796425341.7079773,
     "ast_hash": "bf286f9b420142db1b6d88cc835f8643",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/build_niche_databases.py": {
+    "mtime": 1796551553.4111001,
+    "seen": 1796551705.493492,
+    "ast_hash": "e3a8b64d1bfd40083fe88f84964a50c1",
     "semantic_hash": ""
   },
   "outreach/demo-klinik/package-lock.json": {

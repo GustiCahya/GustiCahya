@@ -99,3 +99,12 @@ https://gusticahya.com
 ---
 Jika saat ini belum membutuhkan atau tidak ingin menerima pesan lanjutan, balas 'berhenti' agar saya tidak mengirim email lagi.
 ```
+
+### 5. Pemisahan Database & Kredensial Email per Niche
+Untuk menjaga reputasi inbox dan memudahkan pengelolaan antar-niche, database dan konfigurasi setiap niche dipisahkan di direktori masing-masing di bawah `outreach/leads/`:
+
+- **Hotel & Villa:** `outreach/leads/hotel-villa/` (`hotel-villa-prospects.csv`, `hotel-villa.db`, `env.hotel-villa.example`)
+- **Law Firm / Notaris:** `outreach/leads/law-firm/` (`law-firm-prospects.csv`, `law-firm.db`, `env.law-firm.example`)
+- **Kontraktor & Interior:** `outreach/leads/kontraktor/` (`kontraktor-prospects.csv`, `kontraktor.db`, `env.kontraktor.example`)
+
+Setiap file `env.<niche>.example` sengaja mengosongkan `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM_EMAIL`, `IMAP_USER`, dan `IMAP_PASS` (serta `DRY_RUN="true"`) agar kredensial email terpisah per niche bisa diisi saat siap menjalankan pengiriman. Pengumpulan dan pembaruan prospek diurutkan berdasarkan `region_tier` (`1_lombok`, `2_bali`, `3_indonesia`) melalui `outreach/scripts/build_niche_databases.py`.
