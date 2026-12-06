@@ -1,9 +1,14 @@
 name,region_tier,city,email,phone,wa_url,website_status,website_url,signal,mx_verified
 Lika Pratama Interior,1_lombok,Mataram,likapratamainterior@gmail.com,6287860595134,https://wa.me/6287860595134,none,,Belum memiliki website portofolio resmi; form brief m2 & RAB WA sangat relevan,1
 Skye Architect & Interior,1_lombok,Mataram,,,,ok,https://skye-architect.com,Portofolio tipologi villa & form permintaan survei lokasi via WhatsApp (perlu enrich email),0
-PT Aulia Nusantara Sejahtera,1_lombok,Lombok / Mataram,,,,ok,https://ptaulianusantarasejahtera.com,Kontraktor umum & renovasi dengan kebutuhan tampilan RAB & katalog proyek (perlu enrich email),0
+PT Aulia Nusantara Sejahtera,1_lombok,Lombok / Mataram,pt.aulianusantarasejahtera2024@gmail.com,,,ok,https://ptaulianusantarasejahtera.com,Kontraktor umum & renovasi dengan kebutuhan tampilan RAB & katalog proyek,1
 Ausindo Nusa Konstruksi,1_lombok,Lombok Barat (Labuapi),ausindo.nusakonstruksi@gmail.com,628128882130,https://wa.me/628128882130,ok,https://ausindonusakonstruksi.com,Layanan design & build bangunan baru/interior dengan brief RAB ke WhatsApp,1
 Papan Construction & Architect,1_lombok,Lombok Barat,contact@papanconstruction.com,6287855585500,https://wa.me/6287855585500,ok,https://papanconstruction.com,Kontraktor rumah & villa di Lombok dengan kebutuhan portofolio & brief RAB WA,1
+PT SJA Construction,1_lombok,Lombok Tengah (Praya Barat),sentosajayaalumunium618@gmail.com,,,ok,https://ptsjaconstruction.com,Kontraktor konstruksi & interior aluminium dengan form brief RAB ke WhatsApp,1
+PT Karisma Arta Elektrindo,1_lombok,Mataram (Rembiga),pt.khael@gmail.com,,,none,,Kontraktor kelistrikan & konstruksi Mataram; belum ada website portofolio resmi,1
+PT Cimbuana Putra Aditya,1_lombok,Mataram (Ampenan),ptcimbuanaputra@gmail.com,,,none,,Kontraktor konstruksi Mataram; halaman company profile + form survei WA relevan,1
+PT Nusa Adi Karya,1_lombok,Lombok Barat (Kuripan),nusaadikarya99@gmail.com,,,none,,Perusahaan konstruksi Lombok Barat; katalog proyek & brief RAB via WA,1
+PT Agung Langgeng Sentosa,1_lombok,Mataram,pt.als.lombok@gmail.com,,,none,,Kontraktor teknik & konstruksi Lombok; website profil + kontak survei WA,1
 Jade Interior Design,2_bali,Denpasar,interiorjade@gmail.com,6282244149009,https://wa.me/6282244149009,none,,Mengandalkan direktori Arsitag; website portofolio + brief RAB WA meningkatkan kepercayaan klien villa,1
 JDI.ID / Jasa Desain Interior,2_bali,Bali & Jakarta,JasaDesainInterior.id@gmail.com,6281388888097,https://wa.me/6281388888097,ok,https://jasadesaininterior.id,Halaman pembanding spesifikasi finishing & brief ukuran m2 ke WhatsApp,1
 PT Bali Jaya Contractors,2_bali,Gianyar,balijayacontractors@gmail.com,,,ok,https://balijayacontractors.com,Portofolio bangun villa & form brief RAB via WA membantu proyek di Bali,1
@@ -13,6 +18,8 @@ Bali Satya Constructions,2_bali,Badung (Jimbaran),balisatyaconstructions@gmail.c
 Pratama Build & Construction,2_bali,Tabanan,pratamabuildconstructions@gmail.com,,,ok,https://pratamabuild.id,Halaman portofolio villa & hunian dilengkapi brief m2 ke WhatsApp,1
 Swaha General Contractor Bali,2_bali,Denpasar,swahageneralcontractor@gmail.com,,,ok,https://swahageneralcontractorbali.com,Alur brief proyek terstruktur membantu tim estimator sebelum survei lapangan,1
 YCK Bali,2_bali,Denpasar,yckbali@gmail.com,,,broken,https://yckbali.com,Showcase proyek & tombol konsultasi RAB via WhatsApp,1
+Studio Rupa-Rupa,2_bali,Denpasar Selatan,ruparupastudio8@gmail.com,,,ok,https://ruparupastudio.id,Portofolio desain interior & produksi dengan brief m2 langsung ke WhatsApp,1
+Unique Interior Bali,2_bali,Denpasar,interior.unique@gmail.com,,,ok,https://uniqueinteriorbali.com,Katalog renovasi & interior custom terhubung ke formulir survei WhatsApp,1
 Sun Karya Indonesia,3_indonesia,Jakarta,sunkaryaindonesia@gmail.com,,,ok,https://sunkaryaindonesia.com,Katalog proyek kantor/komersial dengan form permintaan survei & RAB via WA,1
 Bintoro Interior,3_indonesia,Jakarta,marketing@bintorointerior.co.id,6282120203040,https://wa.me/6282120203040,ok,https://bintorointerior.co.id,Alur pra-RAB membantu tim estimator menyaring brief proyek yang sudah jelas,1
 THN Interior,3_indonesia,Jakarta,info@thninterior.com,6283806038268,https://wa.me/6283806038268,ok,https://thninterior.com,Portofolio interior & arsitektur terhubung langsung ke form survei WhatsApp,1
@@ -33,11 +40,11 @@ Dealin Interior,3_indonesia,Yogyakarta,dealininterior@gmail.com,,,ok,https://int
 Metom Design,3_indonesia,Malang,metomdesign@gmail.com,,,ok,https://metom.id,Portofolio interior & form permintaan estimasi RAB via WhatsApp,1
 Dewape Design & Build,3_indonesia,Malang,dewapedesign@gmail.com,,,ok,https://dewape.co,Alur pra-RAB & pilihan kelas finishing mempercepat konsultasi klien,1
 Gamma Interior Malang,3_indonesia,Malang,gammainterior.cv@gmail.com,,,ok,https://gammainterior.co.id,Katalog dekorasi & formulir survei ukur langsung ke WhatsApp,1
-PT Gada Mas Selaras,3_indonesia,Tangerang,gadamasselaras@gmail.com,,,broken,https://gadamasselaras.co.id,Portofolio kontraktor sipil & interior terhubung ke form brief RAB WA,1
+PT Gada Mas Selaras,3_indonesia,Tangerang,gadamasselaras@gmail.com,,,ok,https://gadamasselaras.co.id,Portofolio kontraktor sipil & interior terhubung ke form brief RAB WA,1
 Micasa Living,3_indonesia,Tangerang Selatan,micasaliving.official@gmail.com,,,broken,https://micasaliving-interior.com,Showcase proyek & simulasi kebutuhan ruang langsung masuk ke WhatsApp,1
 Kyler Interior,3_indonesia,Tangerang,kylerinterior@gmail.com,,,ok,https://kylerinterior.com,Halaman spesifikasi material & form survei lokasi via WhatsApp,1
 Rekaruang Interior,3_indonesia,Tangerang,cs.rekaruang@gmail.com,,,ok,https://rekaruang.id,Alur brief m2 & ruang kerja mempermudah tim estimator menyiapkan RAB,1
-Tukangkayu.com,3_indonesia,Tangerang Selatan,tukangkayucom@gmail.com,,,ok,https://tukangkayu.com,Katalog custom furniture & permintaan survei langsung ke WhatsApp,1
+Tukangkayu.com,3_indonesia,Tangerang Selatan,tukangkayucom@gmail.com,,,broken,https://tukangkayu.com,Katalog custom furniture & permintaan survei langsung ke WhatsApp,1
 Wong Construction,3_indonesia,Tangerang,wongconstructionid@gmail.com,,,ok,https://wong-construction.id,Portofolio bangun baru & renovasi dilengkapi form brief RAB WA,1
 Terradekor (PT Opulent Interior),3_indonesia,Tangerang,ptopulentinteriors@gmail.com,,,ok,https://terradekor.com,Showcase interior komersial & tombol konsultasi survei via WhatsApp,1
 Dexora Interior Living,3_indonesia,Bekasi,dexoraliving@gmail.com,,,ok,https://dexora.id,Portofolio kitchen set & form permintaan survei ukur langsung ke WhatsApp,1
@@ -47,3 +54,7 @@ Dedi Interior Djabodetabek,3_indonesia,Bekasi,dedinovit90@gmail.com,,,ok,https:/
 Khaya Interior,3_indonesia,Bogor,khayadesain@gmail.com,,,ok,https://khayainterior.com,Showcase proyek & tombol permintaan estimasi RAB ke WhatsApp,1
 Abditrass Contractor,3_indonesia,Bogor,abditrass.bogor@gmail.com,,,none,,Kontraktor bangun & renovasi rumah; website portofolio + form RAB WA relevan,1
 Jasa Renovasi Bogor,3_indonesia,Depok / Bogor,bogorbogor577@gmail.com,,,ok,https://jasarenovasibogor.com,Formulir lingkup pekerjaan & perkiraan luas m2 langsung masuk ke WhatsApp,1
+M Interior Balikpapan,3_indonesia,Balikpapan,m.interior.bpn@gmail.com,,,ok,https://eminterior.com,Portofolio interior kantor/hunian & permintaan survei lokasi via WhatsApp,1
+Priglotech Architecture & Construction,3_indonesia,Balikpapan,pgt.bpp@gmail.com,,,ok,https://priglotech.com,Alur pra-RAB & pilihan finishing membantu menyaring prospek Balikpapan,1
+Metro Properti Balikpapan,3_indonesia,Balikpapan,metroproperti74@gmail.com,,,none,,"Jasa bangun, renovasi & custom furniture dengan form brief m2 via WhatsApp",1
+Nookang.id,3_indonesia,Pekanbaru / Batam / Palembang,cs@nookang.id,,,ok,https://nookang.id,Layanan renovasi & interior multi-kota dengan alur permintaan RAB ke WA,1
