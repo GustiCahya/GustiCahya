@@ -13,6 +13,7 @@ ke CSV + SQLite tanpa mengirim email apa pun.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sqlite3
@@ -24,6 +25,16 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LEADS_ROOT = BASE_DIR / "leads"
+
+EXCLUDED_EMAILS = {
+    "contact@papanconstruction.com",
+}
+EXCLUDED_DOMAINS = {
+    "papanconstruction.com",
+}
+EXCLUDED_NAME_TOKENS = (
+    "papan construction",
+)
 
 CSV_FIELDS = [
     "name",
@@ -2582,15 +2593,6 @@ NICHE_PROSPECTS: dict[str, list[dict[str, str]]] = {
             "signal": "Layanan design & build bangunan baru/interior dengan brief RAB ke WhatsApp",
         },
         {
-            "name": "Papan Construction & Architect",
-            "region_tier": "1_lombok",
-            "city": "Lombok Barat",
-            "email": "contact@papanconstruction.com",
-            "phone": "6287855585500",
-            "website_url": "https://papanconstruction.com",
-            "signal": "Kontraktor rumah & villa di Lombok dengan kebutuhan portofolio & brief RAB WA",
-        },
-        {
             "name": "PT SJA Construction",
             "region_tier": "1_lombok",
             "city": "Lombok Tengah (Praya Barat)",
@@ -3744,11 +3746,30 @@ def init_niche_db(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
+def is_excluded(item: dict[str, str]) -> bool:
+    email_addr = item.get("email", "").strip().lower()
+    website_url = item.get("website_url", "").strip().lower()
+    name = item.get("name", "").strip().lower()
+    if email_addr in EXCLUDED_EMAILS:
+        return True
+    if any(domain in website_url for domain in EXCLUDED_DOMAINS):
+        return True
+    if any(token in name for token in EXCLUDED_NAME_TOKENS):
+        return True
+    return False
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--niche", choices=list(NICHE_PROSPECTS.keys()), help="Opsional: proses satu niche saja")
+    args = parser.parse_args()
+
     mx_cache: dict[str, int] = {}
     now_iso = datetime.now(timezone.utc).isoformat()
+    target_niches = [args.niche] if args.niche else list(NICHE_PROSPECTS.keys())
 
-    for niche, items in NICHE_PROSPECTS.items():
+    for niche in target_niches:
+        items = NICHE_PROSPECTS[niche]
         niche_dir = LEADS_ROOT / niche
         niche_dir.mkdir(parents=True, exist_ok=True)
         csv_path = niche_dir / f"{niche}-prospects.csv"
@@ -3757,6 +3778,8 @@ def main() -> None:
 
         rows: list[dict[str, str | int]] = []
         for item in items:
+            if is_excluded(item):
+                continue
             phone = item.get("phone", "").strip()
             wa_url = f"https://wa.me/{phone}" if phone else ""
             website_url = item.get("website_url", "").strip()
