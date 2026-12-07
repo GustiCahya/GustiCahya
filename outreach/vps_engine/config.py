@@ -26,13 +26,20 @@ class Config:
     TELEGRAM_ADMIN_CHAT_ID = os.getenv("TELEGRAM_ADMIN_CHAT_ID", "")
 
     DEMO_URL = os.getenv("DEMO_URL", "https://gusticahya.com/demo-klinik")
-    MAX_DAILY_SENDS = int(os.getenv("MAX_DAILY_SENDS", "10"))
+    MAX_DAILY_SENDS = int(os.getenv("MAX_DAILY_SENDS", "16"))
     SEND_INTERVAL_MINUTES = int(os.getenv("SEND_INTERVAL_MINUTES", "15"))
     POLL_INTERVAL_SECONDS = int(os.getenv("POLL_INTERVAL_SECONDS", "300"))
     DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"
 
     LEADS_CSV = Path(os.getenv("LEADS_CSV", str(BASE_DIR / "klinik-email-prospects.csv")))
     DB_PATH = Path(os.getenv("DB_PATH", str(BASE_DIR / "outreach.db")))
+
+    NICHE_CSVS = {
+        "klinik": LEADS_CSV,
+        "hotel-villa": BASE_DIR / "hotel-villa-prospects.csv",
+        "kontraktor": BASE_DIR / "kontraktor-prospects.csv",
+        "law-firm": BASE_DIR / "law-firm-prospects.csv",
+    }
 
     _env_banner = os.getenv("BANNER_PATH", "").strip()
     BANNER_PATH = Path(_env_banner) if _env_banner else None

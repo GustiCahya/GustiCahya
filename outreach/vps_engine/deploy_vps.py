@@ -22,7 +22,12 @@ SERVICE_NAME = "klinik-outreach"
 
 LOCAL_DIR = Path(__file__).resolve().parent
 INFLUENCER_ENV = Path(r"D:\projects\Influencer\engine_outreach\.env")
-LEADS_CSV = LOCAL_DIR.parent / "leads" / "klinik-email-prospects.csv"
+LEADS_CSVS = {
+    "klinik-email-prospects.csv": LOCAL_DIR.parent / "leads" / "klinik-email-prospects.csv",
+    "hotel-villa-prospects.csv": LOCAL_DIR.parent / "leads" / "hotel-villa" / "hotel-villa-prospects.csv",
+    "kontraktor-prospects.csv": LOCAL_DIR.parent / "leads" / "kontraktor" / "kontraktor-prospects.csv",
+    "law-firm-prospects.csv": LOCAL_DIR.parent / "leads" / "law-firm" / "law-firm-prospects.csv",
+}
 
 
 def build_remote_env() -> str:
@@ -51,7 +56,7 @@ def build_remote_env() -> str:
         f'TELEGRAM_BOT_TOKEN="{src.get("TELEGRAM_BOT_TOKEN", "")}"',
         f'TELEGRAM_ADMIN_CHAT_ID="{src.get("TELEGRAM_ADMIN_CHAT_ID", "")}"',
         'DEMO_URL="https://gusticahya.com/demo-klinik"',
-        'MAX_DAILY_SENDS="10"',
+        'MAX_DAILY_SENDS="16"',
         'SEND_INTERVAL_MINUTES="15"',
         'POLL_INTERVAL_SECONDS="300"',
         'DRY_RUN="false"',
@@ -60,8 +65,9 @@ def build_remote_env() -> str:
 
 
 def deploy() -> None:
-    if not LEADS_CSV.exists():
-        raise FileNotFoundError(f"CSV leads tidak ditemukan: {LEADS_CSV}")
+    for csv_path in LEADS_CSVS.values():
+        if not csv_path.exists():
+            raise FileNotFoundError(f"CSV leads tidak ditemukan: {csv_path}")
 
     env_content = build_remote_env()
 
@@ -85,7 +91,8 @@ def deploy() -> None:
     sftp = ssh.open_sftp()
     for fname in ("config.py", "outreach_worker.py", "test_outreach_worker.py", "requirements.txt"):
         sftp.put(str(LOCAL_DIR / fname), f"{REMOTE_PATH}/{fname}")
-    sftp.put(str(LEADS_CSV), f"{REMOTE_PATH}/klinik-email-prospects.csv")
+    for remote_name, csv_path in LEADS_CSVS.items():
+        sftp.put(str(csv_path), f"{REMOTE_PATH}/{remote_name}")
 
     with sftp.file(f"{REMOTE_PATH}/.env", "w") as f:
         f.write(env_content)

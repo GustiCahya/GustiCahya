@@ -40,6 +40,55 @@ logger = logging.getLogger("klinik_outreach")
 
 WIB = timezone(timedelta(hours=7))
 
+NICHE_ORDER = ("klinik", "hotel-villa", "kontraktor", "law-firm")
+
+NICHE_PROFILES: dict[str, dict[str, str]] = {
+    "klinik": {
+        "label": "Klinik",
+        "demo_url": "https://gusticahya.com/demo-klinik",
+        "subject_tpl": "Contoh website pendaftaran pasien untuk {name}",
+        "offer_line": "Saya baru saja menyiapkan contoh website khusus klinik dengan info poli, jadwal praktik dokter, dan form pendaftaran yang langsung terhubung ke WhatsApp admin klinik:",
+        "no_web_obs": "belum ada website resmi yang mudah dibuka pasien dari HP.",
+        "wa_angle": "Ini contoh tampilan website klinik dengan info poli, jadwal dokter, dan form daftar langsung ke WhatsApp",
+    },
+    "hotel-villa": {
+        "label": "Hotel & Villa",
+        "demo_url": "https://gusticahya.com/demo-hotel-villa",
+        "subject_tpl": "Contoh website direct booking untuk {name}",
+        "offer_line": "Saya baru saja menyiapkan contoh website khusus hotel dan villa dengan galeri kamar, info fasilitas, dan form reservasi langsung ke WhatsApp tanpa potongan komisi OTA:",
+        "no_web_obs": "belum ada website resmi yang praktis untuk tamu melihat kamar dan langsung booking.",
+        "wa_angle": "Ini contoh tampilan website hotel dan villa dengan galeri kamar dan form reservasi langsung ke WhatsApp",
+    },
+    "kontraktor": {
+        "label": "Kontraktor & Interior",
+        "demo_url": "https://gusticahya.com/demo-interior-renovasi",
+        "subject_tpl": "Contoh website portofolio proyek untuk {name}",
+        "offer_line": "Saya baru saja menyiapkan contoh website khusus kontraktor dan jasa interior dengan galeri portofolio proyek, daftar layanan, dan form konsultasi RAB langsung ke WhatsApp:",
+        "no_web_obs": "belum ada website resmi untuk menampilkan portofolio proyek ke calon klien.",
+        "wa_angle": "Ini contoh tampilan website kontraktor dan interior dengan portofolio proyek dan form konsultasi langsung ke WhatsApp",
+    },
+    "law-firm": {
+        "label": "Law Firm",
+        "demo_url": "https://gusticahya.com/demo-notaris-hukum",
+        "subject_tpl": "Contoh website profil firma hukum untuk {name}",
+        "offer_line": "Saya baru saja menyiapkan contoh website khusus kantor hukum dan notaris dengan profil praktisi, bidang layanan, dan form jadwal konsultasi langsung ke WhatsApp:",
+        "no_web_obs": "belum ada website resmi yang ringkas untuk calon klien mencari layanan hukum dan membuat janji.",
+        "wa_angle": "Ini contoh tampilan website kantor hukum dengan profil layanan dan form konsultasi langsung ke WhatsApp",
+    },
+}
+
+
+def infer_region_tier(city: str, raw_tier: str = "") -> str:
+    tier = raw_tier.strip()
+    if tier in ("1_lombok", "2_bali", "3_indonesia"):
+        return tier
+    c = city.lower()
+    if any(k in c for k in ("lombok", "mataram", "senggigi", "mandalika", "kuta lombok")):
+        return "1_lombok"
+    if any(k in c for k in ("bali", "denpasar", "badung", "gianyar", "ubud", "canggu", "seminyak", "sanur", "jimbaran", "tabanan", "buleleng")):
+        return "2_bali"
+    return "3_indonesia"
+
 
 def init_db(db_path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path))
@@ -63,7 +112,13 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         )
         """
     )
-    for col_def in ("phone TEXT", "wa_url TEXT"):
+    for col_def in (
+        "phone TEXT",
+        "wa_url TEXT",
+        "niche TEXT NOT NULL DEFAULT 'klinik'",
+        "region_tier TEXT NOT NULL DEFAULT '3_indonesia'",
+        "mx_verified INTEGER NOT NULL DEFAULT 1",
+    ):
         try:
             conn.execute(f"ALTER TABLE prospects ADD COLUMN {col_def}")
         except sqlite3.OperationalError:
@@ -73,17 +128,22 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         CREATE TABLE IF NOT EXISTS send_log (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             prospect_email TEXT NOT NULL,
+            niche TEXT NOT NULL DEFAULT 'klinik',
             sent_date TEXT NOT NULL,
             subject TEXT NOT NULL,
             created_at TEXT NOT NULL
         )
         """
     )
+    try:
+        conn.execute("ALTER TABLE send_log ADD COLUMN niche TEXT NOT NULL DEFAULT 'klinik'")
+    except sqlite3.OperationalError:
+        pass
     conn.commit()
     return conn
 
 
-def sync_csv_to_db(conn: sqlite3.Connection, csv_path: Path) -> int:
+def sync_csv_to_db(conn: sqlite3.Connection, csv_path: Path, niche: str = "klinik") -> int:
     if not csv_path.exists():
         logger.warning(f"CSV tidak ditemukan: {csv_path}")
         return 0
@@ -93,22 +153,30 @@ def sync_csv_to_db(conn: sqlite3.Connection, csv_path: Path) -> int:
             em = (row.get("email") or "").strip().lower()
             if not em or "@" not in em:
                 continue
+            city = (row.get("city") or "").strip()
+            region_tier = infer_region_tier(city, row.get("region_tier") or "")
+            raw_mx = str(row.get("mx_verified", "1")).strip().lower()
+            mx_verified = 0 if raw_mx in ("0", "false", "no") else 1
             phone = (row.get("phone") or "").strip()
             wa_url = (row.get("wa_url") or "").strip()
             cur = conn.execute(
                 """
-                INSERT OR IGNORE INTO prospects (name, city, email, phone, wa_url, website_status, website_url, signal)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT OR IGNORE INTO prospects
+                (name, niche, region_tier, city, email, phone, wa_url, website_status, website_url, signal, mx_verified)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     (row.get("name") or "").strip(),
-                    (row.get("city") or "").strip(),
+                    niche,
+                    region_tier,
+                    city,
                     em,
                     phone,
                     wa_url,
                     (row.get("website_status") or "none").strip(),
                     (row.get("website_url") or "").strip(),
                     (row.get("signal") or "").strip(),
+                    mx_verified,
                 ),
             )
             if cur.rowcount > 0:
@@ -125,8 +193,15 @@ def sync_csv_to_db(conn: sqlite3.Connection, csv_path: Path) -> int:
                 )
     conn.commit()
     if added:
-        logger.info(f"Sinkronisasi CSV: {added} prospek baru ditambahkan.")
+        logger.info(f"Sinkronisasi CSV [{niche}]: {added} prospek baru ditambahkan.")
     return added
+
+
+def sync_all_niches(conn: sqlite3.Connection) -> int:
+    total_added = 0
+    for niche, csv_path in Config.NICHE_CSVS.items():
+        total_added += sync_csv_to_db(conn, csv_path, niche=niche)
+    return total_added
 
 
 def notify_telegram(
@@ -171,30 +246,36 @@ def count_sent_today(conn: sqlite3.Connection) -> int:
     return int(row["cnt"]) if row else 0
 
 
+def _get_niche_profile(row: sqlite3.Row | dict) -> dict[str, str]:
+    niche = (row["niche"] if "niche" in row.keys() else "klinik") or "klinik"
+    return NICHE_PROFILES.get(niche, NICHE_PROFILES["klinik"])
+
+
 def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
     """
     Menyusun email plain-text mengikuti framework Sellbird + Humanizer:
     - Tanpa em dash, tanpa buzzword AI.
-    - Observation (sinyal nyata) -> Angle (demo web klinik) -> Frictionless CTA.
+    - Observation (sinyal nyata) -> Angle (demo web sesuai niche) -> Frictionless CTA.
     """
+    profile = _get_niche_profile(prospect)
     name = prospect["name"]
     city = prospect["city"] or "area Anda"
-    signal = prospect["signal"] or "belum ada website resmi yang praktis untuk pasien"
+    signal = prospect["signal"] or "belum ada website resmi yang praktis untuk calon klien"
     web_status = prospect["website_status"]
 
     if web_status == "none":
-        observation = f"Saya sempat mencari info {name} di {city} dan melihat belum ada website resmi yang mudah dibuka pasien dari HP."
+        observation = f"Saya sempat mencari info {name} di {city} dan melihat {profile['no_web_obs']}"
     elif web_status == "broken":
         observation = f"Saya sempat mencoba membuka website {name} ({prospect['website_url']}), namun halaman tersebut sedang tidak bisa diakses."
     else:
         observation = f"Saya sempat melihat profil online {name} di {city} dan mencatat {signal}."
 
-    subject = f"Contoh website pendaftaran pasien untuk {name}"
+    subject = profile["subject_tpl"].format(name=name)
     body = (
         f"Halo tim {name},\n\n"
         f"Salam kenal, saya Gusti Cahya. {observation}\n\n"
-        f"Saya baru saja menyiapkan contoh website khusus klinik dengan info poli, jadwal praktik dokter, dan form pendaftaran yang langsung terhubung ke WhatsApp admin klinik:\n"
-        f"{Config.DEMO_URL}\n\n"
+        f"{profile['offer_line']}\n"
+        f"{profile['demo_url']}\n\n"
         f"Karena memakai modul yang sudah siap, penyesuaian dengan data dan foto {name} biasanya selesai dalam 3 sampai 5 hari kerja (paket mulai Rp3 juta).\n\n"
         f"Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin saya buatkan draft tampilannya.\n\n"
         f"Terima kasih,\n"
@@ -211,20 +292,21 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
 
 def compose_wa_outreach(prospect: sqlite3.Row) -> str:
     """Pesan outreach WhatsApp singkat mengikuti prinsip Humanizer (tanpa em dash)."""
+    profile = _get_niche_profile(prospect)
     name = prospect["name"]
     city = prospect["city"] or "area Anda"
     web_status = prospect["website_status"]
 
     if web_status == "none":
-        obs = f"Saya sempat cari info {name} di {city} dan lihat belum ada website resminya untuk info jadwal dokter dan pendaftaran."
+        obs = f"Saya sempat cari info {name} di {city} dan lihat {profile['no_web_obs']}"
     elif web_status == "broken":
         obs = f"Saya sempat coba buka website {name}, sepertinya sedang bermasalah saat diakses."
     else:
-        obs = f"Saya sempat lihat profil {name} di {city} dan menyiapkan contoh alur website klinik yang lebih ringkas untuk pasien."
+        obs = f"Saya sempat lihat profil {name} di {city} dan menyiapkan contoh alur website yang lebih ringkas."
 
     msg = (
         f"Halo tim {name}, salam kenal saya Gusti Cahya, developer web. {obs}\n\n"
-        f"Ini contoh tampilan website klinik dengan info poli, jadwal dokter, dan form daftar langsung ke WhatsApp: {Config.DEMO_URL}\n\n"
+        f"{profile['wa_angle']}: {profile['demo_url']}\n\n"
         f"Jika berkenan, boleh saya kirimkan rincian penyesuaiannya untuk {name}?"
     )
     return msg.replace("\u2014", "-").replace("\u2013", "-")
@@ -237,6 +319,8 @@ def build_outreach_report(
     total_sent: int,
 ) -> tuple[str, dict | None]:
     """Format laporan Telegram dengan one-tap copy (<code>) dan link Open to WhatsApp."""
+    profile = _get_niche_profile(prospect)
+    tier = (prospect["region_tier"] if "region_tier" in prospect.keys() else "-") or "-"
     name = prospect["name"]
     city = prospect["city"] or "-"
     email_addr = prospect["email"]
@@ -253,7 +337,8 @@ def build_outreach_report(
 
     text = (
         f"Outreach Terkirim ({sent_today}/{Config.MAX_DAILY_SENDS} hari ini)\n"
-        f"Klinik: <code>{html.escape(name)}</code>\n"
+        f"Niche: <code>{html.escape(profile['label'])}</code> | Tier: <code>{html.escape(tier)}</code>\n"
+        f"Nama: <code>{html.escape(name)}</code>\n"
         f"Kota: <code>{html.escape(city)}</code>\n"
         f"Email: <code>{html.escape(email_addr)}</code>\n"
         f"Subjek: <code>{html.escape(subject)}</code>\n"
@@ -326,8 +411,8 @@ def poll_imap_replies(conn: sqlite3.Connection) -> None:
             if status != "OK" or not messages[0]:
                 return
 
-            prospect_rows = conn.execute("SELECT email, name FROM prospects").fetchall()
-            prospect_map = {r["email"].lower(): r["name"] for r in prospect_rows}
+            prospect_rows = conn.execute("SELECT email, name, niche FROM prospects").fetchall()
+            prospect_map = {r["email"].lower(): (r["name"], r["niche"] or "klinik") for r in prospect_rows}
 
             for num in messages[0].split():
                 _, data = mail.fetch(num, "(RFC822.HEADER)")
@@ -337,6 +422,7 @@ def poll_imap_replies(conn: sqlite3.Connection) -> None:
                 _, from_email = parseaddr(msg.get("From", ""))
                 from_email = from_email.lower().strip()
                 if from_email in prospect_map:
+                    prospect_name, prospect_niche = prospect_map[from_email]
                     raw_subj = msg.get("Subject", "")
                     decoded = decode_header(raw_subj)
                     subj = "".join(
@@ -351,8 +437,8 @@ def poll_imap_replies(conn: sqlite3.Connection) -> None:
                     )
                     conn.commit()
                     notice = (
-                        f"Balasan outreach klinik masuk!\n"
-                        f"Klinik: {prospect_map[from_email]}\n"
+                        f"Balasan outreach [{prospect_niche}] masuk!\n"
+                        f"Nama: {prospect_name}\n"
                         f"Email: {from_email}\n"
                         f"Subjek: {subj}"
                     )
@@ -360,6 +446,33 @@ def poll_imap_replies(conn: sqlite3.Connection) -> None:
                     notify_telegram(notice)
     except Exception as exc:
         logger.warning(f"IMAP poll warning: {exc}")
+
+
+def pick_next_prospect(conn: sqlite3.Connection) -> sqlite3.Row | None:
+    """Pilih prospek berikutnya: rotasi seimbang 4 niche, prioritas 1_lombok -> 2_bali -> 3_indonesia."""
+    today = datetime.now(WIB).strftime("%Y-%m-%d")
+    counts = {n: 0 for n in NICHE_ORDER}
+    for r in conn.execute(
+        "SELECT niche, COUNT(*) AS cnt FROM send_log WHERE sent_date = ? GROUP BY niche",
+        (today,),
+    ).fetchall():
+        n = r["niche"] or "klinik"
+        counts[n] = int(r["cnt"])
+
+    ordered_niches = sorted(NICHE_ORDER, key=lambda n: (counts.get(n, 0), NICHE_ORDER.index(n)))
+    for niche in ordered_niches:
+        row = conn.execute(
+            """
+            SELECT * FROM prospects
+            WHERE status = 'pending' AND mx_verified = 1 AND niche = ?
+            ORDER BY region_tier ASC, id ASC
+            LIMIT 1
+            """,
+            (niche,),
+        ).fetchone()
+        if row:
+            return row
+    return None
 
 
 def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bool:
@@ -371,9 +484,7 @@ def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bo
         logger.info(f"Batas harian tercapai ({sent_today}/{Config.MAX_DAILY_SENDS}).")
         return False
 
-    row = conn.execute(
-        "SELECT * FROM prospects WHERE status = 'pending' ORDER BY id ASC LIMIT 1"
-    ).fetchone()
+    row = pick_next_prospect(conn)
     if not row:
         return False
 
@@ -395,9 +506,10 @@ def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bo
                 "UPDATE prospects SET status = 'sent', sent_at = ?, last_error = NULL WHERE id = ?",
                 (now_wib.isoformat(), row["id"]),
             )
+            row_niche = (row["niche"] if "niche" in row.keys() else "klinik") or "klinik"
             conn.execute(
-                "INSERT INTO send_log (prospect_email, sent_date, subject, created_at) VALUES (?, ?, ?, ?)",
-                (to_addr, now_wib.strftime("%Y-%m-%d"), subject, now_wib.isoformat()),
+                "INSERT INTO send_log (prospect_email, niche, sent_date, subject, created_at) VALUES (?, ?, ?, ?, ?)",
+                (to_addr, row_niche, now_wib.strftime("%Y-%m-%d"), subject, now_wib.isoformat()),
             )
             conn.commit()
             total_sent = conn.execute(
@@ -432,7 +544,7 @@ def main() -> None:
 
     dry_run = args.dry_run or Config.DRY_RUN
     conn = init_db(Config.DB_PATH)
-    sync_csv_to_db(conn, Config.LEADS_CSV)
+    sync_all_niches(conn)
 
     if args.test_smtp:
         with smtplib.SMTP(Config.SMTP_HOST, Config.SMTP_PORT, timeout=15) as s:
@@ -457,7 +569,7 @@ def main() -> None:
 
     last_send_ts = 0.0
     while True:
-        sync_csv_to_db(conn, Config.LEADS_CSV)
+        sync_all_niches(conn)
         poll_imap_replies(conn)
 
         now_ts = time.time()
