@@ -23,7 +23,6 @@ SERVICE_NAME = "klinik-outreach"
 LOCAL_DIR = Path(__file__).resolve().parent
 INFLUENCER_ENV = Path(r"D:\projects\Influencer\engine_outreach\.env")
 LEADS_CSV = LOCAL_DIR.parent / "leads" / "klinik-email-prospects.csv"
-BANNER_PNG = LOCAL_DIR.parent.parent / "public" / "projects" / "klinik-banner.png"
 
 
 def build_remote_env() -> str:
@@ -52,7 +51,6 @@ def build_remote_env() -> str:
         f'TELEGRAM_BOT_TOKEN="{src.get("TELEGRAM_BOT_TOKEN", "")}"',
         f'TELEGRAM_ADMIN_CHAT_ID="{src.get("TELEGRAM_ADMIN_CHAT_ID", "")}"',
         'DEMO_URL="https://gusticahya.com/demo-klinik"',
-        f'BANNER_PATH="{REMOTE_PATH}/klinik-banner.png"',
         'MAX_DAILY_SENDS="10"',
         'SEND_INTERVAL_MINUTES="15"',
         'POLL_INTERVAL_SECONDS="300"',
@@ -64,8 +62,6 @@ def build_remote_env() -> str:
 def deploy() -> None:
     if not LEADS_CSV.exists():
         raise FileNotFoundError(f"CSV leads tidak ditemukan: {LEADS_CSV}")
-    if not BANNER_PNG.exists():
-        raise FileNotFoundError(f"Banner lampiran tidak ditemukan: {BANNER_PNG}")
 
     env_content = build_remote_env()
 
@@ -90,7 +86,6 @@ def deploy() -> None:
     for fname in ("config.py", "outreach_worker.py", "test_outreach_worker.py", "requirements.txt"):
         sftp.put(str(LOCAL_DIR / fname), f"{REMOTE_PATH}/{fname}")
     sftp.put(str(LEADS_CSV), f"{REMOTE_PATH}/klinik-email-prospects.csv")
-    sftp.put(str(BANNER_PNG), f"{REMOTE_PATH}/klinik-banner.png")
 
     with sftp.file(f"{REMOTE_PATH}/.env", "w") as f:
         f.write(env_content)
