@@ -139,6 +139,14 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         conn.execute("ALTER TABLE send_log ADD COLUMN niche TEXT NOT NULL DEFAULT 'klinik'")
     except sqlite3.OperationalError:
         pass
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS reminder_log (
+            reminder_key TEXT PRIMARY KEY,
+            sent_at TEXT NOT NULL
+        )
+        """
+    )
     conn.commit()
     return conn
 
@@ -475,6 +483,64 @@ def pick_next_prospect(conn: sqlite3.Connection) -> sqlite3.Row | None:
     return None
 
 
+SCHEDULED_REMINDERS = (
+    (
+        "date_2027_01_05",
+        "2027-01-05",
+        "Pengingat Outreach (5 Jan 2027): Stok prospek Hotel & Villa, Kontraktor, dan Law Firm mendekati habis (~9-14 Jan 2027). Waktunya tambah data outreach baru agar rotasi 4 niche tetap jalan.",
+    ),
+    (
+        "date_2027_02_19",
+        "2027-02-19",
+        "Pengingat Outreach (19 Feb 2027): Total antrean semua niche mendekati habis (~25 Feb 2027). Waktunya tambah data outreach baru agar pengiriman tidak berhenti.",
+    ),
+)
+
+
+def check_reminders(conn: sqlite3.Connection, now_wib: datetime | None = None) -> list[str]:
+    """Kirim pengingat satu kali ke Telegram sesuai tanggal target atau saat stok niche <= 16."""
+    now = now_wib or datetime.now(WIB)
+    if not is_office_hours_wib(now):
+        return []
+
+    today = now.strftime("%Y-%m-%d")
+    sent_keys = {
+        r["reminder_key"]
+        for r in conn.execute("SELECT reminder_key FROM reminder_log").fetchall()
+    }
+    fired: list[str] = []
+
+    def _emit(key: str, text: str) -> None:
+        if key in sent_keys:
+            return
+        conn.execute(
+            "INSERT OR IGNORE INTO reminder_log (reminder_key, sent_at) VALUES (?, ?)",
+            (key, now.isoformat()),
+        )
+        conn.commit()
+        sent_keys.add(key)
+        fired.append(key)
+        logger.info(f"Mengirim pengingat Telegram [{key}]: {text}")
+        notify_telegram(text)
+
+    for key, target_date, msg in SCHEDULED_REMINDERS:
+        if today >= target_date:
+            _emit(key, msg)
+
+    for r in conn.execute(
+        "SELECT niche, COUNT(*) AS cnt FROM prospects WHERE status = 'pending' AND mx_verified = 1 GROUP BY niche"
+    ).fetchall():
+        niche = r["niche"] or "klinik"
+        cnt = int(r["cnt"])
+        if 0 < cnt <= 16:
+            _emit(
+                f"low_stock_{niche}",
+                f"Stok prospek [{niche}] tinggal {cnt} email lagi. Siapkan data tambahan jika ingin rotasi niche ini tetap aktif.",
+            )
+
+    return fired
+
+
 def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bool:
     if not dry_run and not is_office_hours_wib():
         return False
@@ -571,6 +637,7 @@ def main() -> None:
     while True:
         sync_all_niches(conn)
         poll_imap_replies(conn)
+        check_reminders(conn)
 
         now_ts = time.time()
         if now_ts - last_send_ts >= Config.SEND_INTERVAL_MINUTES * 60:
