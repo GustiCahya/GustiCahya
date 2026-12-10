@@ -281,7 +281,7 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
     subject = profile["subject_tpl"].format(name=name)
     body = (
         f"Halo tim {name},\n\n"
-        f"Salam kenal, saya Gusti Cahya. {observation}\n\n"
+        f"Salam kenal, saya Gusti Cahya, software engineer. {observation}\n\n"
         f"{profile['offer_line']}\n"
         f"{profile['demo_url']}\n\n"
         f"Karena memakai modul yang sudah siap, penyesuaian dengan data dan foto {name} biasanya selesai dalam 3 sampai 5 hari kerja (paket mulai Rp3 juta).\n\n"
@@ -311,7 +311,7 @@ def compose_wa_outreach(prospect: sqlite3.Row) -> str:
         obs = f"Saya sempat lihat profil {name} di {city} dan menyiapkan contoh alur website yang lebih ringkas."
 
     msg = (
-        f"Halo tim {name}, salam kenal saya Gusti Cahya, developer web. {obs}\n\n"
+        f"Halo tim {name}, salam kenal saya Gusti Cahya, software engineer. {obs}\n\n"
         f"{profile['wa_angle']}: {profile['demo_url']}\n\n"
         f"Jika berkenan, boleh saya kirimkan rincian penyesuaiannya untuk {name}?"
     )

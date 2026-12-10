@@ -9,6 +9,7 @@ from outreach_worker import (
     build_outreach_email_message,
     check_reminders,
     compose_sellbird_email,
+    compose_wa_outreach,
     init_db,
     pick_next_prospect,
 )
@@ -31,7 +32,12 @@ class OutreachEmailTests(unittest.TestCase):
             self.assertNotIn("\u2013", subject + body)
             self.assertIn(profile["demo_url"], body)
             self.assertIn("mulai Rp3 juta", body)
+            self.assertIn("software engineer", body)
+            self.assertNotIn("developer", body.lower())
             self.assertNotIn("tidak ingin menerima pesan lanjutan", body)
+            wa_msg = compose_wa_outreach(row)
+            self.assertIn("software engineer", wa_msg)
+            self.assertNotIn("developer", wa_msg.lower())
 
             msg = build_outreach_email_message(
                 "admin@example.com",

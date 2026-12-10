@@ -9,7 +9,7 @@ Hindari copy-paste persis - variasikan 1-2 kalimat tiap batch agar tidak terdete
 
 **Kondisi: Klinik tidak punya website sama sekali**
 
-> Halo, salam kenal Pak/Bu [Nama]. Saya Gusti, developer dari Lombok.
+> Halo, salam kenal Pak/Bu [Nama]. Saya Gusti, software engineer dari Lombok.
 >
 > Saya sempat cari info [Nama Klinik] di Google dan lihat ulasan pasiennya bagus. Tapi saya perhatikan belum ada website resminya - jadi calon pasien baru agak susah cari info jam praktik, dokter, atau lokasi lengkapnya.
 >
@@ -21,7 +21,7 @@ Hindari copy-paste persis - variasikan 1-2 kalimat tiap batch agar tidak terdete
 
 **Kondisi: Klinik punya website tapi broken / tidak bisa dibuka**
 
-> Halo, salam kenal Pak/Bu [Nama]. Saya Gusti, developer freelance.
+> Halo, salam kenal Pak/Bu [Nama]. Saya Gusti, software engineer freelance.
 >
 > Saya perhatikan website [Nama Klinik] sepertinya sedang tidak bisa diakses - sayang sekali karena ulasan Google-nya bagus.
 >

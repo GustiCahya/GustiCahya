@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "outreach/vps_engine/outreach_worker.py": {
-    "mtime": 1796879324.1570776,
-    "seen": 1796879360.6926143,
-    "ast_hash": "5382018f8e6e4026a37d636f07338c13",
+    "mtime": 1796879420.0510375,
+    "seen": 1796879455.8225582,
+    "ast_hash": "351b06d91b49b8dfd909bbe86c8b5191",
     "semantic_hash": ""
   },
   "package.json": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "outreach/templates/wa-klinik.md": {
-    "mtime": 1796030587.9375832,
-    "seen": 1796389203.5029895,
-    "ast_hash": "35a547843a418b49dfaafe8f5e664315",
+    "mtime": 1796879420.316242,
+    "seen": 1796879455.823558,
+    "ast_hash": "0421d678ef61ff0d830d444187e4d9c2",
     "semantic_hash": ""
   },
   "outreach/vps_engine/requirements.txt": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "outreach/vps_engine/test_outreach_worker.py": {
-    "mtime": 1796879324.4030144,
-    "seen": 1796879360.6926143,
-    "ast_hash": "6da84a3a5b6839f4ebb9ecf73c202cce",
+    "mtime": 1796879420.5176086,
+    "seen": 1796879455.8225582,
+    "ast_hash": "31e46e25e47a1bc6c58490493ebbdc51",
     "semantic_hash": ""
   },
   "outreach/scripts/build_niche_databases.py": {
