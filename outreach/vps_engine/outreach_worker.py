@@ -288,9 +288,7 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
         f"Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin saya buatkan draft tampilannya.\n\n"
         f"Terima kasih,\n"
         f"Gusti Cahya\n"
-        f"https://gusticahya.com\n\n"
-        f"---\n"
-        f"Jika saat ini belum membutuhkan atau tidak ingin menerima pesan lanjutan, balas 'berhenti' agar saya tidak mengirim email lagi."
+        f"https://gusticahya.com"
     )
     # Guardrail humanizer: pastikan nol em-dash / en-dash
     body = body.replace("\u2014", "-").replace("\u2013", "-")

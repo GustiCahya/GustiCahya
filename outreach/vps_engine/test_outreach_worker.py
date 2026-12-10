@@ -31,6 +31,7 @@ class OutreachEmailTests(unittest.TestCase):
             self.assertNotIn("\u2013", subject + body)
             self.assertIn(profile["demo_url"], body)
             self.assertIn("mulai Rp3 juta", body)
+            self.assertNotIn("tidak ingin menerima pesan lanjutan", body)
 
             msg = build_outreach_email_message(
                 "admin@example.com",
