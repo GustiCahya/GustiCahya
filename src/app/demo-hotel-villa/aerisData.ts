@@ -42,7 +42,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     directRate: 4200000,
     otaRate: 5100000,
     imageUrl:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103243_ad090375-a654-4851-83b4-b26b90eb27a9.c20bc1fa80f64f1ad336ecccdf5310128a82e4bb437c0e94f17d511bcc4e274f.png&w=1024&q=80",
+      "https://images.pexels.com/photos/8143671/pexels-photo-8143671.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Hilltop Ridge Pool Villa dikelilingi taman dan pemandangan lembah saat golden hour",
     highlights: ["Private heated pool", "Sarapan untuk 4 orang", "Gratis antar-jemput bandara"],
   },
@@ -57,7 +57,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     directRate: 3450000,
     otaRate: 4150000,
     imageUrl:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103409_1673393f-ca7b-43a8-9cc5-d94b67b36524.f72ce73207e157336b216f5620f437129ee5502d0bc4f8f82c28ac20f49ba471.png&w=1024&q=80",
+      "https://images.pexels.com/photos/28054849/pexels-photo-28054849.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Rooftop infinity pool menghadap pavilion kaca Sky Penthouse saat senja",
     highlights: ["Akses rooftop infinity pool", "Late check-out s/d 14:00", "Welcome minibar gratis"],
   },
@@ -72,7 +72,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     directRate: 3850000,
     otaRate: 4600000,
     imageUrl:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103446_39e5a1bc-2fa3-48d5-aca2-a97e1a815f3c.c4e94cc146d2bd7587499732b90e3a48c6e6bf4eda81f4b94c1fbc11d1091133.png&w=1024&q=80",
+      "https://images.pexels.com/photos/30037392/pexels-photo-30037392.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Pemandangan laut terbuka saat matahari terbenam dari paviliun tepi air",
     highlights: ["Private sunset deck", "Floating breakfast pilihan", "Kayak & alat snorkeling"],
   },
@@ -87,14 +87,14 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     directRate: 5400000,
     otaRate: 6450000,
     imageUrl:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103401_c60a4fd1-b56c-4e70-b4ec-8f8d10eb5e78.6ba8af55c6b59d1142294bddb1b26efc7ab3b08b08db4339f8a65038553bf88e.png&w=1024&q=80",
+      "https://images.pexels.com/photos/12715585/pexels-photo-12715585.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Interior ruang santai luas dengan sofa krem dan jendela panorama",
     highlights: ["3 kamar tidur en-suite", "Dapur & ruang makan privat", "Butler layanan harian"],
   },
 ];
 
 export const HERO_IMAGE_URL =
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103415_609887b7-dde0-4583-a14b-ba58b7be63c7.449711641320bf42bdb79b0f42f47568b22911a3dcf154028de8af86e34eb3ae.png&w=1024&q=80";
+  "https://images.pexels.com/photos/2259226/pexels-photo-2259226.jpeg?auto=compress&cs=tinysrgb&w=1400";
 
 export const PROPERTY_AMENITIES: PropertyAmenity[] = [
   {

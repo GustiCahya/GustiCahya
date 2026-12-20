@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/aerisData.ts": {
-    "mtime": 1796512875.3737097,
-    "seen": 1796513309.8604856,
-    "ast_hash": "cf8f8fbb217a17d0dd183957d333e326",
+    "mtime": 1797748551.948492,
+    "seen": 1797748658.7067888,
+    "ast_hash": "bd5d8651f32bf67dc2cb0a9516d22bd5",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/demo-hotel-villa.module.css": {
