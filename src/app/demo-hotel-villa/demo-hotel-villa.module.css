@@ -461,6 +461,23 @@
   font-weight: 600;
 }
 
+.unitStatusTag {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .unitBody {
   padding: 1.4rem;
   display: flex;

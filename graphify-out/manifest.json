@@ -300,15 +300,15 @@
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/aerisData.ts": {
-    "mtime": 1797748551.948492,
-    "seen": 1797748658.7067888,
-    "ast_hash": "bd5d8651f32bf67dc2cb0a9516d22bd5",
+    "mtime": 1797750020.879717,
+    "seen": 1797750422.965026,
+    "ast_hash": "25444e52663cd67ce9a8784f15eb71d7",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/demo-hotel-villa.module.css": {
-    "mtime": 1796519688.0770094,
-    "seen": 1796519773.8653235,
-    "ast_hash": "ea20c5f2db151a81908aacbfc63d7fa7",
+    "mtime": 1797750060.2788343,
+    "seen": 1797750422.965026,
+    "ast_hash": "b1797ea74e0d9a8b6cb60dc02557c78b",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/layout.tsx": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/page.tsx": {
-    "mtime": 1796513467.2677991,
-    "seen": 1796513568.8958817,
-    "ast_hash": "ddecbf090774cea0e2100b0c6ab34ab8",
+    "mtime": 1797750343.4995866,
+    "seen": 1797750422.965026,
+    "ast_hash": "0b3f95d4279a33ffe952c88f482ea5a5",
     "semantic_hash": ""
   },
   "public/projects/hotel-villa-banner.png": {
@@ -633,6 +633,24 @@
     "mtime": 1797749080.3804128,
     "seen": 1797749105.562302,
     "ast_hash": "a2610ec098e00a4e4a122f3b7819ab83",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/admin/admin.module.css": {
+    "mtime": 1797750101.0897236,
+    "seen": 1797750422.965026,
+    "ast_hash": "defec8662f4a57e2f03404df857f9bbf",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/admin/page.tsx": {
+    "mtime": 1797750344.491338,
+    "seen": 1797750422.965026,
+    "ast_hash": "27003cef945920835695630d129cee0e",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/hotelVillaStore.ts": {
+    "mtime": 1797750342.5493276,
+    "seen": 1797750422.965026,
+    "ast_hash": "71a3d72363f7de0d38d998966eac7650",
     "semantic_hash": ""
   },
   "outreach/demo-klinik/package-lock.json": {

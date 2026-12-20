@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import {
   DIRECT_VS_OTA_ROWS,
   HERO_IMAGE_URL,
-  HOTEL_VILLA_CONFIG,
   PROPERTY_AMENITIES,
-  RESIDENCE_UNITS,
   buildHotelWhatsAppUrl,
   formatRupiah,
   type VillaCategory,
 } from "./aerisData";
+import {
+  addBooking,
+  getSeedStore,
+  getStore,
+  subscribeStore,
+} from "./hotelVillaStore";
 import styles from "./demo-hotel-villa.module.css";
 
 const CATEGORY_OPTIONS: { id: VillaCategory; label: string }[] = [
@@ -22,10 +26,11 @@ const CATEGORY_OPTIONS: { id: VillaCategory; label: string }[] = [
 ];
 
 export default function DemoHotelVillaPage() {
+  const store = useSyncExternalStore(subscribeStore, getStore, getSeedStore);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<VillaCategory>("all");
 
-  const [selectedUnitId, setSelectedUnitId] = useState(RESIDENCE_UNITS[0].id);
+  const [selectedUnitId, setSelectedUnitId] = useState(store.units[0].id);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
@@ -50,13 +55,18 @@ export default function DemoHotelVillaPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen]);
 
+  const units = store.units;
+  const config = store.config;
+
   const visibleUnits =
     categoryFilter === "all"
-      ? RESIDENCE_UNITS
-      : RESIDENCE_UNITS.filter((unit) => unit.category === categoryFilter);
+      ? units
+      : units.filter((unit) => unit.category === categoryFilter);
 
   const selectedUnit =
-    RESIDENCE_UNITS.find((u) => u.id === selectedUnitId) ?? RESIDENCE_UNITS[0];
+    units.find((u) => u.id === selectedUnitId) ??
+    units.find((u) => u.availability === "available") ??
+    units[0];
 
   function computeNights(): number {
     if (!checkIn || !checkOut) return 1;
@@ -93,14 +103,33 @@ export default function DemoHotelVillaPage() {
       return;
     }
 
+    if (selectedUnit.availability !== "available") {
+      setFormError("Unit yang dipilih sedang penuh atau dalam perawatan. Silakan pilih unit lain.");
+      return;
+    }
+
     const activeNights = nights > 0 ? nights : 1;
     const totalDirect = selectedUnit.directRate * activeNights;
     const totalSavings =
       (selectedUnit.otaRate - selectedUnit.directRate) * activeNights;
 
+    const { created } = addBooking({
+      unitId: selectedUnit.id,
+      unitName: selectedUnit.name,
+      guestName: guestName.trim(),
+      guestPhone: guestPhone.trim(),
+      checkIn: checkIn || "Fleksibel",
+      checkOut: checkOut || "Fleksibel",
+      nights: activeNights,
+      guests: Number(guests) || 2,
+      totalDirect,
+      totalSavings,
+      notes: notes.trim(),
+    });
+
     const message = [
-      `Halo tim reservasi ${HOTEL_VILLA_CONFIG.brand},`,
-      `Saya ingin cek ketersediaan direct booking:`,
+      `Halo tim reservasi ${config.brand},`,
+      `Saya ingin cek ketersediaan direct booking (Kode: ${created.code}):`,
       `- Unit: ${selectedUnit.name}`,
       `- Check-in: ${checkIn || "Fleksibel"} | Check-out: ${checkOut || "Fleksibel"} (${activeNights} malam)`,
       `- Jumlah tamu: ${guests} orang`,
@@ -113,11 +142,12 @@ export default function DemoHotelVillaPage() {
       .join("\n");
 
     setPreparedSummary(message);
-    setPreparedWaUrl(buildHotelWhatsAppUrl(message));
+    setPreparedWaUrl(buildHotelWhatsAppUrl(message, config.whatsappNumber));
   }
 
   const quickWaUrl = buildHotelWhatsAppUrl(
-    `Halo tim reservasi ${HOTEL_VILLA_CONFIG.brand}, saya ingin menanyakan ketersediaan kamar dan harga direct booking.`
+    `Halo tim reservasi ${config.brand}, saya ingin menanyakan ketersediaan kamar dan harga direct booking.`,
+    config.whatsappNumber
   );
 
   return (
@@ -133,8 +163,8 @@ export default function DemoHotelVillaPage() {
               A
             </span>
             <span>
-              <span className={styles.brandName}>{HOTEL_VILLA_CONFIG.brand}</span>
-              <span className={styles.brandSub}>{HOTEL_VILLA_CONFIG.location}</span>
+              <span className={styles.brandName}>{config.brand}</span>
+              <span className={styles.brandSub}>{config.location}</span>
             </span>
           </a>
 
@@ -148,6 +178,9 @@ export default function DemoHotelVillaPage() {
             <a href="#reservasi" className={styles.navLink}>
               Cek Ketersediaan
             </a>
+            <Link href="/demo-hotel-villa/admin" className={styles.navLink}>
+              Panel Admin
+            </Link>
             <a
               href={quickWaUrl}
               target="_blank"
@@ -197,6 +230,13 @@ export default function DemoHotelVillaPage() {
             >
               Cek Ketersediaan
             </a>
+            <Link
+              href="/demo-hotel-villa/admin"
+              className={styles.mobileNavLink}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Panel Admin
+            </Link>
             <a
               href={quickWaUrl}
               target="_blank"
@@ -239,9 +279,14 @@ export default function DemoHotelVillaPage() {
                     value={selectedUnitId}
                     onChange={(e) => setSelectedUnitId(e.target.value)}
                   >
-                    {RESIDENCE_UNITS.map((unit) => (
-                      <option key={unit.id} value={unit.id}>
+                    {units.map((unit) => (
+                      <option
+                        key={unit.id}
+                        value={unit.id}
+                        disabled={unit.availability !== "available"}
+                      >
                         {unit.name} ({formatRupiah(unit.directRate)}/mlm)
+                        {unit.availability !== "available" ? " [Penuh]" : ""}
                       </option>
                     ))}
                   </select>
@@ -343,6 +388,11 @@ export default function DemoHotelVillaPage() {
                         className={styles.unitImage}
                       />
                       <span className={styles.unitCategoryTag}>{unit.categoryLabel}</span>
+                      {unit.availability !== "available" && (
+                        <span className={styles.unitStatusTag}>
+                          {unit.availability === "full" ? "Penuh" : "Maintenance"}
+                        </span>
+                      )}
                     </div>
 
                     <div className={styles.unitBody}>
@@ -378,9 +428,12 @@ export default function DemoHotelVillaPage() {
                         <button
                           type="button"
                           className={styles.btnPrimary}
+                          disabled={unit.availability !== "available"}
                           onClick={() => handleSelectUnit(unit.id)}
                         >
-                          Pilih Unit Ini
+                          {unit.availability === "available"
+                            ? "Pilih Unit Ini"
+                            : "Tidak Tersedia"}
                         </button>
                       </div>
                     </div>
@@ -460,9 +513,14 @@ export default function DemoHotelVillaPage() {
                       value={selectedUnitId}
                       onChange={(e) => setSelectedUnitId(e.target.value)}
                     >
-                      {RESIDENCE_UNITS.map((unit) => (
-                        <option key={unit.id} value={unit.id}>
+                      {units.map((unit) => (
+                        <option
+                          key={unit.id}
+                          value={unit.id}
+                          disabled={unit.availability !== "available"}
+                        >
                           {unit.name} ({formatRupiah(unit.directRate)}/malam)
+                          {unit.availability !== "available" ? " [Tidak Tersedia]" : ""}
                         </option>
                       ))}
                     </select>
@@ -594,11 +652,10 @@ export default function DemoHotelVillaPage() {
       <footer className={styles.footer}>
         <div className={`${styles.container} ${styles.footerInner}`}>
           <div>
-            <p className={styles.footerBrand}>{HOTEL_VILLA_CONFIG.brand}</p>
+            <p className={styles.footerBrand}>{config.brand}</p>
             <p className={styles.footerMeta}>
-              Check-in {HOTEL_VILLA_CONFIG.checkInTime} | Check-out{" "}
-              {HOTEL_VILLA_CONFIG.checkOutTime} | WhatsApp{" "}
-              {HOTEL_VILLA_CONFIG.whatsappDisplay}
+              Check-in {config.checkInTime} | Check-out {config.checkOutTime} | WhatsApp{" "}
+              {config.whatsappDisplay}
             </p>
           </div>
 
@@ -606,6 +663,9 @@ export default function DemoHotelVillaPage() {
             <span className={styles.footerMeta}>
               Demo Website Hotel &amp; Villa oleh Gusti Cahya
             </span>
+            <Link href="/demo-hotel-villa/admin" className={styles.footerLink}>
+              Panel Admin Demo
+            </Link>
             <Link href="/" className={styles.footerLink}>
               Kembali ke Portofolio
             </Link>

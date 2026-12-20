@@ -1,4 +1,6 @@
 export type VillaCategory = "all" | "villa" | "penthouse" | "pavilion";
+export type UnitAvailability = "available" | "full" | "maintenance";
+export type BookingStatus = "pending" | "confirmed" | "checked_in" | "cancelled";
 
 export interface ResidenceUnit {
   id: string;
@@ -10,9 +12,43 @@ export interface ResidenceUnit {
   area: string;
   directRate: number;
   otaRate: number;
+  availability: UnitAvailability;
   imageUrl: string;
   imageAlt: string;
   highlights: string[];
+}
+
+export interface HotelVillaConfig {
+  brand: string;
+  location: string;
+  whatsappNumber: string;
+  whatsappDisplay: string;
+  checkInTime: string;
+  checkOutTime: string;
+}
+
+export interface BookingRecord {
+  id: string;
+  code: string;
+  unitId: string;
+  unitName: string;
+  guestName: string;
+  guestPhone: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  guests: number;
+  totalDirect: number;
+  totalSavings: number;
+  notes: string;
+  status: BookingStatus;
+  createdAt: string;
+}
+
+export interface HotelVillaStoreData {
+  config: HotelVillaConfig;
+  units: ResidenceUnit[];
+  bookings: BookingRecord[];
 }
 
 export interface PropertyAmenity {
@@ -21,14 +57,14 @@ export interface PropertyAmenity {
   detail: string;
 }
 
-export const HOTEL_VILLA_CONFIG = {
+export const HOTEL_VILLA_CONFIG: HotelVillaConfig = {
   brand: "AERIS Sky Homes",
   location: "Lombok & Bali Coastal Collection",
   whatsappNumber: "62817777480",
   whatsappDisplay: "0817-777-480",
   checkInTime: "14:00 WITA",
   checkOutTime: "12:00 WITA",
-} as const;
+};
 
 export const RESIDENCE_UNITS: ResidenceUnit[] = [
   {
@@ -41,6 +77,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     area: "280 m2",
     directRate: 4200000,
     otaRate: 5100000,
+    availability: "available",
     imageUrl:
       "https://images.pexels.com/photos/8143671/pexels-photo-8143671.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Hilltop Ridge Pool Villa dikelilingi taman dan pemandangan lembah saat golden hour",
@@ -56,6 +93,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     area: "195 m2",
     directRate: 3450000,
     otaRate: 4150000,
+    availability: "available",
     imageUrl:
       "https://images.pexels.com/photos/28054849/pexels-photo-28054849.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Rooftop infinity pool menghadap pavilion kaca Sky Penthouse saat senja",
@@ -71,6 +109,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     area: "160 m2",
     directRate: 3850000,
     otaRate: 4600000,
+    availability: "available",
     imageUrl:
       "https://images.pexels.com/photos/30037392/pexels-photo-30037392.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Pemandangan laut terbuka saat matahari terbenam dari paviliun tepi air",
@@ -86,6 +125,7 @@ export const RESIDENCE_UNITS: ResidenceUnit[] = [
     area: "340 m2",
     directRate: 5400000,
     otaRate: 6450000,
+    availability: "available",
     imageUrl:
       "https://images.pexels.com/photos/12715585/pexels-photo-12715585.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imageAlt: "Interior ruang santai luas dengan sofa krem dan jendela panorama",
@@ -142,12 +182,51 @@ export const DIRECT_VS_OTA_ROWS = [
   },
 ] as const;
 
+export const INITIAL_BOOKINGS: BookingRecord[] = [
+  {
+    id: "seed-bk-101",
+    code: "AER-101",
+    unitId: "hilltop-ridge-villa",
+    unitName: "Hilltop Ridge Pool Villa",
+    guestName: "Raka Mahendra",
+    guestPhone: "081238901122",
+    checkIn: "2026-12-24",
+    checkOut: "2026-12-27",
+    nights: 3,
+    guests: 4,
+    totalDirect: 12600000,
+    totalSavings: 2700000,
+    notes: "Mohon siapkan antar-jemput bandara pukul 13:00 WITA.",
+    status: "confirmed",
+    createdAt: "2026-12-19T09:15:00.000Z",
+  },
+  {
+    id: "seed-bk-102",
+    code: "AER-102",
+    unitId: "overwater-pavilion",
+    unitName: "Over-Water Glass Pavilion",
+    guestName: "Nadia Putri",
+    guestPhone: "081907654321",
+    checkIn: "2026-12-28",
+    checkOut: "2026-12-30",
+    nights: 2,
+    guests: 2,
+    totalDirect: 7700000,
+    totalSavings: 1500000,
+    notes: "Request floating breakfast untuk hari kedua.",
+    status: "pending",
+    createdAt: "2026-12-20T04:40:00.000Z",
+  },
+];
+
 export function formatRupiah(amount: number): string {
   return `Rp ${amount.toLocaleString("id-ID")}`;
 }
 
-export function buildHotelWhatsAppUrl(message: string): string {
-  return `https://wa.me/${HOTEL_VILLA_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    message
-  )}`;
+export function buildHotelWhatsAppUrl(
+  message: string,
+  whatsappNumber: string = HOTEL_VILLA_CONFIG.whatsappNumber
+): string {
+  const digits = whatsappNumber.replace(/\D/g, "") || HOTEL_VILLA_CONFIG.whatsappNumber;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
