@@ -407,6 +407,234 @@
     "ast_hash": "23c623472f71fde8952801793a8d14e8",
     "semantic_hash": ""
   },
+  ".agents/skills/copywriting/evals/evals.json": {
+    "mtime": 1794723941.9643812,
+    "seen": 1797749105.5617955,
+    "ast_hash": "86b8f0e661b9bf45dd928ed3b28a472d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/data/catalog-summary.json": {
+    "mtime": 1794627046.9872606,
+    "seen": 1797749105.5617955,
+    "ast_hash": "7e5ed9c8eb4042461e482907bb260618",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/data/data-provenance.json": {
+    "mtime": 1794627047.5283363,
+    "seen": 1797749105.5617955,
+    "ast_hash": "4f0fbe5f16c919f87170d6f493fad5e3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/data/google-font-licenses.json": {
+    "mtime": 1794627048.6244469,
+    "seen": 1797749105.5617955,
+    "ast_hash": "c6f70c775c4b6ac26441cf1b0022ad71",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json": {
+    "mtime": 1794627048.7735927,
+    "seen": 1797749105.5617955,
+    "ast_hash": "933217ce321daf2458d12c41e5f19cb1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/core.py": {
+    "mtime": 1794627049.8110688,
+    "seen": 1797749105.5617955,
+    "ast_hash": "1e51ce8efaf151a95106f37dc49cf032",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/design_system.py": {
+    "mtime": 1794627049.8752425,
+    "seen": 1797749105.5617955,
+    "ast_hash": "f11c3d748dadf0f1d030d7c119818daa",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py": {
+    "mtime": 1794627049.9499626,
+    "seen": 1797749105.5617955,
+    "ast_hash": "e03944fe11a921f4c13687774c97b09a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/search.py": {
+    "mtime": 1794627049.9827418,
+    "seen": 1797749105.5617955,
+    "ast_hash": "c7f298eae8d4f630a4fbe20c0d1d2c77",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json": {
+    "mtime": 1794627047.7596667,
+    "seen": 1797749105.5617955,
+    "ast_hash": "a7237266e58d0d350d1b671a6c8cd5d3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json": {
+    "mtime": 1794627047.8271518,
+    "seen": 1797749105.5617955,
+    "ast_hash": "02d80499488d2a6081061bc8e29c469e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json": {
+    "mtime": 1794627048.6907024,
+    "seen": 1797749105.5617955,
+    "ast_hash": "10afdf3d0fe26e932bbb7ce6fe65a766",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json": {
+    "mtime": 1794627048.6907024,
+    "seen": 1797749105.5617955,
+    "ast_hash": "b690ec6f034bddc7902730d4cdeae73f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json": {
+    "mtime": 1794627048.7581332,
+    "seen": 1797749105.5617955,
+    "ast_hash": "75b4d81152b32684a434ffd102341583",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json": {
+    "mtime": 1794627048.790102,
+    "seen": 1797749105.5617955,
+    "ast_hash": "afc32a816bf0fa9b8c28b52a93becff0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json": {
+    "mtime": 1794627048.790102,
+    "seen": 1797749105.5617955,
+    "ast_hash": "ef522a435f50260b089f0212f84ae35a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json": {
+    "mtime": 1794627048.790102,
+    "seen": 1797749105.5617955,
+    "ast_hash": "5e4623083f8c525cbedd1f63b3352f8d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json": {
+    "mtime": 1794627048.8232336,
+    "seen": 1797749105.5617955,
+    "ast_hash": "823661c1f07780b42e647689db49f7d8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json": {
+    "mtime": 1794627048.840121,
+    "seen": 1797749105.5617955,
+    "ast_hash": "4df077e7335abb225f9674b8986515cf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json": {
+    "mtime": 1794627048.8561022,
+    "seen": 1797749105.5617955,
+    "ast_hash": "fc12a2a9ac3090d0342b231ca5dadbba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py": {
+    "mtime": 1794627050.1237495,
+    "seen": 1797749105.5617955,
+    "ast_hash": "1068a876d6c669a8e8d3ac427c6d0dd0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_core.py": {
+    "mtime": 1794627050.1455674,
+    "seen": 1797749105.5617955,
+    "ast_hash": "2d94f15b1c12cf0b0e4993cacdb4f0ba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py": {
+    "mtime": 1794627050.1267414,
+    "seen": 1797749105.5617955,
+    "ast_hash": "dd075aae5ec7d65b41d4e1fc730117ba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py": {
+    "mtime": 1794627050.150555,
+    "seen": 1797749105.5617955,
+    "ast_hash": "d5d35046faca80fe1a48776ad385338d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py": {
+    "mtime": 1794627050.176193,
+    "seen": 1797749105.5617955,
+    "ast_hash": "c23e05dfc7b1602ecc88866c37235c68",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py": {
+    "mtime": 1794627050.192167,
+    "seen": 1797749105.5617955,
+    "ast_hash": "a68849787265953911e32e3a93968f7c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py": {
+    "mtime": 1794627050.1951659,
+    "seen": 1797749105.5617955,
+    "ast_hash": "10a92a919a7780ebb6aada75eb7d0ed5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py": {
+    "mtime": 1794627050.2160075,
+    "seen": 1797749105.5617955,
+    "ast_hash": "32c02df463685f41869a7bb9b8396574",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py": {
+    "mtime": 1794627050.259756,
+    "seen": 1797749105.5617955,
+    "ast_hash": "d9ce97bf10c398e3ce0304334ba98bc2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py": {
+    "mtime": 1794627050.2900972,
+    "seen": 1797749105.5617955,
+    "ast_hash": "e84ab0d880304d93dda6f06aac5bdaa3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/scripts/validate_data.py": {
+    "mtime": 1794627050.2900972,
+    "seen": 1797749105.5617955,
+    "ast_hash": "393c4f769b3fd434a0916d125f48b038",
+    "semantic_hash": ""
+  },
+  ".agents/skills/antislop/SKILL.md": {
+    "mtime": 1794626787.5792787,
+    "seen": 1797749105.5617955,
+    "ast_hash": "a31f698e1b8fc8a37476cb84bbec986d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/copywriting/SKILL.md": {
+    "mtime": 1794723941.9617,
+    "seen": 1797749105.5617955,
+    "ast_hash": "021374977864cb9bc4edfde69a1c1178",
+    "semantic_hash": ""
+  },
+  ".agents/skills/copywriting/references/ai-tells.md": {
+    "mtime": 1794723941.966844,
+    "seen": 1797749105.5617955,
+    "ast_hash": "a55dee23aa9f793c328b3538fb73d04f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/copywriting/references/copy-frameworks.md": {
+    "mtime": 1794723941.966844,
+    "seen": 1797749105.5617955,
+    "ast_hash": "9007f7c8fc80b4655e9a1c773331b3dd",
+    "semantic_hash": ""
+  },
+  ".agents/skills/copywriting/references/natural-transitions.md": {
+    "mtime": 1794723941.966844,
+    "seen": 1797749105.5617955,
+    "ast_hash": "98a431f5bcc777eb1490e627c4a0d9a8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ui-ux-pro-max/SKILL.md": {
+    "mtime": 1794627089.7224078,
+    "seen": 1797749105.5617955,
+    "ast_hash": "b8cabc19593a8a72ea15d7b2f1eba39f",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797749080.3804128,
+    "seen": 1797749105.562302,
+    "ast_hash": "a2610ec098e00a4e4a122f3b7819ab83",
+    "semantic_hash": ""
+  },
   "outreach/demo-klinik/package-lock.json": {
     "mtime": 1796172841.5113173,
     "seen": 1796389203.5029895,
