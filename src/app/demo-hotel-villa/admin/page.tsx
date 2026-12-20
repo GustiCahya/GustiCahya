@@ -270,7 +270,7 @@ export default function DemoHotelVillaAdminPage() {
             <div>
               <h1 className={styles.brandTitle}>Admin {store.config.brand}</h1>
               <p className={styles.brandMeta}>
-                Tersimpan di browser sesi demo ini (sync otomatis ke tab publik)
+                Panel Manajemen Reservasi &amp; Tarif
               </p>
             </div>
           </div>
