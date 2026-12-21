@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "outreach/vps_engine/outreach_worker.py": {
-    "mtime": 1796879420.0510375,
-    "seen": 1796879455.8225582,
-    "ast_hash": "351b06d91b49b8dfd909bbe86c8b5191",
+    "mtime": 1797845630.080674,
+    "seen": 1797845694.4410884,
+    "ast_hash": "7e8394efdf530d46ebb4506535b5f22c",
     "semantic_hash": ""
   },
   "package.json": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "outreach/vps_engine/test_outreach_worker.py": {
-    "mtime": 1796879420.5176086,
-    "seen": 1796879455.8225582,
-    "ast_hash": "31e46e25e47a1bc6c58490493ebbdc51",
+    "mtime": 1797845654.7407107,
+    "seen": 1797845694.4410884,
+    "ast_hash": "9c2615381014a870688e4c411c1c9853",
     "semantic_hash": ""
   },
   "outreach/scripts/build_niche_databases.py": {
@@ -642,15 +642,99 @@
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/admin/page.tsx": {
-    "mtime": 1797750344.491338,
-    "seen": 1797750422.965026,
-    "ast_hash": "27003cef945920835695630d129cee0e",
+    "mtime": 1797750617.9280193,
+    "seen": 1797845694.4410884,
+    "ast_hash": "df1173faa6e028b8dc84d5994644df89",
     "semantic_hash": ""
   },
   "src/app/demo-hotel-villa/hotelVillaStore.ts": {
     "mtime": 1797750342.5493276,
     "seen": 1797750422.965026,
     "ast_hash": "71a3d72363f7de0d38d998966eac7650",
+    "semantic_hash": ""
+  },
+  "outreach/scripts/generate_seven_havens_pdf.py": {
+    "mtime": 1797753034.285934,
+    "seen": 1797845694.4410884,
+    "ast_hash": "5bd9210c4809c3d9bfaca548448f41bc",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/seven-havens/layout.tsx": {
+    "mtime": 1797752806.4703028,
+    "seen": 1797845694.4410884,
+    "ast_hash": "1341ecd62fab23569c90f3142d0031c7",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/seven-havens/page.tsx": {
+    "mtime": 1797751546.9945,
+    "seen": 1797845694.4410884,
+    "ast_hash": "1e66f1d781af0e92f63e59eca1f318d9",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/seven-havens/seven-havens.module.css": {
+    "mtime": 1797751527.626832,
+    "seen": 1797845694.4410884,
+    "ast_hash": "b57bc7566541f578310111e1d186dabb",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/seven-havens/sevenHavensData.ts": {
+    "mtime": 1797751512.0351393,
+    "seen": 1797845694.4410884,
+    "ast_hash": "bfb94239e345211f2737ad5afdbe4543",
+    "semantic_hash": ""
+  },
+  ".agents/skills/outreach-playbook/SKILL.md": {
+    "mtime": 1797845629.812456,
+    "seen": 1797845694.4410884,
+    "ast_hash": "e016af35a4f4789693961b986d30e3af",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/docs/PRD-whatsapp-ai-autobooking.md": {
+    "mtime": 1797753219.0670686,
+    "seen": 1797845694.4410884,
+    "ast_hash": "1224165cd8720775eaa05a84b367e310",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/docs/jawaban-pertanyaan-proposal-seven-havens.md": {
+    "mtime": 1797840039.3169174,
+    "seen": 1797845694.4410884,
+    "ast_hash": "783fd99e9aad61b0cafd14f5f6710b46",
+    "semantic_hash": ""
+  },
+  "src/app/demo-hotel-villa/docs/seven-havens-pilihan-tampilan.pdf": {
+    "mtime": 1797753052.735754,
+    "seen": 1797845694.4410884,
+    "ast_hash": "1a3661f900577ba5121cd9f08c535dcc",
+    "semantic_hash": ""
+  },
+  "public/projects/seven-havens/hero.jpg": {
+    "mtime": 1797751491.1180296,
+    "seen": 1797845694.4410884,
+    "ast_hash": "aa283de9be2c62cf37732100d1826ab6",
+    "semantic_hash": ""
+  },
+  "public/projects/seven-havens/unit-1.jpg": {
+    "mtime": 1797751491.43051,
+    "seen": 1797845694.4410884,
+    "ast_hash": "8c8565391dcdb845be6bf86905142419",
+    "semantic_hash": ""
+  },
+  "public/projects/seven-havens/unit-2.jpg": {
+    "mtime": 1797751491.5738485,
+    "seen": 1797845694.4410884,
+    "ast_hash": "89767c9826d0a1ce46fdf7b94579f601",
+    "semantic_hash": ""
+  },
+  "public/projects/seven-havens/unit-3.jpg": {
+    "mtime": 1797751491.986966,
+    "seen": 1797845694.4410884,
+    "ast_hash": "bd00a5e4ea0bf370f24235896aed7e8f",
+    "semantic_hash": ""
+  },
+  "public/projects/seven-havens/unit-4.jpg": {
+    "mtime": 1797751492.3705873,
+    "seen": 1797845694.4410884,
+    "ast_hash": "bbd5da5b7f70d9760c2065ac5a9a81b7",
     "semantic_hash": ""
   },
   "outreach/demo-klinik/package-lock.json": {

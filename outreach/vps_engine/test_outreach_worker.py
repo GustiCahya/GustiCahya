@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from config import Config
@@ -8,9 +8,11 @@ from outreach_worker import (
     WIB,
     build_outreach_email_message,
     check_reminders,
+    compose_followup_email,
     compose_sellbird_email,
     compose_wa_outreach,
     init_db,
+    pick_next_followup,
     pick_next_prospect,
 )
 
@@ -31,7 +33,13 @@ class OutreachEmailTests(unittest.TestCase):
             self.assertNotIn("\u2014", subject + body)
             self.assertNotIn("\u2013", subject + body)
             self.assertIn(profile["demo_url"], body)
-            self.assertIn("mulai Rp3 juta", body)
+            if niche == "hotel-villa":
+                self.assertIn("15% sampai 20%", body)
+                self.assertIn("WhatsApp AI", body)
+                self.assertIn("Lombok", body)
+                self.assertNotIn("Rp3 juta", body)
+            else:
+                self.assertIn("mulai Rp3 juta", body)
             self.assertIn("software engineer", body)
             self.assertNotIn("developer", body.lower())
             self.assertNotIn("tidak ingin menerima pesan lanjutan", body)
@@ -113,6 +121,33 @@ class OutreachEmailTests(unittest.TestCase):
             fired_feb = check_reminders(conn, now_wib=datetime(2027, 2, 19, 9, 0, tzinfo=WIB))
             self.assertEqual(fired_feb, ["date_2027_02_19"])
             self.assertEqual(mock_tg.call_count, 3)
+
+    def test_pick_next_followup_respects_h_plus_4_and_priority(self) -> None:
+        conn = init_db(Path(":memory:"))
+        now = datetime(2026, 12, 21, 10, 0, tzinfo=WIB)
+        old_5d = (now - timedelta(days=5)).isoformat()
+        recent_2d = (now - timedelta(days=2)).isoformat()
+
+        conn.executemany(
+            "INSERT INTO prospects (name, niche, region_tier, city, email, mx_verified, status, sent_at, follow_up_sent_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            [
+                ("Villa Recent", "hotel-villa", "1_lombok", "Lombok", "v1@a.com", 1, "sent", recent_2d, None),
+                ("Villa Replied", "hotel-villa", "1_lombok", "Lombok", "v2@a.com", 1, "replied", old_5d, None),
+                ("Villa AlreadyFU", "hotel-villa", "1_lombok", "Lombok", "v3@a.com", 1, "sent", old_5d, recent_2d),
+                ("Villa Ready", "hotel-villa", "1_lombok", "Lombok", "v4@a.com", 1, "sent", old_5d, None),
+                ("Klinik Ready", "klinik", "3_indonesia", "Jakarta", "k1@a.com", 1, "sent", old_5d, None),
+            ],
+        )
+        conn.commit()
+
+        nxt = pick_next_followup(conn, now_wib=now)
+        self.assertIsNotNone(nxt)
+        self.assertEqual(nxt["email"], "v4@a.com")
+        subj, body = compose_followup_email(nxt)
+        self.assertTrue(subj.startswith("Re: "))
+        self.assertNotIn("\u2014", subj + body)
+        self.assertNotIn("\u2013", subj + body)
 
 
 if __name__ == "__main__":

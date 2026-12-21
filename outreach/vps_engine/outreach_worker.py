@@ -107,6 +107,7 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             signal TEXT,
             status TEXT NOT NULL DEFAULT 'pending',
             sent_at TEXT,
+            follow_up_sent_at TEXT,
             replied_at TEXT,
             last_error TEXT
         )
@@ -118,6 +119,7 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         "niche TEXT NOT NULL DEFAULT 'klinik'",
         "region_tier TEXT NOT NULL DEFAULT '3_indonesia'",
         "mx_verified INTEGER NOT NULL DEFAULT 1",
+        "follow_up_sent_at TEXT",
     ):
         try:
             conn.execute(f"ALTER TABLE prospects ADD COLUMN {col_def}")
@@ -131,14 +133,19 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             niche TEXT NOT NULL DEFAULT 'klinik',
             sent_date TEXT NOT NULL,
             subject TEXT NOT NULL,
+            is_followup INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
         )
         """
     )
-    try:
-        conn.execute("ALTER TABLE send_log ADD COLUMN niche TEXT NOT NULL DEFAULT 'klinik'")
-    except sqlite3.OperationalError:
-        pass
+    for col_def in (
+        "niche TEXT NOT NULL DEFAULT 'klinik'",
+        "is_followup INTEGER NOT NULL DEFAULT 0",
+    ):
+        try:
+            conn.execute(f"ALTER TABLE send_log ADD COLUMN {col_def}")
+        except sqlite3.OperationalError:
+            pass
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS reminder_log (
@@ -278,22 +285,60 @@ def compose_sellbird_email(prospect: sqlite3.Row) -> tuple[str, str]:
     else:
         observation = f"Saya sempat melihat profil online {name} di {city} dan mencatat {signal}."
 
+    niche = (prospect["niche"] if "niche" in prospect.keys() else "klinik") or "klinik"
     subject = profile["subject_tpl"].format(name=name)
-    body = (
-        f"Halo tim {name},\n\n"
-        f"Salam kenal, saya Gusti Cahya, software engineer. {observation}\n\n"
-        f"{profile['offer_line']}\n"
-        f"{profile['demo_url']}\n\n"
-        f"Karena memakai modul yang sudah siap, penyesuaian dengan data dan foto {name} biasanya selesai dalam 3 sampai 5 hari kerja (paket mulai Rp3 juta).\n\n"
-        f"Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin saya buatkan draft tampilannya.\n\n"
-        f"Terima kasih,\n"
-        f"Gusti Cahya\n"
-        f"https://gusticahya.com"
-    )
+    if niche == "hotel-villa":
+        body = (
+            f"Halo tim {name},\n\n"
+            f"Salam kenal, saya Gusti Cahya, software engineer berbasis di Lombok. {observation}\n\n"
+            f"{profile['offer_line']}\n"
+            f"{profile['demo_url']}\n\n"
+            f"Selain membantu mengalihkan tamu agar tidak terus terpotong komisi OTA 15% sampai 20%, sistem ini juga bisa dihubungkan dengan satu kalender pusat OTA dan WhatsApp AI multi-bahasa (Inggris, Mandarin, Indonesia) dengan opsi alih ke staf kapan saja.\n\n"
+            f"Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin lihat contoh penyesuaiannya atau ngobrol singkat 15 menit via Zoom.\n\n"
+            f"Terima kasih,\n"
+            f"Gusti Cahya\n"
+            f"https://gusticahya.com"
+        )
+    else:
+        body = (
+            f"Halo tim {name},\n\n"
+            f"Salam kenal, saya Gusti Cahya, software engineer. {observation}\n\n"
+            f"{profile['offer_line']}\n"
+            f"{profile['demo_url']}\n\n"
+            f"Karena memakai modul yang sudah siap, penyesuaian dengan data dan foto {name} biasanya selesai dalam 3 sampai 5 hari kerja (paket mulai Rp3 juta).\n\n"
+            f"Kalau Bapak/Ibu berkenan, silakan balas email ini atau WhatsApp saya di 0817-777-480 jika ingin saya buatkan draft tampilannya.\n\n"
+            f"Terima kasih,\n"
+            f"Gusti Cahya\n"
+            f"https://gusticahya.com"
+        )
     # Guardrail humanizer: pastikan nol em-dash / en-dash
     body = body.replace("\u2014", "-").replace("\u2013", "-")
     subject = subject.replace("\u2014", "-").replace("\u2013", "-")
     return subject, body
+
+
+def compose_followup_email(prospect: sqlite3.Row) -> tuple[str, str]:
+    """Menyusun 1x follow-up H+4 yang singkat dan sopan (tanpa em dash)."""
+    profile = _get_niche_profile(prospect)
+    name = prospect["name"]
+    niche = (prospect["niche"] if "niche" in prospect.keys() else "klinik") or "klinik"
+    base_subject = profile["subject_tpl"].format(name=name)
+    subject = f"Re: {base_subject}"
+    extra = (
+        "jika sedang fokus mengurangi komisi OTA atau merapikan sinkronisasi kalender dan balasan WhatsApp tamu,"
+        if niche == "hotel-villa"
+        else "jika sedang mempertimbangkan pembaruan website,"
+    )
+    body = (
+        f"Halo tim {name},\n\n"
+        f"Izin follow-up singkat dari email saya beberapa hari lalu terkait contoh website direct booking untuk {name}: {profile['demo_url']}\n\n"
+        f"Barangkali pesan sebelumnya sempat tenggelam, {extra} silakan balas email ini atau WhatsApp saya di 0817-777-480 untuk diskusi singkat.\n\n"
+        f"Jika saat ini belum menjadi prioritas, tidak masalah sama sekali.\n\n"
+        f"Terima kasih,\n"
+        f"Gusti Cahya\n"
+        f"https://gusticahya.com"
+    )
+    return subject.replace("\u2014", "-").replace("\u2013", "-"), body.replace("\u2014", "-").replace("\u2013", "-")
 
 
 def compose_wa_outreach(prospect: sqlite3.Row) -> str:
@@ -539,6 +584,45 @@ def check_reminders(conn: sqlite3.Connection, now_wib: datetime | None = None) -
     return fired
 
 
+FOLLOWUP_ORDER = ("hotel-villa", "kontraktor", "law-firm", "klinik")
+
+
+def pick_next_followup(
+    conn: sqlite3.Connection,
+    now_wib: datetime | None = None,
+    max_daily_followups: int = 4,
+) -> sqlite3.Row | None:
+    """Pilih maksimal 1x follow-up H+4 untuk prospek 'sent' yang belum membalas."""
+    now = now_wib or datetime.now(WIB)
+    today = now.strftime("%Y-%m-%d")
+    fu_today = conn.execute(
+        "SELECT COUNT(*) AS cnt FROM send_log WHERE sent_date = ? AND is_followup = 1",
+        (today,),
+    ).fetchone()
+    if fu_today and int(fu_today["cnt"]) >= max_daily_followups:
+        return None
+
+    cutoff = (now - timedelta(days=4)).isoformat()
+    for niche in FOLLOWUP_ORDER:
+        row = conn.execute(
+            """
+            SELECT * FROM prospects
+            WHERE status = 'sent'
+              AND follow_up_sent_at IS NULL
+              AND sent_at IS NOT NULL
+              AND sent_at <= ?
+              AND mx_verified = 1
+              AND niche = ?
+            ORDER BY region_tier ASC, sent_at ASC
+            LIMIT 1
+            """,
+            (cutoff, niche),
+        ).fetchone()
+        if row:
+            return row
+    return None
+
+
 def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bool:
     if not dry_run and not is_office_hours_wib():
         return False
@@ -548,7 +632,12 @@ def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bo
         logger.info(f"Batas harian tercapai ({sent_today}/{Config.MAX_DAILY_SENDS}).")
         return False
 
-    row = pick_next_prospect(conn)
+    is_followup = False
+    row = pick_next_followup(conn)
+    if row:
+        is_followup = True
+    else:
+        row = pick_next_prospect(conn)
     if not row:
         return False
 
@@ -561,19 +650,32 @@ def process_next_prospect(conn: sqlite3.Connection, dry_run: bool = False) -> bo
         conn.commit()
         return True
 
-    subject, body = compose_sellbird_email(row)
+    subject, body = compose_followup_email(row) if is_followup else compose_sellbird_email(row)
     try:
         send_email_smtp(to_addr, subject, body, dry_run=dry_run)
         if not dry_run:
             now_wib = datetime.now(WIB)
-            conn.execute(
-                "UPDATE prospects SET status = 'sent', sent_at = ?, last_error = NULL WHERE id = ?",
-                (now_wib.isoformat(), row["id"]),
-            )
+            if is_followup:
+                conn.execute(
+                    "UPDATE prospects SET follow_up_sent_at = ?, last_error = NULL WHERE id = ?",
+                    (now_wib.isoformat(), row["id"]),
+                )
+            else:
+                conn.execute(
+                    "UPDATE prospects SET status = 'sent', sent_at = ?, last_error = NULL WHERE id = ?",
+                    (now_wib.isoformat(), row["id"]),
+                )
             row_niche = (row["niche"] if "niche" in row.keys() else "klinik") or "klinik"
             conn.execute(
-                "INSERT INTO send_log (prospect_email, niche, sent_date, subject, created_at) VALUES (?, ?, ?, ?, ?)",
-                (to_addr, row_niche, now_wib.strftime("%Y-%m-%d"), subject, now_wib.isoformat()),
+                "INSERT INTO send_log (prospect_email, niche, sent_date, subject, is_followup, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    to_addr,
+                    row_niche,
+                    now_wib.strftime("%Y-%m-%d"),
+                    subject,
+                    1 if is_followup else 0,
+                    now_wib.isoformat(),
+                ),
             )
             conn.commit()
             total_sent = conn.execute(
