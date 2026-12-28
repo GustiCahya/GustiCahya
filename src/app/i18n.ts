@@ -55,7 +55,18 @@ export const translations = {
       other_hotel_villa_desc: "Demo luxury hotel and villa website featuring a continuous 33-photo WebGL 2 zoom dive and direct WhatsApp booking without OTA commissions.",
       other_law_firm_desc: "Demo notary and law firm website with practice verification slots, an interactive required-document checklist, and scheduled WhatsApp consultation booking.",
       other_interior_desc: "Demo interior design and renovation contractor website featuring architectural typology schematics, material grade comparisons, and a pre-RAB WhatsApp brief builder.",
-      btn_view: "View Project"
+      btn_view: "View Project",
+      games_title: "HTML5 browser games",
+      games_lead: "Playable browser games built from scratch and published on Playgama.",
+      btn_play: "Play on Playgama",
+      game_1_desc: "Dig underground to collect gold and gems while managing fuel, cargo capacity, and drill upgrades.",
+      game_2_desc: "Bullet-heaven arena survival against waves of slimes with auto-fire, upgrade cards, and the King Slime boss.",
+      game_3_desc: "20-wave tower defense where you place and upgrade guardian units along a meadow path.",
+      game_4_desc: "High-speed 3-lane highway racer with Shield, Magnet, and Nitro power-ups plus garage upgrades.",
+      game_5_desc: "Physics drop-and-merge puzzle combining celestial bodies from Comets up to Supernovas with chain combos.",
+      game_6_desc: "Fortress defense combining tactical grid turret merging to hold back incoming enemy waves.",
+      game_7_desc: "Logic puzzle where you sort and clear colored blocks out of a crowded board.",
+      game_8_desc: "Physics slingshot game where you topple block and TNT towers within a limited shot count."
     },
     about: {
       title: "From fullstack engineering to AI automation",
@@ -147,7 +158,18 @@ export const translations = {
       other_hotel_villa_desc: "Demo website hotel & villa mewah dengan tur zoom WebGL 2 berkesinambungan (33 foto) serta alur direct booking WhatsApp untuk mengurangi komisi OTA.",
       other_law_firm_desc: "Demo website kantor notaris & law firm dengan struktur kredibilitas praktik, daftar cek kelengkapan berkas, dan penjadwalan konsultasi via WhatsApp.",
       other_interior_desc: "Demo website kontraktor & jasa interior desain dengan katalog tipologi konstruksi, pembanding spesifikasi material, serta formulir survei dan brief RAB via WhatsApp.",
-      btn_view: "Lihat Proyek"
+      btn_view: "Lihat Proyek",
+      games_title: "HTML5 browser games",
+      games_lead: "Koleksi browser game yang dibangun dari nol dan bisa langsung dimainkan di Playgama.",
+      btn_play: "Main di Playgama",
+      game_1_desc: "Game menggali bawah tanah untuk mengumpulkan emas dan permata, mengelola bahan bakar dan kargo, serta meng-upgrade mesin bor.",
+      game_2_desc: "Game bullet-heaven arena melawan kawanan slime dengan tembakan otomatis, kartu upgrade, dan bos King Slime.",
+      game_3_desc: "Game tower defense 20 wave dengan penempatan dan upgrade unit penjaga di jalur padang rumput.",
+      game_4_desc: "Game balap jalan raya 3 jalur berkecepatan tinggi dengan power-up Shield, Magnet, Nitro, dan upgrade garasi.",
+      game_5_desc: "Game puzzle fisika menjatuhkan dan menggabungkan benda langit dari Komet hingga Supernova dengan kombo berantai.",
+      game_6_desc: "Game pertahanan benteng dengan mekanik merge turret di grid taktis untuk menahan gelombang serangan musuh.",
+      game_7_desc: "Game puzzle logika menyortir dan mengarahkan blok warna keluar dari kemacetan papan.",
+      game_8_desc: "Game ketapel fisika untuk merobohkan menara balok dan TNT dalam jumlah tembakan terbatas."
     },
     about: {
       title: "Dari fullstack engineering ke AI automation",
@@ -239,7 +261,18 @@ export const translations = {
       other_hotel_villa_desc: "高端酒店与别墅演示网站，提供 33 张照片的 WebGL 2 连续变焦浏览体验，以及直连 WhatsApp 的免 OTA 佣金直接预订流程。",
       other_law_firm_desc: "公证处与律所演示网站模板，包含执业资质展示、互动文件准备清单以及直连 WhatsApp 的预约咨询排期流程。",
       other_interior_desc: "装修工程与室内设计承包商演示网站，包含工程结构示意图、材料规格对比以及直连 WhatsApp 的预算报价需求表单。",
-      btn_view: "查看项目"
+      btn_view: "查看项目",
+      games_title: "HTML5 网页游戏",
+      games_lead: "从零打造并发布在 Playgama 的即玩网页游戏合集。",
+      btn_play: "在 Playgama 试玩",
+      game_1_desc: "地下挖掘收集黄金与宝石，合理管理燃料、货舱容量并升级钻机。",
+      game_2_desc: "弹幕生存竞技场游戏，自动射击对抗史莱姆潮、抽取升级卡牌并挑战史莱姆王。",
+      game_3_desc: "20 波次塔防游戏，在草地路径上部署并升级守卫单位抵御进攻。",
+      game_4_desc: "高速三车道公路赛车游戏，包含护盾、磁铁、氮气道具与车库升级系统。",
+      game_5_desc: "物理掉落合成益智游戏，将彗星一路合成为超新星并触发连锁连击。",
+      game_6_desc: "堡垒防御游戏，在战术网格上合成炮塔以抵挡一波波敌军。",
+      game_7_desc: "逻辑益智游戏，整理并引导彩色方块驶出拥堵的棋盘。",
+      game_8_desc: "物理弹弓游戏，在有限发射次数内击倒积木与 TNT 高塔。"
     },
     about: {
       title: "从全栈工程到人工智能自动化",

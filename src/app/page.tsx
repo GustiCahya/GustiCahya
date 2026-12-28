@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, Variants } from 'framer-motion';
-import { Linkedin, Mail, ExternalLink, ChevronRight, Youtube } from 'lucide-react';
+import { Linkedin, Mail, ExternalLink, ChevronRight, Youtube, Play } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -368,6 +368,96 @@ export default function Home() {
                     <a href={project.live} target={project.live.startsWith('/') ? undefined : '_blank'} rel={project.live.startsWith('/') ? undefined : 'noreferrer'} className="flex items-center gap-2 inline-block" 
                        style={{ fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 500 }}>
                       <ExternalLink size={16} /> {t.projects.btn_view}
+                    </a>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.h3 variants={fadeInUp} style={{ fontSize: '1.5rem', fontWeight: 600, marginTop: '4rem', marginBottom: '0.75rem', color: 'var(--text-muted)' }}>
+              {t.projects.games_title}
+            </motion.h3>
+            <motion.p variants={fadeInUp} className="text-muted" style={{ color: 'var(--text-muted)', marginBottom: '2rem', maxWidth: '600px', lineHeight: 1.6 }}>
+              {t.projects.games_lead}
+            </motion.p>
+            <div className="grid grid-cols-2">
+              {[
+                {
+                  title: 'Gold Rush Dig',
+                  genre: 'Arcade / Idle',
+                  desc: t.projects.game_1_desc,
+                  thumbnail: '/games/gold-rush-dig.webp',
+                  url: 'https://playgama.ai/play/tn3rxhkgcf5smy'
+                },
+                {
+                  title: 'Slime Survivor',
+                  genre: 'Action / Roguelike',
+                  desc: t.projects.game_2_desc,
+                  thumbnail: '/games/slime-survivor.webp',
+                  url: 'https://playgama.ai/play/4u2mdvcreujmyy'
+                },
+                {
+                  title: 'Path Guard',
+                  genre: 'Strategy / Tower Defense',
+                  desc: t.projects.game_3_desc,
+                  thumbnail: '/games/path-guard.webp',
+                  url: 'https://playgama.ai/play/s7dg4qzfki7wod'
+                },
+                {
+                  title: 'Turbo Dash',
+                  genre: 'Arcade / Racing',
+                  desc: t.projects.game_4_desc,
+                  thumbnail: '/games/turbo-dash.webp',
+                  url: 'https://playgama.ai/play/m5u4ukysqixnu7'
+                },
+                {
+                  title: 'Orbit Merge',
+                  genre: 'Puzzle / Physics',
+                  desc: t.projects.game_5_desc,
+                  thumbnail: '/games/orbit-merge.webp',
+                  url: 'https://playgama.ai/play/oeirplktufvcxw'
+                },
+                {
+                  title: 'Bastion Merge',
+                  genre: 'Strategy / Merge Defense',
+                  desc: t.projects.game_6_desc,
+                  thumbnail: '/games/bastion-merge.webp',
+                  url: 'https://playgama.ai/play/dsmfxoyncsqeoq'
+                },
+                {
+                  title: 'Color Jam',
+                  genre: 'Puzzle / Logic',
+                  desc: t.projects.game_7_desc,
+                  thumbnail: '/games/color-jam.webp',
+                  url: 'https://playgama.ai/play/dufrofxclu4ujn'
+                },
+                {
+                  title: 'Slingshot Smash',
+                  genre: 'Arcade / Physics',
+                  desc: t.projects.game_8_desc,
+                  thumbnail: '/games/slingshot-smash.webp',
+                  url: 'https://playgama.ai/play/jqsk7aabbhcva7'
+                }
+              ].map((game) => (
+                <motion.div key={game.title} variants={fadeInUp} className="card" style={{ padding: '1.5rem' }}>
+                  <a href={game.url} target="_blank" rel="noreferrer" aria-hidden="true" tabIndex={-1}
+                     style={{ display: 'block', margin: '-1.5rem -1.5rem 1.25rem', borderBottom: '1px solid var(--border)', borderRadius: '1rem 1rem 0 0', overflow: 'hidden' }}>
+                    <Image src={game.thumbnail} alt="" width={1200} height={675} sizes="(min-width: 768px) 50vw, 100vw"
+                           style={{ display: 'block', width: '100%', height: 'auto' }} />
+                  </a>
+                  <div className="flex items-center justify-between gap-2 mb-2" style={{ flexWrap: 'wrap' }}>
+                    <h4 style={{ fontSize: '1.1rem', fontWeight: 600 }}>{game.title}</h4>
+                    <span className="badge" style={{ background: 'rgba(94,234,212,0.08)', color: 'var(--primary)', border: '1px solid rgba(94,234,212,0.25)', fontSize: '0.75rem' }}>
+                      {game.genre}
+                    </span>
+                  </div>
+                  <p className="text-muted mb-4" style={{ fontSize: '0.9rem', flexGrow: 1, color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                    {game.desc}
+                  </p>
+                  <div className="mt-auto">
+                    <a href={game.url} target="_blank" rel="noreferrer" aria-label={`${t.projects.btn_play}: ${game.title}`}
+                       className="btn btn-secondary" style={{ padding: '0.55rem 1.25rem', fontSize: '0.9rem' }}>
+                      <Play size={15} /> {t.projects.btn_play}
                     </a>
                   </div>
                 </motion.div>
