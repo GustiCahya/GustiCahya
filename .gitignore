@@ -4,6 +4,7 @@
 
 # dependencies
 /node_modules
+career-ops/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -43,3 +44,13 @@ __pycache__/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private job-search workspace, CVs & heavy upstream files
+career-ops/
+
+# heavy local sub-project builds, deps & caches
+outreach/demo-klinik/.next/
+outreach/demo-klinik/node_modules/
+graphify-out/cache/
+*.sqlite
+*.log
