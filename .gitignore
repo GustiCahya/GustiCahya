@@ -45,12 +45,7 @@ __pycache__/
 *.tsbuildinfo
 next-env.d.ts
 
-# private job-search workspace, CVs & heavy upstream files
-career-ops/
-
-# heavy local sub-project builds, deps & caches
-outreach/demo-klinik/.next/
-outreach/demo-klinik/node_modules/
+# heavy local caches
 graphify-out/cache/
 *.sqlite
 *.log
